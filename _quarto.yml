@@ -1,43 +1,69 @@
 project:
   type: website
   output-dir: _site
+  pre-render:
+    - Rscript scripts/build-search-index.R
+  resources:
+    - site-data/
+    - site-assets/
   preview:
     watch-inputs: true
   render:
     - index.qmd
+    - search.qmd
+    - access.qmd
+    - contribute.qmd
+    - about.qmd
+    - package.qmd
     - vignettes/*.qmd
 
 website:
-  title: "betydata"
-  search: true
-  sidebar:
-    style: docked
-    collapse-level: 1
-    contents:
-      - href: index.qmd
-        text: Home
-      - section: Guides
-        contents:
-          - href: vignettes/getting_started.qmd
-            text: Getting Started
-          - href: vignettes/common_analyses.qmd
-            text: Common Analyses
-      - section: Advanced
-        contents:
-          - href: vignettes/pfts-priors.qmd
-            text: PFTs & Priors
-          - href: vignettes/manuscript.qmd
-            text: Manuscript Reproduction
-    tools:
+  title: "BETYdb"
+  favicon: site-assets/images/favicon.png
+  description: "Public plant trait and crop yield data for ecological research."
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    title: false
+    logo: site-assets/images/bety-db.png
+    logo-alt: "BETYdb homepage"
+    background: "#ffffff"
+    foreground: "#193b32"
+    left:
+      - href: search.qmd
+        text: Explore
+      - href: access.qmd
+        text: Access & download
+      - href: contribute.qmd
+        text: Add data
+      - href: package.qmd
+        text: R package
+      - href: about.qmd
+        text: About & citation
+    right:
       - icon: github
         href: https://github.com/PecanProject/betydata
+        aria-label: BETYdb source on GitHub
+  page-footer:
+    right:
+      - text: License & citation
+        href: about.qmd
+      - text: Report corrections
+        href: https://github.com/PecanProject/betydata/issues/new?template=data_correction.md
 
 format:
   html:
     theme: cosmo
+    css: site-assets/css/site.css
     toc: true
     self-contained: false
     df-print: paged
+    lang: en
+
+language:
+  search-text-placeholder: "Search documentation"
+  search-text-no-results: "No documentation results"
 
 execute:
   echo: true
@@ -45,5 +71,3 @@ execute:
   message: false
   freeze: auto
 
-author: "David LeBauer and Akash B V"
-date: today
