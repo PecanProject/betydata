@@ -1,11 +1,10 @@
 ---
 title: "About BETYdb"
-subtitle: "Plant traits, crop yields, and the evidence behind them."
 ---
 
 BETYdb—the Biofuel Ecophysiological Traits and Yields database—collects plant trait, crop yield, and ecosystem service measurements with their species, sites, treatments, and literature sources. Researchers use these measurements for bioenergy studies, ecological synthesis, and ecosystem model parameterization.
 
-This website publishes the public snapshot distributed by the **`betydata`** R package. [Browse the data](search.qmd), [download the observations](access.qmd), or [use R](vignettes/getting_started.qmd) for reproducible offline analysis.
+This website publishes the public snapshot distributed by the **`betydata`** R package. [Browse the data](search.qmd), [download the observations](access.qmd), or [use R](package.qmd) for reproducible offline analysis.
 
 ## Citation
 

@@ -1,9 +1,12 @@
 import {prepareIndex, searchIndex, hasQuery, paginate} from './search-core.js';
+import {matchingObservationCsv} from './matching-csv.js';
 
 const form = document.querySelector('#data-search');
 const status = document.querySelector('#search-status');
 const results = document.querySelector('#search-results');
 const retry = document.querySelector('#search-retry');
+const downloadMatches = document.querySelector('#download-matches');
+const downloadStatus = document.querySelector('#download-status');
 const keys = ['query', 'variable', 'species', 'author'];
 let cached, pending, generation = 0, found;
 let observationPage = 1, variablePage = 1;
@@ -86,6 +89,8 @@ async function loadIndex() {
 }
 async function execute(filters) {
   const current = ++generation;
+  downloadMatches.hidden = true;
+  downloadStatus.textContent = '';
   retry.hidden = true;
   results.hidden = true;
   if (!hasQuery(filters)) {
@@ -104,6 +109,8 @@ async function execute(filters) {
     document.querySelector('#observation-total').textContent = found.observations.length.toLocaleString();
     document.querySelector('#variable-total').textContent = found.variables.length.toLocaleString();
     results.hidden = false;
+    downloadMatches.disabled = false;
+    downloadMatches.hidden = false;
     announce(`${found.observations.length.toLocaleString()} observations and ${found.variables.length.toLocaleString()} variable definitions found.`);
   } catch {
     if (current !== generation) return;
@@ -113,6 +120,30 @@ async function execute(filters) {
     if (current === generation) results.removeAttribute('aria-busy');
   }
 }
+downloadMatches.addEventListener('click', async () => {
+  const current = generation;
+  downloadMatches.disabled = true;
+  downloadStatus.textContent = 'Preparing the matching observations CSV…';
+  try {
+    const fullDownload = document.querySelector('#download-all');
+    const response = await fetch(fullDownload.href);
+    if (!response.ok) throw new Error('Snapshot download failed');
+    const snapshot = await response.text();
+    if (current !== generation) return;
+    const csv = matchingObservationCsv(snapshot, found.observations);
+    const url = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'matching-observations.csv';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    downloadStatus.textContent = `CSV prepared for ${found.observations.length.toLocaleString()} matching observations.`;
+  } catch {
+    if (current === generation) downloadStatus.textContent = 'Could not prepare the CSV. Please try the download again.';
+  } finally {
+    if (current === generation) downloadMatches.disabled = false;
+  }
+});
 form.addEventListener('submit', event => {
   event.preventDefault();
   const filters = Object.fromEntries(keys.map(key => [key, form.elements[key].value.trim()]));

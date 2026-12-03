@@ -1,9 +1,8 @@
 ---
 title: "Access & download"
-subtitle: "A public snapshot. Two ways to work with it."
 ---
 
-BETYdb brings together plant trait measurements, crop yields, and their research context. Use the browser explorer to find relevant records, then download the complete snapshot for analysis.
+BETYdb brings together plant trait measurements, crop yields, and their research context. Use the browser explorer to find relevant records, then download the matching observations or the complete snapshot for analysis.
 
 ## Download the observations {#download}
 
@@ -27,11 +26,7 @@ When several variable definitions share a name, counts are **name-level counts**
 
 The **`betydata`** R package includes the observation snapshot and supporting reference and relationship tables. It requires no database connection for analysis.
 
-[Install the package and get started](vignettes/getting_started.qmd){.primary-link}
-
-- [Common analyses](vignettes/common_analyses.qmd): filtering, summarizing, and working with study metadata.
-- [Plant functional types and priors](vignettes/pfts-priors.qmd): connecting observations to ecosystem modeling.
-- [Manuscript reproduction](vignettes/manuscript.qmd): examples from the BETYdb paper.
+[Package installation, quick start, and vignettes](package.qmd){.primary-link}
 
 ## Existing data-access services
 

@@ -20,7 +20,12 @@ Find measurements by author, variable, description, or species. Searches use lit
 </form>
 <p id="search-status" role="status" aria-live="polite" aria-atomic="true">Enter a keyword or at least one filter to search.</p>
 <button id="search-retry" type="button" hidden>Retry search</button>
-<noscript><p>Interactive search requires JavaScript. You can still download the complete public observation CSV below and use the R guides.</p></noscript>
+<noscript><p>Interactive search requires JavaScript. The complete public observation CSV is available below.</p></noscript>
+<div class="search-actions">
+  <button id="download-matches" type="button" hidden>Download matching observations</button>
+  <a id="download-all" href="site-data/observations.csv" download="observations.csv">Download all public observations (CSV)</a>
+</div>
+<p id="download-status" role="status"></p>
 <section id="search-results" hidden aria-label="Search results">
   <h2>Observations <span id="observation-total" class="result-count"></span></h2>
   <p id="observation-empty" hidden>No observations match these filters. Try a broader term or remove a filter. Matching variable definitions may still appear below.</p>
@@ -40,8 +45,4 @@ Find measurements by author, variable, description, or species. Searches use lit
 <script type="module" src="site-assets/js/search.js"></script>
 ```
 
-## Download the full snapshot
-
-[Download all public observations (CSV)](site-data/observations.csv){.download-link download="observations.csv"} · [Data access and quality guide](access.qmd) · [Use the R package](vignettes/getting_started.qmd)
-
-The CSV includes every public observation in this snapshot, regardless of your search or the current page. Keyword and variable searches include catalog descriptions associated by exact variable name; a catalog match does not establish which catalog ID an observation belongs to.
+[Data access and quality guide](access.qmd) · [Use the R package](package.qmd)

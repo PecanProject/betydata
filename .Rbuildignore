@@ -31,6 +31,7 @@
 ^access\.qmd$
 ^contribute\.qmd$
 ^about\.qmd$
+^package\.qmd$
 ^package(-lock)?\.json$
 ^playwright\.config\.js$
 ^node_modules$

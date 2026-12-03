@@ -14,17 +14,22 @@ project:
     - access.qmd
     - contribute.qmd
     - about.qmd
+    - package.qmd
     - vignettes/*.qmd
 
 website:
   title: "BETYdb"
+  favicon: site-assets/images/favicon.png
   description: "Public plant trait and crop yield data for ecological research."
   search:
     location: navbar
     type: overlay
   navbar:
-    background: "#173f35"
-    foreground: "#ffffff"
+    title: false
+    logo: site-assets/images/bety-db.png
+    logo-alt: "BETYdb homepage"
+    background: "#ffffff"
+    foreground: "#193b32"
     left:
       - href: search.qmd
         text: Explore
@@ -32,16 +37,8 @@ website:
         text: Access & download
       - href: contribute.qmd
         text: Add data
-      - text: R guides
-        menu:
-          - href: vignettes/getting_started.qmd
-            text: Getting started
-          - href: vignettes/common_analyses.qmd
-            text: Common analyses
-          - href: vignettes/pfts-priors.qmd
-            text: PFTs & priors
-          - href: vignettes/manuscript.qmd
-            text: Manuscript reproduction
+      - href: package.qmd
+        text: R package
       - href: about.qmd
         text: About & citation
     right:
@@ -49,7 +46,6 @@ website:
         href: https://github.com/PecanProject/betydata
         aria-label: BETYdb source on GitHub
   page-footer:
-    left: "BETYdb · Plant traits, yields, and the research behind them."
     right:
       - text: License & citation
         href: about.qmd

@@ -2,6 +2,7 @@ import {test, expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {readFile} from 'node:fs/promises';
 import {prepareIndex, searchIndex} from '../../site-assets/js/search-core.js';
+import dsvFormat from '../../site-assets/js/vendor/d3-dsv/dsv.js';
 const raw = JSON.parse(await readFile('site-data/search-index.json', 'utf8'));
 const prepared = prepareIndex(raw);
 const submit = async page => page.getByRole('button', {name:'Search data', exact:true}).click();
@@ -54,6 +55,67 @@ test('blank, combined filters, pagination, history, and cached requests', async 
   expect(requests).toBe(1);
 });
 
+test('package landing page groups installation, quick start, and vignettes', async ({page, baseURL}, testInfo) => {
+  await page.goto(baseURL);
+  await expect(page.getByRole('heading', {level: 1})).toHaveText('BETYdb plant traits and yields database');
+  await expect(page.getByRole('link', {name: 'PEcAn project'})).toHaveAttribute('href', 'https://pecanproject.org/');
+  await page.getByRole('link', {name: 'Use the R package', exact: true}).click();
+  await expect(page).toHaveURL(new URL('package.html', baseURL).href);
+  for (const name of ['Installation', 'Quick start', 'Vignettes']) {
+    await expect(page.getByRole('heading', {name, level: 2})).toBeVisible();
+  }
+  await expect(page.locator('main a[href*="vignettes/"]')).toHaveCount(4);
+  await page.screenshot({path: testInfo.outputPath('package-desktop.png'), fullPage: true});
+  await page.getByRole('link', {name: 'Getting Started', exact: true}).click();
+  await page.getByRole('link', {name: 'BETYdb homepage'}).click();
+  await expect(page.getByRole('heading', {level: 1})).toHaveText('BETYdb plant traits and yields database');
+});
+
+test('matching download includes every submitted match and all CSV columns', async ({page, baseURL}, testInfo) => {
+  await page.goto(new URL('search.html', baseURL).href);
+  const matching = page.getByRole('button', {name: 'Download matching observations'});
+  await expect(matching).toBeHidden();
+  await page.locator('#species').fill('switchgrass');
+  await page.locator('#author').fill('Heaton');
+  await submit(page);
+  await ready(page);
+  await page.screenshot({path: testInfo.outputPath('matching-download.png')});
+  await page.locator('#observation-next').click();
+  // Editing a field does not change which observations the submitted search found.
+  await page.locator('#species').fill('no-such-species');
+  const downloaded = page.waitForEvent('download');
+  await matching.click();
+  const file = await downloaded;
+  expect(file.suggestedFilename()).toBe('matching-observations.csv');
+  const csv = dsvFormat(',');
+  const actual = csv.parseRows(await readFile(await file.path(), 'utf8'));
+  const [header, ...all] = csv.parseRows(await readFile('site-data/observations.csv', 'utf8'));
+  const author = header.indexOf('author'), species = header.indexOf('commonname');
+  const expected = all.filter(row => row[species].toLowerCase().includes('switchgrass') &&
+    row[author].toLowerCase().includes('heaton'));
+  expect(expected.length).toBeGreaterThan(25);
+  expect(actual).toEqual([header, ...expected]);
+  await submit(page);
+  await ready(page);
+  const emptyDownload = page.waitForEvent('download');
+  await matching.click();
+  const empty = await emptyDownload;
+  expect(csv.parseRows(await readFile(await empty.path(), 'utf8'))).toEqual([header]);
+});
+
+test('a failed matching download can be retried', async ({page, baseURL}) => {
+  await page.goto(new URL('search.html?query=photosynthesis', baseURL).href);
+  await ready(page);
+  const matching = page.getByRole('button', {name: 'Download matching observations'});
+  await page.route('**/site-data/observations.csv', route => route.abort());
+  await matching.click();
+  await expect(page.locator('#download-status')).toContainText('try the download again');
+  await page.unroute('**/site-data/observations.csv');
+  const download = page.waitForEvent('download');
+  await matching.click();
+  expect((await download).suggestedFilename()).toBe('matching-observations.csv');
+});
+
 for (const failure of ['missing','corrupt','offline']) {
   test(`${failure} index reports error and retries`, async ({page,baseURL}) => {
     await page.route('**/site-data/search-index.json', route => failure==='offline' ? route.abort('internetdisconnected') :
@@ -89,7 +151,7 @@ test('HTML-like content stays text; duplicate definitions have explicit shared c
 });
 
 test('accessibility, keyboard, mobile and zoomed layouts', async ({page,baseURL},testInfo) => {
-  for (const path of ['index.html','access.html','contribute.html','about.html','search.html','search.html?query=photosynthesis']) {
+  for (const path of ['index.html','access.html','contribute.html','about.html','package.html','search.html','search.html?query=photosynthesis']) {
     await page.goto(new URL(path,baseURL).href);
     if(path.includes('?')) await ready(page);
     const scan=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();

@@ -1,6 +1,5 @@
 ---
 title: "Contribute to BETYdb"
-subtitle: "Make the evidence more useful for everyone."
 ---
 
 ## Add data

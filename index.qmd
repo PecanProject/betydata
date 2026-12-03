@@ -1,6 +1,6 @@
 ---
 title: "BETYdb"
-pagetitle: "BETYdb — plant traits & crop yields"
+pagetitle: "BETYdb plant traits and yields database"
 title-block-banner: false
 page-layout: full
 toc: false
@@ -9,19 +9,15 @@ execute:
 ---
 
 ::: {.home-hero}
-::: {.eyebrow}
-Biofuel Ecophysiological Traits and Yields database
-:::
-
-# Plant data.<br>Grounded in research. {.hero-title}
+# BETYdb plant traits and yields database {.hero-title}
 
 ::: {.hero-intro}
-Explore measurements of plant traits, crop yields, and ecosystem services, gathered from published research. Find evidence for ecological analyses, bioenergy research, and ecosystem models.
+BETYdb contains measurements of plant traits, crop yields, and ecosystem services. This site provides access to the public data snapshot. Search observations by species, variable, or author, download the observations as a CSV, or use the [`betydata` R package](package.qmd) to work with observations and related tables.
 :::
 
 ```{=html}
 <form class="home-search" action="search.html" method="get" role="search" aria-label="Search BETYdb data">
-  <label for="home-query">What are you researching?</label>
+  <label for="home-query">Search by species, variable, or author</label>
   <div class="search-input-row">
     <input id="home-query" name="query" type="search" placeholder="A species, variable, or author" required aria-describedby="home-query-help">
     <button type="submit">Search data <span aria-hidden="true">→</span></button>
@@ -31,9 +27,9 @@ Explore measurements of plant traits, crop yields, and ecosystem services, gathe
 ```
 :::
 
-## A shared resource for plant science {.section-heading}
+## Public data summary {.section-heading}
 
-These counts describe observations in this public snapshot, rather than the full reference catalogs. Each observation is identified by its source table and record ID.
+These counts describe the observations in the public snapshot. Each observation is identified by its source table and record ID.
 
 ```{r}
 #| echo: false
@@ -52,50 +48,48 @@ for (key in names(labels)) {
 cat('</dl>')
 ```
 
-## Your next question starts here {.section-heading}
-
 ::: {.action-grid}
 ::: {.action-card}
-### [Access data](access.qmd)
+## [Access data](access.qmd)
 
 Choose a CSV download or the `betydata` R package for reproducible work.
 :::
 ::: {.action-card}
-### [Explore data](search.qmd)
+## [Explore data](search.qmd)
 
 Search observations and variable definitions, with species and author filters.
 :::
 ::: {.action-card}
-### [Download data](site-data/observations.csv)
+## [Download data](site-data/observations.csv)
 
 Get the complete public observation snapshot as a CSV, including metadata.
 :::
 ::: {.action-card}
-### [Add data](contribute.qmd)
+## [Add data](contribute.qmd)
 
 Learn how to contribute measurements and the context needed to use them.
 :::
 ::: {.action-card}
-### [Use the R package](vignettes/getting_started.qmd)
+## [Use the R package](package.qmd)
 
 Install `betydata` and work offline with observations and supporting tables.
 :::
 ::: {.action-card}
-### [Report corrections](https://github.com/PecanProject/betydata/issues/new?template=data_correction.md)
+## [Report corrections](https://github.com/PecanProject/betydata/issues/new?template=data_correction.md)
 
 Help improve a record. Include its source table, ID, and supporting evidence.
 :::
 :::
 
 ::: {.research-note}
-## Know the data behind the result
+## Data quality
 
 This snapshot includes public records and excludes records flagged as failing quality control. Unchecked records remain available, so review quality flags, units, source citations, and study context before analysis. [Read the data-use guidance](about.qmd#data-use).
 :::
 
-## Built through collaboration {.section-heading}
+## Historical sponsors and partners {.section-heading}
 
-BETYdb grew from research supported by the Energy Biosciences Institute and its founding partners. These original graphics acknowledge that historical support; they do not imply current sponsorship.
+BETYdb grew from research supported by the Energy Biosciences Institute and its founding partners. The original sponsor graphics are shown below.
 
 ```{=html}
 <div class="sponsor-strip" aria-label="Historical sponsors and partners">
@@ -107,4 +101,4 @@ BETYdb grew from research supported by the Energy Biosciences Institute and its 
 </div>
 ```
 
-[About BETYdb, citation, and attribution](about.qmd)
+[PEcAn project](https://pecanproject.org/) · [About BETYdb, citation, and attribution](about.qmd)

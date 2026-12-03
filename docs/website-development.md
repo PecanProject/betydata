@@ -26,6 +26,8 @@ Rscript scripts/build-search-index.R
 
 This creates `site-data/observations.csv`, `site-data/search-index.json`, and `site-data/summary.json`. These outputs are ignored, copied into the rendered website, and **must not be committed**. Do not hand-edit them. Rebuild after packaged data changes. The homepage has `freeze: false` and reads the generated summary, so data changes refresh its metrics without touching `index.qmd`.
 
+The BETYdb homepage links to `package.html` for package installation, the quick start, and the four vignettes.
+
 ## Public-data contract
 
 The generator exports the complete packaged public observation dataset, preserving its columns. It independently validates the packaged observations against the raw-source transformation: retain `access_level == 4`, turn missing QC flags into unchecked (`checked = 0`), then exclude failed QC (`checked < 0`). It rejects data disagreements, invalid values, and duplicate `(result_type, id)` identities. Never bypass a failed validation or publish the raw source CSV as the observation download.
@@ -34,7 +36,7 @@ CSV round-trip checks and index identities must agree with the package. Numeric 
 
 The compact JSON has a schema version, column names, observation row arrays, and separate variable definitions. All catalog IDs are retained. Observations identify variable **names**, so catalog descriptions enrich searchable text through a lookup without duplicating observation rows. Counts displayed beside definitions are explicitly **name-level counts**; duplicate-name definitions share the same count and cannot be added together.
 
-Keyword tokens match author, species, variable name, observation description, and descriptions associated with that exact variable name. All active filters are combined with AND. Catalog results search their own name/description; species and author filters change their contextual counts but do not hide otherwise matching definitions. The UI fetches the index only after a nonblank submission or a populated query URL.
+Keyword tokens match author, species, variable name, observation description, and descriptions associated with that exact variable name. All active filters are combined with AND. Catalog results search their own name/description; species and author filters change their contextual counts but do not hide otherwise matching definitions. The UI fetches the index only after a nonblank submission or a populated query URL. Choosing **Download matching observations** reads the full CSV and selects rows by the submitted results’ `(result_type, id)` keys across all pages. Both downloads retain the full observation schema.
 
 ## Test and inspect
 
