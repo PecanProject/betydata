@@ -22,9 +22,8 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           extra-packages: local::.
-      - uses: quarto-dev/quarto-actions/setup@v2
-        with:
-          version: '1.10.19'
+      - name: Set up pinned Quarto
+        run: bash .github/scripts/setup-site-quarto.sh
       - uses: actions/setup-node@v4
         with:
           node-version: '24'

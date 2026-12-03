@@ -34,10 +34,8 @@ jobs:
             any::ggplot2
             any::knitr
             any::maps
-      - name: Setup Quarto
-        uses: quarto-dev/quarto-actions/setup@v2
-        with:
-          version: '1.10.19'
+      - name: Set up pinned Quarto
+        run: bash .github/scripts/setup-site-quarto.sh
 
       - name: Render and deploy to gh-pages
         uses: quarto-dev/quarto-actions/publish@v2
