@@ -1,6 +1,7 @@
 # betydata (development version)
 
 * Replaced `Infinity` and `-Infinity` variable-bound placeholders with `NA`.
+* The website and package CI now build with Quarto 1.11.9.
 
 # betydata 0.1.0
 

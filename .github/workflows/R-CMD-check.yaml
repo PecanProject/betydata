@@ -34,6 +34,8 @@ jobs:
       - uses: actions/checkout@v4
 
       - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: '1.11.9'
 
       - uses: r-lib/actions/setup-pandoc@v2
 
@@ -45,10 +47,16 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::rcmdcheck, local::.
+          extra-packages: |
+            any::rcmdcheck
+            local::.
           needs: check
 
       - uses: r-lib/actions/check-r-package@v2
         with:
           upload-snapshots: true
           args: 'c("--no-manual", "--as-cran")'
+
+      - name: Render website
+        if: github.event_name == 'pull_request' && runner.os == 'Linux' && matrix.config.r == 'release'
+        run: quarto render
