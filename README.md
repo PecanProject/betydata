@@ -189,3 +189,19 @@ Detailed tutorials are available as package vignettes:
 ```r
 browseVignettes("betydata")
 ```
+
+## Building the website
+
+The website requires Quarto 1.11.9 or later. To match GitHub Pages, install
+[Quarto CLI 1.11.9](https://github.com/quarto-dev/quarto-cli/releases/tag/v1.11.9).
+Install the `remotes` R package with `install.packages("remotes")` if needed.
+From the repository root, install the dependencies and render the homepage and
+all four vignettes.
+
+```sh
+Rscript -e 'remotes::install_deps(dependencies = TRUE, upgrade = "never")'
+R CMD INSTALL .
+quarto render
+```
+
+Open `_site/index.html` to view the output, or run `quarto preview` to serve it locally.
