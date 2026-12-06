@@ -2,26 +2,34 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.2.313">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="David LeBauer and Akash B V">
-<meta name="dcterms.date" content="2026-03-01">
+<meta name="dcterms.date" content="2026-12-06">
 
-<title>betydata - Common Analyses with betydata</title>
+<title>Common Analyses with betydata – betydata</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1.6em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
 pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
@@ -48,43 +56,13 @@ pre.numberSource code > span > a:first-child::before
     -khtml-user-select: none; -moz-user-select: none;
     -ms-user-select: none; user-select: none;
     padding: 0 4px; width: 4em;
-    color: #aaaaaa;
   }
-pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
 div.sourceCode
   {   }
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-code span.al { color: #ff0000; font-weight: bold; } /* Alert */
-code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
-code span.at { color: #7d9029; } /* Attribute */
-code span.bn { color: #40a070; } /* BaseN */
-code span.bu { color: #008000; } /* BuiltIn */
-code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
-code span.ch { color: #4070a0; } /* Char */
-code span.cn { color: #880000; } /* Constant */
-code span.co { color: #60a0b0; font-style: italic; } /* Comment */
-code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
-code span.do { color: #ba2121; font-style: italic; } /* Documentation */
-code span.dt { color: #902000; } /* DataType */
-code span.dv { color: #40a070; } /* DecVal */
-code span.er { color: #ff0000; font-weight: bold; } /* Error */
-code span.ex { } /* Extension */
-code span.fl { color: #40a070; } /* Float */
-code span.fu { color: #06287e; } /* Function */
-code span.im { color: #008000; font-weight: bold; } /* Import */
-code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
-code span.kw { color: #007020; font-weight: bold; } /* Keyword */
-code span.op { color: #666666; } /* Operator */
-code span.ot { color: #007020; } /* Other */
-code span.pp { color: #bc7a00; } /* Preprocessor */
-code span.sc { color: #4070a0; } /* SpecialChar */
-code span.ss { color: #bb6688; } /* SpecialString */
-code span.st { color: #4070a0; } /* String */
-code span.va { color: #19177c; } /* Variable */
-code span.vs { color: #4070a0; } /* VerbatimString */
-code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
 </style>
 
 
@@ -95,22 +73,30 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7897a982fb2bf72e5ce8d0c39ca7a929.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
   "collapse-after": 3,
   "panel-placement": "start",
   "type": "textbox",
-  "limit": 20,
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
   "language": {
     "search-no-results-text": "No results",
     "search-matching-documents-text": "matching documents",
@@ -119,26 +105,32 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
     "search-more-match-text": "more match in this document",
     "search-more-matches-text": "more matches in this document",
     "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
     "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit"
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
   }
 }</script>
-
 <link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script>
 
 
 </head>
 
-<body class="nav-sidebar docked">
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-    <div class="container-fluid d-flex justify-content-between">
-      <h1 class="quarto-secondary-nav-title">Common Analyses with betydata</h1>
-      <button type="button" class="quarto-btn-toggle btn" aria-label="Show secondary navigation">
-        <i class="bi bi-chevron-right"></i>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../vignettes/getting_started.html">Guides</a></li><li class="breadcrumb-item"><a href="../vignettes/common_analyses.html">Common Analyses</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
       </button>
     </div>
   </nav>
@@ -146,63 +138,64 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="../">betydata</a> 
         <div class="sidebar-tools-main">
-    <a href="https://github.com/PecanProject/betydata" title="" class="sidebar-tool px-1"><i class="bi bi-github"></i></a>
+    <a href="https://github.com/PecanProject/betydata" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-github"></i></a>
 </div>
     </div>
       </div>
-      <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
         <div id="quarto-search" class="" title="Search"></div>
         </div>
-      </div>
+        </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../index.html" class="sidebar-item-text sidebar-link">Home</a>
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true">Guides</a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="true">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Guides</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../vignettes/getting_started.html" class="sidebar-item-text sidebar-link">Getting Started</a>
+  <a href="../vignettes/getting_started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting Started</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../vignettes/common_analyses.html" class="sidebar-item-text sidebar-link active">Common Analyses</a>
+  <a href="../vignettes/common_analyses.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Common Analyses</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-expanded="false">Advanced</a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-expanded="false">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Advanced</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../vignettes/pfts-priors.html" class="sidebar-item-text sidebar-link">PFTs &amp; Priors</a>
+  <a href="../vignettes/pfts-priors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">PFTs &amp; Priors</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../vignettes/manuscript.html" class="sidebar-item-text sidebar-link">Manuscript Reproduction</a>
+  <a href="../vignettes/manuscript.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Manuscript Reproduction</span></a>
   </div>
 </li>
       </ul>
@@ -210,9 +203,10 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
     </ul>
     </div>
 </nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -230,11 +224,11 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../vignettes/getting_started.html">Guides</a></li><li class="breadcrumb-item"><a href="../vignettes/common_analyses.html">Common Analyses</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title d-none d-lg-block">Common Analyses with betydata</h1>
+<h1 class="title">Common Analyses with betydata</h1>
 </div>
 
 
@@ -251,7 +245,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">March 1, 2026</p>
+      <p class="date">December 6, 2026</p>
     </div>
   </div>
   
@@ -259,15 +253,17 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
   </div>
   
 
+
 </header>
 
-<div class="callout-note callout callout-style-default callout-captioned">
+
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<div class="callout-caption-container flex-fill">
-What you will learn
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>What you will learn
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -281,42 +277,41 @@ What you will learn
 <section id="setup" class="level2">
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(betydata)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(betydata)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="sec-yields" class="level2">
 <h2 class="anchored" data-anchor-id="sec-yields">Extracting Yield Data for a Genus</h2>
 <p>A common starting point is pulling yield observations for a particular genus and summarizing them. The <code>Ayield</code> trait represents above-ground annual yield in Mg/ha.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>miscanthus_yields <span class="ot">&lt;-</span> traitsview <span class="sc">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>miscanthus_yields <span class="ot">&lt;-</span> traitsview <span class="sc">|&gt;</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    genus <span class="sc">==</span> <span class="st">"Miscanthus"</span>,</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    trait <span class="sc">==</span> <span class="st">"Ayield"</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(id, mean, date, sitename, scientificname)</span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>miscanthus_yields</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>miscanthus_yields</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
 {"columns":[{"label":["id"],"name":[1],"type":["int"],"align":["right"]},{"label":["mean"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["date"],"name":[3],"type":["chr"],"align":["left"]},{"label":["sitename"],"name":[4],"type":["chr"],"align":["left"]},{"label":["scientificname"],"name":[5],"type":["chr"],"align":["left"]}],"data":[{"1":"16738","2":"41.000","3":"Week of Dec 2, 2007 (America/Chicago)","4":"Dixon Springs Agricultural Research Center","5":"Miscanthus × giganteus"},{"1":"16737","2":"39.000","3":"Week of Dec 2, 2007 (America/Chicago)","4":"Dixon Springs Agricultural Research Center","5":"Miscanthus × giganteus"},{"1":"16736","2":"38.000","3":"Week of Dec 2, 2007 (America/Chicago)","4":"Dixon Springs Agricultural Research Center","5":"Miscanthus × giganteus"},{"1":"16735","2":"40.000","3":"Week of Dec 2, 2007 (America/Chicago)","4":"Dixon Springs Agricultural Research Center","5":"Miscanthus × giganteus"},{"1":"16751","2":"18.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"Dixon Springs Agricultural Research Center","5":"Miscanthus × giganteus"},{"1":"16746","2":"46.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"Dixon Springs Agricultural Research Center","5":"Miscanthus × giganteus"},{"1":"16745","2":"34.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"Dixon Springs Agricultural Research Center","5":"Miscanthus × giganteus"},{"1":"16754","2":"31.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"Dixon Springs Agricultural Research Center","5":"Miscanthus × giganteus"},{"1":"16759","2":"22.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Dixon Springs Agricultural Research Center","5":"Miscanthus × giganteus"},{"1":"16760","2":"25.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Dixon Springs Agricultural Research Center","5":"Miscanthus × giganteus"},{"1":"16761","2":"26.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Dixon Springs Agricultural Research Center","5":"Miscanthus × giganteus"},{"1":"16762","2":"28.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Dixon Springs Agricultural Research Center","5":"Miscanthus × giganteus"},{"1":"16753","2":"22.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"Dixon Springs Agricultural Research Center","5":"Miscanthus × giganteus"},{"1":"16744","2":"33.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"Dixon Springs Agricultural Research Center","5":"Miscanthus × giganteus"},{"1":"16752","2":"17.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"Dixon Springs Agricultural Research Center","5":"Miscanthus × giganteus"},{"1":"16743","2":"32.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"Dixon Springs Agricultural Research Center","5":"Miscanthus × giganteus"},{"1":"16721","2":"16.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"Dekalb Northern Illinois Agronomy Research Center","5":"Miscanthus × giganteus"},{"1":"16720","2":"13.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"Dekalb Northern Illinois Agronomy Research Center","5":"Miscanthus × giganteus"},{"1":"16719","2":"9.200","3":"Week of Dec 2, 2009 (America/Chicago)","4":"Dekalb Northern Illinois Agronomy Research Center","5":"Miscanthus × giganteus"},{"1":"16713","2":"22.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"Dekalb Northern Illinois Agronomy Research Center","5":"Miscanthus × giganteus"},{"1":"16712","2":"17.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"Dekalb Northern Illinois Agronomy Research Center","5":"Miscanthus × giganteus"},{"1":"16711","2":"6.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"Dekalb Northern Illinois Agronomy Research Center","5":"Miscanthus × giganteus"},{"1":"16714","2":"25.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"Dekalb Northern Illinois Agronomy Research Center","5":"Miscanthus × giganteus"},{"1":"16706","2":"38.000","3":"Week of Dec 2, 2007 (America/Chicago)","4":"Dekalb Northern Illinois Agronomy Research Center","5":"Miscanthus × giganteus"},{"1":"16705","2":"38.000","3":"Week of Dec 2, 2007 (America/Chicago)","4":"Dekalb Northern Illinois Agronomy Research Center","5":"Miscanthus × giganteus"},{"1":"16730","2":"14.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Dekalb Northern Illinois Agronomy Research Center","5":"Miscanthus × giganteus"},{"1":"16704","2":"28.000","3":"Week of Dec 2, 2007 (America/Chicago)","4":"Dekalb Northern Illinois Agronomy Research Center","5":"Miscanthus × giganteus"},{"1":"16703","2":"21.000","3":"Week of Dec 2, 2007 (America/Chicago)","4":"Dekalb Northern Illinois Agronomy Research Center","5":"Miscanthus × giganteus"},{"1":"16729","2":"18.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Dekalb Northern Illinois Agronomy Research Center","5":"Miscanthus × giganteus"},{"1":"16728","2":"16.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Dekalb Northern Illinois Agronomy Research Center","5":"Miscanthus × giganteus"},{"1":"16727","2":"15.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Dekalb Northern Illinois Agronomy Research Center","5":"Miscanthus × giganteus"},{"1":"16722","2":"14.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"Dekalb Northern Illinois Agronomy Research Center","5":"Miscanthus × giganteus"},{"1":"1114","2":"15.300","3":"1999 Oct 18 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis"},{"1":"1117","2":"17.300","3":"1999 Oct 18 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis"},{"1":"1113","2":"5.000","3":"1998 Nov 24 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis"},{"1":"1082","2":"0.100","3":"1997 Nov 12 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus × giganteus"},{"1":"1083","2":"0.000","3":"1998 Nov 24 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus × giganteus"},{"1":"1118","2":"0.400","3":"1997 Nov 12 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis"},{"1":"1091","2":"0.500","3":"1997 Nov 12 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sacchariflorus"},{"1":"1079","2":"0.100","3":"1997 Nov 12 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus × giganteus"},{"1":"1092","2":"0.000","3":"1998 Nov 24 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sacchariflorus"},{"1":"1099","2":"11.000","3":"1999 Oct 18 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis Hybrid"},{"1":"1109","2":"0.400","3":"1997 Nov 12 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis"},{"1":"1107","2":"11.400","3":"1998 Nov 24 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis Hybrid"},{"1":"1108","2":"20.500","3":"1999 Oct 18 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis Hybrid"},{"1":"1084","2":"0.000","3":"1999 Oct 18 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus × giganteus"},{"1":"1085","2":"0.100","3":"1997 Nov 12 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus × giganteus"},{"1":"1116","2":"6.700","3":"1998 Nov 24 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis"},{"1":"1097","2":"0.400","3":"1997 Nov 12 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis Hybrid"},{"1":"1121","2":"0.300","3":"1997 Nov 12 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis"},{"1":"1098","2":"3.800","3":"1998 Nov 24 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis Hybrid"},{"1":"1100","2":"0.400","3":"1997 Nov 12 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis Hybrid"},{"1":"1101","2":"9.500","3":"1998 Nov 24 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis Hybrid"},{"1":"1095","2":"5.000","3":"1998 Nov 24 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis Hybrid"},{"1":"1123","2":"9.700","3":"1999 Oct 18 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis"},{"1":"1120","2":"13.800","3":"1999 Oct 18 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis"},{"1":"1094","2":"0.200","3":"1997 Nov 12 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis Hybrid"},{"1":"1112","2":"0.200","3":"1997 Nov 12 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis"},{"1":"1111","2":"15.400","3":"1999 Oct 18 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis"},{"1":"1119","2":"3.900","3":"1998 Nov 24 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis"},{"1":"1081","2":"0.000","3":"1999 Oct 18 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus × giganteus"},{"1":"1080","2":"0.000","3":"1998 Nov 24 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus × giganteus"},{"1":"1122","2":"3.100","3":"1998 Nov 24 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis"},{"1":"1103","2":"0.600","3":"1997 Nov 12 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis Hybrid"},{"1":"1104","2":"5.400","3":"1998 Nov 24 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis Hybrid"},{"1":"1105","2":"14.200","3":"1999 Oct 18 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis Hybrid"},{"1":"1089","2":"0.000","3":"1998 Nov 24 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus × giganteus"},{"1":"1106","2":"0.800","3":"1997 Nov 12 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis Hybrid"},{"1":"1088","2":"0.100","3":"1997 Nov 12 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus × giganteus"},{"1":"1087","2":"0.000","3":"1999 Oct 18 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus × giganteus"},{"1":"1086","2":"0.000","3":"1998 Nov 24 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus × giganteus"},{"1":"1093","2":"0.000","3":"1999 Oct 18 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sacchariflorus"},{"1":"1090","2":"0.000","3":"1999 Oct 18 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus × giganteus"},{"1":"1096","2":"19.300","3":"1999 Oct 18 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis Hybrid"},{"1":"1110","2":"5.200","3":"1998 Nov 24 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis"},{"1":"1102","2":"24.700","3":"1999 Oct 18 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis Hybrid"},{"1":"1115","2":"0.200","3":"1997 Nov 12 (Europe/Stockholm)","4":"Kristianstad","5":"Miscanthus sinensis"},{"1":"1142","2":"1.100","3":"1997 Nov 27 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis Hybrid"},{"1":"1141","2":"16.400","3":"1999 Nov 18 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis Hybrid"},{"1":"1140","2":"5.200","3":"1998 Nov 19 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis Hybrid"},{"1":"1139","2":"0.900","3":"1997 Nov 27 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis Hybrid"},{"1":"1168","2":"6.800","3":"1999 Nov 18 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis"},{"1":"1167","2":"1.900","3":"1998 Nov 19 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis"},{"1":"1166","2":"0.200","3":"1997 Nov 27 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis"},{"1":"1165","2":"9.900","3":"1999 Nov 18 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis"},{"1":"1164","2":"2.400","3":"1998 Nov 19 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis"},{"1":"1163","2":"0.600","3":"1997 Nov 27 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis"},{"1":"1162","2":"11.200","3":"1999 Nov 18 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis"},{"1":"1161","2":"3.300","3":"1998 Nov 19 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis"},{"1":"1160","2":"0.300","3":"1997 Nov 27 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis"},{"1":"1145","2":"0.300","3":"1997 Nov 27 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis Hybrid"},{"1":"1146","2":"4.100","3":"1998 Nov 19 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis Hybrid"},{"1":"1147","2":"15.900","3":"1999 Nov 18 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis Hybrid"},{"1":"1148","2":"1.400","3":"1997 Nov 27 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis Hybrid"},{"1":"1149","2":"1.400","3":"1998 Nov 19 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis Hybrid"},{"1":"1150","2":"0.900","3":"1999 Nov 18 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis Hybrid"},{"1":"1151","2":"1.400","3":"1997 Nov 27 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis Hybrid"},{"1":"1152","2":"7.800","3":"1998 Nov 19 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis Hybrid"},{"1":"1153","2":"18.200","3":"1999 Nov 18 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis Hybrid"},{"1":"1129","2":"0.000","3":"1999 Nov 18 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus × giganteus"},{"1":"1138","2":"1.400","3":"1999 Nov 18 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sacchariflorus"},{"1":"1136","2":"0.500","3":"1997 Nov 27 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sacchariflorus"},{"1":"1135","2":"0.000","3":"1999 Nov 18 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus × giganteus"},{"1":"1134","2":"0.000","3":"1998 Nov 19 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus × giganteus"},{"1":"1133","2":"0.800","3":"1997 Nov 27 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus × giganteus"},{"1":"1132","2":"0.000","3":"1999 Nov 18 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus × giganteus"},{"1":"1131","2":"0.000","3":"1998 Nov 19 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus × giganteus"},{"1":"1130","2":"1.100","3":"1997 Nov 27 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus × giganteus"},{"1":"1124","2":"0.700","3":"1997 Nov 27 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus × giganteus"},{"1":"1125","2":"0.000","3":"1998 Nov 19 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus × giganteus"},{"1":"1126","2":"0.000","3":"1999 Nov 18 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus × giganteus"},{"1":"1127","2":"0.800","3":"1997 Nov 27 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus × giganteus"},{"1":"1128","2":"0.000","3":"1998 Nov 19 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus × giganteus"},{"1":"1144","2":"10.400","3":"1999 Nov 18 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis Hybrid"},{"1":"1143","2":"4.700","3":"1998 Nov 19 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis Hybrid"},{"1":"1159","2":"12.400","3":"1999 Nov 18 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis"},{"1":"1158","2":"3.100","3":"1998 Nov 19 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis"},{"1":"1157","2":"0.300","3":"1997 Nov 27 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis"},{"1":"1156","2":"15.000","3":"1999 Nov 18 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis"},{"1":"1155","2":"5.200","3":"1998 Nov 19 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis"},{"1":"1137","2":"0.700","3":"1998 Nov 19 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sacchariflorus"},{"1":"1154","2":"0.400","3":"1997 Nov 27 (Europe/Copenhagen)","4":"Danish Institute of Agricultural Sciences, Research Centre Foulum","5":"Miscanthus sinensis"},{"1":"1169","2":"0.600","3":"1997 Nov 15 (Europe/London)","4":"Harpenden","5":"Miscanthus × giganteus"},{"1":"1190","2":"0.200","3":"1997 Nov 15 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis Hybrid"},{"1":"1172","2":"0.800","3":"1997 Nov 15 (Europe/London)","4":"Harpenden","5":"Miscanthus × giganteus"},{"1":"1171","2":"13.800","3":"1999 Nov 3 (Europe/London)","4":"Harpenden","5":"Miscanthus × giganteus"},{"1":"1198","2":"14.000","3":"1999 Nov 3 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis Hybrid"},{"1":"1170","2":"3.000","3":"1998 Nov 24 (Europe/London)","4":"Harpenden","5":"Miscanthus × giganteus"},{"1":"1193","2":"1.700","3":"1997 Nov 15 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis Hybrid"},{"1":"1194","2":"7.700","3":"1998 Nov 24 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis Hybrid"},{"1":"1184","2":"1.400","3":"1997 Nov 15 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis Hybrid"},{"1":"1185","2":"7.000","3":"1998 Nov 24 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis Hybrid"},{"1":"1178","2":"0.800","3":"1997 Nov 15 (Europe/London)","4":"Harpenden","5":"Miscanthus × giganteus"},{"1":"1208","2":"0.100","3":"1997 Nov 15 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis"},{"1":"1195","2":"15.800","3":"1999 Nov 3 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis Hybrid"},{"1":"1186","2":"15.700","3":"1999 Nov 3 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis Hybrid"},{"1":"1187","2":"1.200","3":"1997 Nov 15 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis Hybrid"},{"1":"1188","2":"5.900","3":"1998 Nov 24 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis Hybrid"},{"1":"1189","2":"17.700","3":"1999 Nov 3 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis Hybrid"},{"1":"1206","2":"3.000","3":"1998 Nov 24 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis"},{"1":"1199","2":"0.100","3":"1997 Nov 15 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis"},{"1":"1196","2":"0.800","3":"1997 Nov 15 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis Hybrid"},{"1":"1207","2":"10.900","3":"1999 Nov 3 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis"},{"1":"1177","2":"18.700","3":"1999 Nov 3 (Europe/London)","4":"Harpenden","5":"Miscanthus × giganteus"},{"1":"1197","2":"6.000","3":"1998 Nov 24 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis Hybrid"},{"1":"1200","2":"1.900","3":"1998 Nov 24 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis"},{"1":"1191","2":"1.400","3":"1998 Nov 24 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis Hybrid"},{"1":"1201","2":"8.000","3":"1999 Nov 3 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis"},{"1":"1176","2":"5.900","3":"1998 Nov 24 (Europe/London)","4":"Harpenden","5":"Miscanthus × giganteus"},{"1":"1202","2":"0.100","3":"1997 Nov 15 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis"},{"1":"1175","2":"0.900","3":"1997 Nov 15 (Europe/London)","4":"Harpenden","5":"Miscanthus × giganteus"},{"1":"1174","2":"16.800","3":"1999 Nov 3 (Europe/London)","4":"Harpenden","5":"Miscanthus × giganteus"},{"1":"1179","2":"5.300","3":"1998 Nov 24 (Europe/London)","4":"Harpenden","5":"Miscanthus × giganteus"},{"1":"1180","2":"14.600","3":"1999 Nov 3 (Europe/London)","4":"Harpenden","5":"Miscanthus × giganteus"},{"1":"1192","2":"6.500","3":"1999 Nov 3 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis Hybrid"},{"1":"1203","2":"2.000","3":"1998 Nov 24 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis"},{"1":"1204","2":"7.000","3":"1999 Nov 3 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis"},{"1":"1205","2":"0.200","3":"1997 Nov 15 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis"},{"1":"1181","2":"0.400","3":"1997 Nov 15 (Europe/London)","4":"Harpenden","5":"Miscanthus sacchariflorus"},{"1":"1182","2":"1.900","3":"1998 Nov 24 (Europe/London)","4":"Harpenden","5":"Miscanthus sacchariflorus"},{"1":"1183","2":"11.100","3":"1999 Nov 3 (Europe/London)","4":"Harpenden","5":"Miscanthus sacchariflorus"},{"1":"1209","2":"0.600","3":"1998 Nov 24 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis"},{"1":"1210","2":"4.600","3":"1999 Nov 3 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis"},{"1":"1211","2":"0.200","3":"1997 Nov 15 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis"},{"1":"1212","2":"2.000","3":"1998 Nov 24 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis"},{"1":"1213","2":"5.900","3":"1999 Nov 3 (Europe/London)","4":"Harpenden","5":"Miscanthus sinensis"},{"1":"1173","2":"5.700","3":"1998 Nov 24 (Europe/London)","4":"Harpenden","5":"Miscanthus × giganteus"},{"1":"1223","2":"3.000","3":"1997 Nov 11 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus × giganteus"},{"1":"1222","2":"25.700","3":"1997 Oct 27 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus × giganteus"},{"1":"1255","2":"10.400","3":"1997 Oct 27 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis"},{"1":"1247","2":"0.600","3":"1997 Nov 11 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis"},{"1":"1246","2":"12.800","3":"1997 Oct 27 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis"},{"1":"1245","2":"4.400","3":"1998 Nov 23 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis"},{"1":"1244","2":"0.700","3":"1997 Nov 11 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis"},{"1":"1227","2":"4.600","3":"1998 Nov 23 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sacchariflorus"},{"1":"1224","2":"8.100","3":"1998 Nov 23 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus × giganteus"},{"1":"1256","2":"0.500","3":"1997 Nov 11 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis"},{"1":"1258","2":"9.100","3":"1997 Oct 27 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis"},{"1":"1250","2":"1.000","3":"1997 Nov 11 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis"},{"1":"1221","2":"8.900","3":"1998 Nov 23 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus × giganteus"},{"1":"1216","2":"22.800","3":"1997 Oct 27 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus × giganteus"},{"1":"1217","2":"3.400","3":"1997 Nov 11 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus × giganteus"},{"1":"1218","2":"8.700","3":"1998 Nov 23 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus × giganteus"},{"1":"1253","2":"0.500","3":"1997 Nov 11 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis"},{"1":"1252","2":"12.300","3":"1997 Oct 27 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis"},{"1":"1251","2":"5.000","3":"1998 Nov 23 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis"},{"1":"1219","2":"24.300","3":"1997 Oct 27 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus × giganteus"},{"1":"1220","2":"3.300","3":"1997 Nov 11 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus × giganteus"},{"1":"1254","2":"3.600","3":"1998 Nov 23 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis"},{"1":"1249","2":"10.900","3":"1997 Oct 27 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis"},{"1":"1248","2":"4.500","3":"1998 Nov 23 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis"},{"1":"1235","2":"1.000","3":"1997 Nov 11 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis Hybrid"},{"1":"1236","2":"7.300","3":"1998 Nov 23 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis Hybrid"},{"1":"1237","2":"19.200","3":"1997 Oct 27 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis Hybrid"},{"1":"1229","2":"2.800","3":"1997 Nov 11 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis Hybrid"},{"1":"1230","2":"7.400","3":"1998 Nov 23 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis Hybrid"},{"1":"1238","2":"3.000","3":"1997 Nov 11 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis Hybrid"},{"1":"1239","2":"7.600","3":"1998 Nov 23 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis Hybrid"},{"1":"1240","2":"10.300","3":"1997 Oct 27 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis Hybrid"},{"1":"1241","2":"1.900","3":"1997 Nov 11 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis Hybrid"},{"1":"1242","2":"9.700","3":"1998 Nov 23 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis Hybrid"},{"1":"1233","2":"3.600","3":"1998 Nov 23 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis Hybrid"},{"1":"1234","2":"17.000","3":"1997 Oct 27 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis Hybrid"},{"1":"1257","2":"2.500","3":"1998 Nov 23 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis"},{"1":"1231","2":"20.000","3":"1997 Oct 27 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis Hybrid"},{"1":"1232","2":"1.100","3":"1997 Nov 11 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis Hybrid"},{"1":"1214","2":"3.200","3":"1997 Nov 11 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus × giganteus"},{"1":"1215","2":"8.000","3":"1998 Nov 23 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus × giganteus"},{"1":"1228","2":"12.600","3":"1997 Oct 27 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sacchariflorus"},{"1":"1226","2":"2.900","3":"1997 Nov 11 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sacchariflorus"},{"1":"1225","2":"29.100","3":"1997 Oct 27 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus × giganteus"},{"1":"1243","2":"19.100","3":"1997 Oct 27 (Europe/Berlin)","4":"Sttutgart","5":"Miscanthus sinensis Hybrid"},{"1":"1276","2":"27.200","3":"1999 Oct 6 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis Hybrid"},{"1":"1278","2":"27.200","3":"1998 Oct 15 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis Hybrid"},{"1":"1279","2":"40.900","3":"1999 Oct 6 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis Hybrid"},{"1":"1259","2":"8.400","3":"1997 Oct 27 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus × giganteus"},{"1":"1260","2":"26.900","3":"1998 Oct 15 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus × giganteus"},{"1":"1265","2":"6.000","3":"1997 Oct 27 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus × giganteus"},{"1":"1266","2":"30.300","3":"1998 Oct 15 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus × giganteus"},{"1":"1267","2":"36.800","3":"1999 Oct 6 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus × giganteus"},{"1":"1268","2":"8.100","3":"1997 Oct 27 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus × giganteus"},{"1":"1271","2":"4.400","3":"1997 Oct 27 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sacchariflorus"},{"1":"1272","2":"15.100","3":"1998 Oct 15 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sacchariflorus"},{"1":"1262","2":"4.600","3":"1997 Oct 27 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus × giganteus"},{"1":"1264","2":"36.400","3":"1999 Oct 6 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus × giganteus"},{"1":"1289","2":"5.900","3":"1997 Oct 27 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis"},{"1":"1263","2":"25.500","3":"1998 Oct 15 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus × giganteus"},{"1":"1300","2":"16.100","3":"1999 Oct 6 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis"},{"1":"1301","2":"2.000","3":"1997 Oct 27 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis"},{"1":"1302","2":"8.800","3":"1998 Oct 15 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis"},{"1":"1303","2":"16.100","3":"1999 Oct 6 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis"},{"1":"1281","2":"10.800","3":"1998 Oct 15 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis Hybrid"},{"1":"1275","2":"18.400","3":"1998 Oct 15 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis Hybrid"},{"1":"1274","2":"7.900","3":"1997 Oct 27 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis Hybrid"},{"1":"1292","2":"4.700","3":"1997 Oct 27 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis"},{"1":"1291","2":"16.200","3":"1999 Oct 6 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis"},{"1":"1290","2":"10.600","3":"1998 Oct 15 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis"},{"1":"1283","2":"7.600","3":"1997 Oct 27 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis Hybrid"},{"1":"1284","2":"20.100","3":"1998 Oct 15 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis Hybrid"},{"1":"1288","2":"20.300","3":"1999 Oct 6 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis Hybrid"},{"1":"1277","2":"7.500","3":"1997 Oct 27 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis Hybrid"},{"1":"1293","2":"10.200","3":"1998 Oct 15 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis"},{"1":"1294","2":"16.300","3":"1999 Oct 6 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis"},{"1":"1295","2":"5.700","3":"1997 Oct 27 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis"},{"1":"1297","2":"22.400","3":"1999 Oct 6 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis"},{"1":"1298","2":"5.300","3":"1997 Oct 27 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis"},{"1":"1273","2":"35.200","3":"1999 Oct 6 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sacchariflorus"},{"1":"1296","2":"16.300","3":"1998 Oct 15 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis"},{"1":"1269","2":"25.600","3":"1998 Oct 15 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus × giganteus"},{"1":"1299","2":"11.600","3":"1998 Oct 15 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis"},{"1":"1261","2":"37.800","3":"1999 Oct 6 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus × giganteus"},{"1":"1287","2":"13.600","3":"1998 Oct 15 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis Hybrid"},{"1":"1286","2":"6.300","3":"1997 Oct 27 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis Hybrid"},{"1":"1285","2":"26.300","3":"1999 Oct 6 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis Hybrid"},{"1":"1280","2":"2.500","3":"1997 Oct 27 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis Hybrid"},{"1":"1270","2":"34.700","3":"1999 Oct 6 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus × giganteus"},{"1":"1282","2":"21.000","3":"1999 Oct 6 (Europe/Lisbon)","4":"Lisbon","5":"Miscanthus sinensis Hybrid"},{"1":"3192","2":"11.000","3":"October 9999 (Europe/Rome)","4":"NA","5":"Miscanthus × giganteus"},{"1":"3203","2":"18.000","3":"1994 (Europe/Rome)","4":"NA","5":"Miscanthus × giganteus"},{"1":"3204","2":"13.000","3":"1995 (Europe/Rome)","4":"NA","5":"Miscanthus × giganteus"},{"1":"3201","2":"34.000","3":"October 9999 (Europe/Rome)","4":"NA","5":"Miscanthus × giganteus"},{"1":"3197","2":"16.000","3":"September 9999 (Europe/Rome)","4":"NA","5":"Miscanthus × giganteus"},{"1":"3202","2":"3.000","3":"1993 (Europe/Rome)","4":"NA","5":"Miscanthus × giganteus"},{"1":"1904","2":"20.700","3":"1991 (Europe/Berlin)","4":"Rhine Valley","5":"Miscanthus × giganteus"},{"1":"1902","2":"1.000","3":"1989 (Europe/Berlin)","4":"Rhine Valley","5":"Miscanthus × giganteus"},{"1":"1903","2":"11.300","3":"1990 (Europe/Berlin)","4":"Rhine Valley","5":"Miscanthus × giganteus"},{"1":"1905","2":"30.000","3":"1992 (Europe/Berlin)","4":"Rhine Valley","5":"Miscanthus × giganteus"},{"1":"1906","2":"17.000","3":"1993 (Europe/Berlin)","4":"Rhine Valley","5":"Miscanthus × giganteus"},{"1":"1943","2":"32.000","3":"Week of Feb 28, 1995 (UTC)","4":"NA","5":"Miscanthus × giganteus"},{"1":"1944","2":"34.000","3":"Week of Feb 28, 1996 (UTC)","4":"NA","5":"Miscanthus × giganteus"},{"1":"17009","2":"22.000","3":"March 1994 (Europe/Rome)","4":"Cervia","5":"Miscanthus × giganteus"},{"1":"2309","2":"31.000","3":"October 1993 (Europe/Rome)","4":"Cervia","5":"Miscanthus × giganteus"},{"1":"17008","2":"26.000","3":"January 1994 (Europe/Rome)","4":"Cervia","5":"Miscanthus × giganteus"},{"1":"2307","2":"22.000","3":"January 1993 (Europe/Rome)","4":"Cervia","5":"Miscanthus × giganteus"},{"1":"2306","2":"31.000","3":"October 1992 (Europe/Rome)","4":"Cervia","5":"Miscanthus × giganteus"},{"1":"2308","2":"24.000","3":"March 1993 (Europe/Rome)","4":"Cervia","5":"Miscanthus × giganteus"},{"1":"1965","2":"2.500","3":"1993 (Europe/London)","4":"ADAS Starcross","5":"Miscanthus × giganteus"},{"1":"1964","2":"12.200","3":"1993 (Europe/London)","4":"ADAS Starcross","5":"Miscanthus × giganteus"},{"1":"2883","2":"0.130","3":"1990 (Europe/Berlin)","4":"Fichtel Mountain","5":"Miscanthus × giganteus"},{"1":"2886","2":"9.970","3":"1993 (Europe/Berlin)","4":"Fichtel Mountain","5":"Miscanthus × giganteus"},{"1":"2884","2":"0.480","3":"1991 (Europe/Berlin)","4":"Fichtel Mountain","5":"Miscanthus × giganteus"},{"1":"2885","2":"3.680","3":"1992 (Europe/Berlin)","4":"Fichtel Mountain","5":"Miscanthus × giganteus"},{"1":"2887","2":"0.640","3":"1990 (Europe/Berlin)","4":"Niedere Geest","5":"Miscanthus × giganteus"},{"1":"2888","2":"4.900","3":"1991 (Europe/Berlin)","4":"Niedere Geest","5":"Miscanthus × giganteus"},{"1":"2889","2":"9.530","3":"1992 (Europe/Berlin)","4":"Niedere Geest","5":"Miscanthus × giganteus"},{"1":"2890","2":"13.820","3":"1993 (Europe/Berlin)","4":"Niedere Geest","5":"Miscanthus × giganteus"},{"1":"2907","2":"2.100","3":"1990 (Europe/Berlin)","4":"Ehrendorf","5":"Miscanthus × giganteus"},{"1":"2892","2":"3.260","3":"1991 (Europe/Berlin)","4":"Ehrendorf","5":"Miscanthus × giganteus"},{"1":"2910","2":"20.020","3":"1993 (Europe/Berlin)","4":"Ehrendorf","5":"Miscanthus × giganteus"},{"1":"2891","2":"2.100","3":"1990 (Europe/Berlin)","4":"Ehrendorf","5":"Miscanthus × giganteus"},{"1":"2893","2":"12.700","3":"1992 (Europe/Berlin)","4":"Ehrendorf","5":"Miscanthus × giganteus"},{"1":"2909","2":"18.130","3":"1992 (Europe/Berlin)","4":"Ehrendorf","5":"Miscanthus × giganteus"},{"1":"2894","2":"17.010","3":"1993 (Europe/Berlin)","4":"Ehrendorf","5":"Miscanthus × giganteus"},{"1":"2908","2":"5.400","3":"1991 (Europe/Berlin)","4":"Ehrendorf","5":"Miscanthus × giganteus"},{"1":"2897","2":"22.540","3":"1992 (Europe/Berlin)","4":"Gaul-Berg","5":"Miscanthus × giganteus"},{"1":"2895","2":"0.500","3":"1990 (Europe/Berlin)","4":"Gaul-Berg","5":"Miscanthus × giganteus"},{"1":"2896","2":"3.950","3":"1991 (Europe/Berlin)","4":"Gaul-Berg","5":"Miscanthus × giganteus"},{"1":"2898","2":"17.850","3":"1993 (Europe/Berlin)","4":"Gaul-Berg","5":"Miscanthus × giganteus"},{"1":"2901","2":"15.200","3":"1992 (Europe/Berlin)","4":"Ascheberg","5":"Miscanthus × giganteus"},{"1":"2900","2":"5.080","3":"1991 (Europe/Berlin)","4":"Ascheberg","5":"Miscanthus × giganteus"},{"1":"2899","2":"1.470","3":"1990 (Europe/Berlin)","4":"Ascheberg","5":"Miscanthus × giganteus"},{"1":"2902","2":"18.440","3":"1993 (Europe/Berlin)","4":"Ascheberg","5":"Miscanthus × giganteus"},{"1":"2903","2":"3.460","3":"1990 (Europe/Berlin)","4":"Sulingen","5":"Miscanthus × giganteus"},{"1":"2905","2":"8.800","3":"1992 (Europe/Berlin)","4":"Sulingen","5":"Miscanthus × giganteus"},{"1":"2906","2":"19.010","3":"1993 (Europe/Berlin)","4":"Sulingen","5":"Miscanthus × giganteus"},{"1":"2904","2":"7.010","3":"1991 (Europe/Berlin)","4":"Sulingen","5":"Miscanthus × giganteus"},{"1":"2912","2":"3.870","3":"1991 (Europe/Berlin)","4":"Hallertau","5":"Miscanthus × giganteus"},{"1":"2914","2":"20.430","3":"1993 (Europe/Berlin)","4":"Hallertau","5":"Miscanthus × giganteus"},{"1":"2911","2":"0.280","3":"1990 (Europe/Berlin)","4":"Hallertau","5":"Miscanthus × giganteus"},{"1":"2913","2":"16.200","3":"1992 (Europe/Berlin)","4":"Hallertau","5":"Miscanthus × giganteus"},{"1":"2918","2":"20.880","3":"1993 (Europe/Berlin)","4":"Ampermoos","5":"Miscanthus × giganteus"},{"1":"2915","2":"0.410","3":"1990 (Europe/Berlin)","4":"Ampermoos","5":"Miscanthus × giganteus"},{"1":"2916","2":"8.990","3":"1991 (Europe/Berlin)","4":"Ampermoos","5":"Miscanthus × giganteus"},{"1":"2917","2":"20.140","3":"1992 (Europe/Berlin)","4":"Ampermoos","5":"Miscanthus × giganteus"},{"1":"2919","2":"1.110","3":"1990 (Europe/Berlin)","4":"Donauried","5":"Miscanthus × giganteus"},{"1":"2921","2":"17.680","3":"1992 (Europe/Berlin)","4":"Donauried","5":"Miscanthus × giganteus"},{"1":"2922","2":"23.420","3":"1993 (Europe/Berlin)","4":"Donauried","5":"Miscanthus × giganteus"},{"1":"2920","2":"11.390","3":"1991 (Europe/Berlin)","4":"Donauried","5":"Miscanthus × giganteus"},{"1":"1541","2":"32.610","3":"1997 (Europe/London)","4":"Rothamsted Research","5":"Miscanthus × giganteus"},{"1":"1539","2":"23.690","3":"1996 (Europe/London)","4":"Rothamsted Research","5":"Miscanthus × giganteus"},{"1":"1538","2":"33.800","3":"1997 (Europe/London)","4":"Rothamsted Research","5":"Miscanthus × giganteus"},{"1":"1536","2":"15.560","3":"1995 (Europe/London)","4":"Rothamsted Research","5":"Miscanthus × giganteus"},{"1":"1537","2":"23.750","3":"1996 (Europe/London)","4":"Rothamsted Research","5":"Miscanthus × giganteus"},{"1":"1540","2":"29.880","3":"1997 (Europe/London)","4":"Rothamsted Research","5":"Miscanthus × giganteus"},{"1":"16914","2":"4.900","3":"1994 (Europe/London)","4":"ADAS Arthur Rickwood","5":"Miscanthus × giganteus"},{"1":"2405","2":"20.700","3":"1998 (Europe/London)","4":"ADAS Arthur Rickwood","5":"Miscanthus sacchariflorus"},{"1":"2404","2":"21.200","3":"1997 (Europe/London)","4":"ADAS Arthur Rickwood","5":"Miscanthus sacchariflorus"},{"1":"16915","2":"15.000","3":"1995 (Europe/London)","4":"ADAS Arthur Rickwood","5":"Miscanthus × giganteus"},{"1":"2402","2":"12.100","3":"1995 (Europe/London)","4":"ADAS Arthur Rickwood","5":"Miscanthus sacchariflorus"},{"1":"16913","2":"14.400","3":"1996 (Europe/London)","4":"ADAS Arthur Rickwood","5":"Miscanthus × giganteus"},{"1":"2403","2":"17.200","3":"1996 (Europe/London)","4":"ADAS Arthur Rickwood","5":"Miscanthus sacchariflorus"},{"1":"2401","2":"17.200","3":"1994 (Europe/London)","4":"ADAS Arthur Rickwood","5":"Miscanthus sacchariflorus"},{"1":"16912","2":"11.600","3":"1995 (Europe/London)","4":"ADAS Arthur Rickwood","5":"Miscanthus × giganteus"},{"1":"16911","2":"4.100","3":"1994 (Europe/London)","4":"ADAS Arthur Rickwood","5":"Miscanthus × giganteus"},{"1":"2407","2":"21.400","3":"2000 (Europe/London)","4":"ADAS Arthur Rickwood","5":"Miscanthus sacchariflorus"},{"1":"16916","2":"13.400","3":"1996 (Europe/London)","4":"ADAS Arthur Rickwood","5":"Miscanthus × giganteus"},{"1":"2406","2":"23.100","3":"1999 (Europe/London)","4":"ADAS Arthur Rickwood","5":"Miscanthus sacchariflorus"},{"1":"3160","2":"21.800","3":"1991 (Europe/Berlin)","4":"Ter Apel","5":"Miscanthus sinensis"},{"1":"17035","2":"2.200","3":"1991 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17034","2":"2.700","3":"1991 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17033","2":"14.300","3":"1990 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17032","2":"13.500","3":"1990 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17031","2":"13.500","3":"1990 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17030","2":"13.200","3":"1990 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17029","2":"11.800","3":"1989 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17028","2":"11.800","3":"1989 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17027","2":"11.500","3":"1989 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17026","2":"10.700","3":"1989 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17025","2":"14.000","3":"1988 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17024","2":"14.600","3":"1988 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17023","2":"13.600","3":"1988 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17014","2":"9.600","3":"1986 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"1947","2":"9.500","3":"1993 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"1945","2":"4.620","3":"1993 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17021","2":"11.900","3":"1987 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17016","2":"13.200","3":"1986 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17020","2":"14.800","3":"1987 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17022","2":"10.100","3":"1988 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17019","2":"8.600","3":"1987 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17018","2":"8.300","3":"1987 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17040","2":"4.900","3":"1992 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17039","2":"11.300","3":"1991 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17010","2":"4.900","3":"1985 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17011","2":"4.600","3":"1985 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17041","2":"4.400","3":"1992 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17042","2":"6.300","3":"1992 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"1946","2":"8.940","3":"1993 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17043","2":"6.200","3":"1992 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17017","2":"0.000","3":"1986 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17012","2":"5.900","3":"1985 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17015","2":"11.000","3":"1986 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17013","2":"13.000","3":"1985 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17038","2":"10.000","3":"1991 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17037","2":"12.000","3":"1991 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17044","2":"6.000","3":"1992 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17036","2":"8.600","3":"1991 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17045","2":"6.400","3":"1992 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17046","2":"7.800","3":"1993 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17047","2":"6.000","3":"1993 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17048","2":"7.400","3":"1993 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17049","2":"6.800","3":"1993 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17050","2":"9.700","3":"1993 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"17051","2":"8.900","3":"1993 (Europe/Copenhagen)","4":"Hornum","5":"Miscanthus × giganteus"},{"1":"1939","2":"17.000","3":"1991 (Europe/Berlin)","4":"Veitshoechheim","5":"Miscanthus × giganteus"},{"1":"1931","2":"17.800","3":"1990 (Europe/Berlin)","4":"Veitshoechheim","5":"Miscanthus × giganteus"},{"1":"1930","2":"6.600","3":"1989 (Europe/Berlin)","4":"Veitshoechheim","5":"Miscanthus × giganteus"},{"1":"1929","2":"1.500","3":"1988 (Europe/Berlin)","4":"Veitshoechheim","5":"Miscanthus × giganteus"},{"1":"1927","2":"17.200","3":"1993 (Europe/Berlin)","4":"Veitshoechheim","5":"Miscanthus × giganteus"},{"1":"1926","2":"24.500","3":"1992 (Europe/Berlin)","4":"Veitshoechheim","5":"Miscanthus × giganteus"},{"1":"1925","2":"17.300","3":"1991 (Europe/Berlin)","4":"Veitshoechheim","5":"Miscanthus × giganteus"},{"1":"1923","2":"3.800","3":"1989 (Europe/Berlin)","4":"Veitshoechheim","5":"Miscanthus × giganteus"},{"1":"1935","2":"21.600","3":"1994 (Europe/Berlin)","4":"Veitshoechheim","5":"Miscanthus × giganteus"},{"1":"1940","2":"26.800","3":"1992 (Europe/Berlin)","4":"Veitshoechheim","5":"Miscanthus × giganteus"},{"1":"1928","2":"20.300","3":"1994 (Europe/Berlin)","4":"Veitshoechheim","5":"Miscanthus × giganteus"},{"1":"1932","2":"18.600","3":"1991 (Europe/Berlin)","4":"Veitshoechheim","5":"Miscanthus × giganteus"},{"1":"1937","2":"4.600","3":"1989 (Europe/Berlin)","4":"Veitshoechheim","5":"Miscanthus × giganteus"},{"1":"1941","2":"14.800","3":"1993 (Europe/Berlin)","4":"Veitshoechheim","5":"Miscanthus × giganteus"},{"1":"1936","2":"0.700","3":"1988 (Europe/Berlin)","4":"Veitshoechheim","5":"Miscanthus × giganteus"},{"1":"1938","2":"16.000","3":"1990 (Europe/Berlin)","4":"Veitshoechheim","5":"Miscanthus × giganteus"},{"1":"1933","2":"23.400","3":"1992 (Europe/Berlin)","4":"Veitshoechheim","5":"Miscanthus × giganteus"},{"1":"1942","2":"17.800","3":"1994 (Europe/Berlin)","4":"Veitshoechheim","5":"Miscanthus × giganteus"},{"1":"1934","2":"15.700","3":"1993 (Europe/Berlin)","4":"Veitshoechheim","5":"Miscanthus × giganteus"},{"1":"1922","2":"0.400","3":"1988 (Europe/Berlin)","4":"Veitshoechheim","5":"Miscanthus × giganteus"},{"1":"1924","2":"14.300","3":"1990 (Europe/Berlin)","4":"Veitshoechheim","5":"Miscanthus × giganteus"},{"1":"1961","2":"16.500","3":"1993 (Europe/London)","4":"ADAS Arthur Rickwood-Kilpatrick Fields","5":"Miscanthus × giganteus"},{"1":"1960","2":"24.400","3":"1993 (Europe/London)","4":"ADAS Arthur Rickwood-Kilpatrick Fields","5":"Miscanthus × giganteus"},{"1":"2411","2":"17.300","3":"1997 (Europe/London)","4":"ADAS Rosemaund","5":"Miscanthus sacchariflorus"},{"1":"2410","2":"17.700","3":"1996 (Europe/London)","4":"ADAS Rosemaund","5":"Miscanthus sacchariflorus"},{"1":"2409","2":"17.000","3":"1995 (Europe/London)","4":"ADAS Rosemaund","5":"Miscanthus sacchariflorus"},{"1":"2408","2":"13.600","3":"1994 (Europe/London)","4":"ADAS Rosemaund","5":"Miscanthus sacchariflorus"},{"1":"1963","2":"6.200","3":"1993 (Europe/London)","4":"ADAS Rosemaund","5":"Miscanthus × giganteus"},{"1":"1962","2":"15.800","3":"1993 (Europe/London)","4":"ADAS Rosemaund","5":"Miscanthus × giganteus"},{"1":"2413","2":"17.700","3":"1999 (Europe/London)","4":"ADAS Rosemaund","5":"Miscanthus sacchariflorus"},{"1":"2414","2":"20.800","3":"2000 (Europe/London)","4":"ADAS Rosemaund","5":"Miscanthus sacchariflorus"},{"1":"2412","2":"24.600","3":"1998 (Europe/London)","4":"ADAS Rosemaund","5":"Miscanthus sacchariflorus"},{"1":"2371","2":"22.200","3":"2000 (Europe/London)","4":"Buckfast Abbey Farm","5":"Miscanthus sacchariflorus"},{"1":"2366","2":"14.900","3":"1995 (Europe/London)","4":"Buckfast Abbey Farm","5":"Miscanthus sacchariflorus"},{"1":"2369","2":"16.500","3":"1998 (Europe/London)","4":"Buckfast Abbey Farm","5":"Miscanthus sacchariflorus"},{"1":"2367","2":"19.000","3":"1996 (Europe/London)","4":"Buckfast Abbey Farm","5":"Miscanthus sacchariflorus"},{"1":"2368","2":"20.200","3":"1997 (Europe/London)","4":"Buckfast Abbey Farm","5":"Miscanthus sacchariflorus"},{"1":"2372","2":"17.600","3":"2001 (Europe/London)","4":"Buckfast Abbey Farm","5":"Miscanthus sacchariflorus"},{"1":"2370","2":"19.500","3":"1999 (Europe/London)","4":"Buckfast Abbey Farm","5":"Miscanthus sacchariflorus"},{"1":"1078","2":"15.200","3":"1994 (Europe/Dublin)","4":"Tipperary","5":"Miscanthus × giganteus"},{"1":"1076","2":"19.000","3":"1994 (Europe/Dublin)","4":"Tipperary","5":"Miscanthus × giganteus"},{"1":"1077","2":"13.500","3":"1994 (Europe/Dublin)","4":"Tipperary","5":"Miscanthus × giganteus"},{"1":"16970","2":"24.900","3":"1991 (Europe/Vienna)","4":"St Florian","5":"Miscanthus × giganteus"},{"1":"16974","2":"18.000","3":"1995 (Europe/Vienna)","4":"St Florian","5":"Miscanthus × giganteus"},{"1":"16969","2":"15.700","3":"1990 (Europe/Vienna)","4":"St Florian","5":"Miscanthus × giganteus"},{"1":"16973","2":"20.300","3":"1994 (Europe/Vienna)","4":"St Florian","5":"Miscanthus × giganteus"},{"1":"16972","2":"23.000","3":"1993 (Europe/Vienna)","4":"St Florian","5":"Miscanthus × giganteus"},{"1":"16971","2":"22.700","3":"1992 (Europe/Vienna)","4":"St Florian","5":"Miscanthus × giganteus"},{"1":"16977","2":"19.800","3":"1992 (Europe/Vienna)","4":"Atzenbrugg","5":"Miscanthus × giganteus"},{"1":"16978","2":"18.000","3":"1993 (Europe/Vienna)","4":"Atzenbrugg","5":"Miscanthus × giganteus"},{"1":"16979","2":"19.600","3":"1994 (Europe/Vienna)","4":"Atzenbrugg","5":"Miscanthus × giganteus"},{"1":"16980","2":"17.600","3":"1995 (Europe/Vienna)","4":"Atzenbrugg","5":"Miscanthus × giganteus"},{"1":"16975","2":"8.800","3":"1990 (Europe/Vienna)","4":"Atzenbrugg","5":"Miscanthus × giganteus"},{"1":"16976","2":"22.100","3":"1991 (Europe/Vienna)","4":"Atzenbrugg","5":"Miscanthus × giganteus"},{"1":"16989","2":"20.900","3":"1992 (Europe/Vienna)","4":"Steinbrunn","5":"Miscanthus × giganteus"},{"1":"16987","2":"8.000","3":"1990 (Europe/Vienna)","4":"Steinbrunn","5":"Miscanthus × giganteus"},{"1":"16992","2":"18.700","3":"1995 (Europe/Vienna)","4":"Steinbrunn","5":"Miscanthus × giganteus"},{"1":"16991","2":"17.300","3":"1994 (Europe/Vienna)","4":"Steinbrunn","5":"Miscanthus × giganteus"},{"1":"16990","2":"19.300","3":"1993 (Europe/Vienna)","4":"Steinbrunn","5":"Miscanthus × giganteus"},{"1":"16988","2":"17.500","3":"1991 (Europe/Vienna)","4":"Steinbrunn","5":"Miscanthus × giganteus"},{"1":"16995","2":"28.900","3":"1992 (Europe/Vienna)","4":"Ilz","5":"Miscanthus × giganteus"},{"1":"16994","2":"23.000","3":"1991 (Europe/Vienna)","4":"Ilz","5":"Miscanthus × giganteus"},{"1":"16998","2":"27.600","3":"1995 (Europe/Vienna)","4":"Ilz","5":"Miscanthus × giganteus"},{"1":"16993","2":"12.100","3":"1990 (Europe/Vienna)","4":"Ilz","5":"Miscanthus × giganteus"},{"1":"16997","2":"25.800","3":"1994 (Europe/Vienna)","4":"Ilz","5":"Miscanthus × giganteus"},{"1":"16996","2":"26.100","3":"1993 (Europe/Vienna)","4":"Ilz","5":"Miscanthus × giganteus"},{"1":"16889","2":"5.000","3":"1995 (Europe/Dublin)","4":"Hyperion","5":"Miscanthus × giganteus"},{"1":"16888","2":"1.000","3":"1994 (Europe/Dublin)","4":"Hyperion","5":"Miscanthus × giganteus"},{"1":"16868","2":"1.500","3":"1994 (Europe/Amsterdam)","4":"Institute of Forest Genetics (BFH)","5":"Miscanthus × giganteus"},{"1":"16867","2":"1.700","3":"1994 (Europe/Amsterdam)","4":"Institute of Forest Genetics (BFH)","5":"Miscanthus × giganteus"},{"1":"16869","2":"2.600","3":"1995 (Europe/Amsterdam)","4":"Institute of Forest Genetics (BFH)","5":"Miscanthus × giganteus"},{"1":"16893","2":"9.210","3":"1998 (Europe/Berlin)","4":"Bayerische Landesanstalt für Weinbau und Gartenbau (LWG)","5":"Miscanthus × giganteus"},{"1":"16892","2":"5.570","3":"1997 (Europe/Berlin)","4":"Bayerische Landesanstalt für Weinbau und Gartenbau (LWG)","5":"Miscanthus × giganteus"},{"1":"16890","2":"1.980","3":"1995 (Europe/Berlin)","4":"Bayerische Landesanstalt für Weinbau und Gartenbau (LWG)","5":"Miscanthus × giganteus"},{"1":"16894","2":"10.050","3":"1999 (Europe/Berlin)","4":"Bayerische Landesanstalt für Weinbau und Gartenbau (LWG)","5":"Miscanthus × giganteus"},{"1":"16891","2":"9.130","3":"1996 (Europe/Berlin)","4":"Bayerische Landesanstalt für Weinbau und Gartenbau (LWG)","5":"Miscanthus × giganteus"},{"1":"16895","2":"11.130","3":"2000 (Europe/Berlin)","4":"Bayerische Landesanstalt für Weinbau und Gartenbau (LWG)","5":"Miscanthus × giganteus"},{"1":"16885","2":"21.500","3":"1997 (Europe/Berlin)","4":"Federal Research Center for Agriculture (FAL)","5":"Miscanthus × giganteus"},{"1":"16884","2":"18.300","3":"1996 (Europe/Berlin)","4":"Federal Research Center for Agriculture (FAL)","5":"Miscanthus × giganteus"},{"1":"16882","2":"4.200","3":"1994 (Europe/Berlin)","4":"Federal Research Center for Agriculture (FAL)","5":"Miscanthus × giganteus"},{"1":"16883","2":"11.800","3":"1995 (Europe/Berlin)","4":"Federal Research Center for Agriculture (FAL)","5":"Miscanthus × giganteus"},{"1":"16887","2":"26.200","3":"1999 (Europe/Berlin)","4":"Federal Research Center for Agriculture (FAL)","5":"Miscanthus × giganteus"},{"1":"16886","2":"22.000","3":"1998 (Europe/Berlin)","4":"Federal Research Center for Agriculture (FAL)","5":"Miscanthus × giganteus"},{"1":"16876","2":"17.400","3":"1996 (Europe/Rome)","4":"ENEA-A Tresaia","5":"Miscanthus × giganteus"},{"1":"16874","2":"2.900","3":"1994 (Europe/Rome)","4":"ENEA-A Tresaia","5":"Miscanthus × giganteus"},{"1":"16877","2":"13.500","3":"1997 (Europe/Rome)","4":"ENEA-A Tresaia","5":"Miscanthus × giganteus"},{"1":"16875","2":"8.600","3":"1995 (Europe/Rome)","4":"ENEA-A Tresaia","5":"Miscanthus × giganteus"},{"1":"16878","2":"6.000","3":"1994 (Europe/Rome)","4":"ENEA-B Brasimone","5":"Miscanthus × giganteus"},{"1":"16879","2":"16.700","3":"1995 (Europe/Rome)","4":"ENEA-B Brasimone","5":"Miscanthus × giganteus"},{"1":"16881","2":"19.700","3":"1997 (Europe/Rome)","4":"ENEA-B Brasimone","5":"Miscanthus × giganteus"},{"1":"16880","2":"19.100","3":"1996 (Europe/Rome)","4":"ENEA-B Brasimone","5":"Miscanthus × giganteus"},{"1":"887","2":"24.000","3":"1993 (Europe/Rome)","4":"Pisa","5":"Miscanthus sinensis"},{"1":"888","2":"24.000","3":"1994 (Europe/Rome)","4":"Pisa","5":"Miscanthus sinensis"},{"1":"889","2":"20.500","3":"1995 (Europe/Rome)","4":"Pisa","5":"Miscanthus sinensis"},{"1":"890","2":"17.500","3":"1996 (Europe/Rome)","4":"Pisa","5":"Miscanthus sinensis"},{"1":"886","2":"35.000","3":"1992 (Europe/Rome)","4":"Pisa","5":"Miscanthus sinensis"},{"1":"891","2":"17.000","3":"1997 (Europe/Rome)","4":"Pisa","5":"Miscanthus sinensis"},{"1":"1949","2":"19.000","3":"1995 (Europe/Berlin)","4":"Klein Markow","5":"Miscanthus × giganteus"},{"1":"1948","2":"14.800","3":"1994 (Europe/Berlin)","4":"Klein Markow","5":"Miscanthus × giganteus"},{"1":"1950","2":"28.800","3":"1996 (Europe/Berlin)","4":"Klein Markow","5":"Miscanthus × giganteus"},{"1":"1951","2":"24.000","3":"1994 (Europe/Berlin)","4":"Boitzenhagen","5":"Miscanthus × giganteus"},{"1":"2923","2":"3.720","3":"1990 (Europe/Berlin)","4":"Boitzenhagen","5":"Miscanthus × giganteus"},{"1":"2925","2":"15.300","3":"1992 (Europe/Berlin)","4":"Boitzenhagen","5":"Miscanthus × giganteus"},{"1":"1953","2":"23.700","3":"1996 (Europe/Berlin)","4":"Boitzenhagen","5":"Miscanthus × giganteus"},{"1":"2926","2":"23.890","3":"1993 (Europe/Berlin)","4":"Boitzenhagen","5":"Miscanthus × giganteus"},{"1":"2924","2":"13.690","3":"1991 (Europe/Berlin)","4":"Boitzenhagen","5":"Miscanthus × giganteus"},{"1":"1952","2":"17.700","3":"1995 (Europe/Berlin)","4":"Boitzenhagen","5":"Miscanthus × giganteus"},{"1":"1957","2":"17.500","3":"1994 (Europe/Berlin)","4":"Guntersleben","5":"Miscanthus × giganteus"},{"1":"1959","2":"16.800","3":"1996 (Europe/Berlin)","4":"Guntersleben","5":"Miscanthus × giganteus"},{"1":"1956","2":"33.500","3":"1996 (Europe/Berlin)","4":"Guntersleben","5":"Miscanthus × giganteus"},{"1":"1955","2":"24.300","3":"1995 (Europe/Berlin)","4":"Guntersleben","5":"Miscanthus × giganteus"},{"1":"1954","2":"32.100","3":"1994 (Europe/Berlin)","4":"Guntersleben","5":"Miscanthus × giganteus"},{"1":"1958","2":"16.600","3":"1995 (Europe/Berlin)","4":"Guntersleben","5":"Miscanthus × giganteus"},{"1":"1996","2":"11.700","3":"February 1995 (Europe/Berlin)","4":"Durmersheim","5":"Miscanthus × giganteus"},{"1":"1998","2":"8.900","3":"February 1995 (Europe/Berlin)","4":"Durmersheim","5":"Miscanthus × giganteus"},{"1":"2021","2":"12.400","3":"1996 (Europe/Berlin)","4":"Durmersheim","5":"Miscanthus × giganteus"},{"1":"2001","2":"10.500","3":"February 1995 (Europe/Berlin)","4":"Durmersheim","5":"Miscanthus × giganteus"},{"1":"2022","2":"10.300","3":"1996 (Europe/Berlin)","4":"Durmersheim","5":"Miscanthus × giganteus"},{"1":"2000","2":"13.700","3":"February 1995 (Europe/Berlin)","4":"Durmersheim","5":"Miscanthus × giganteus"},{"1":"1997","2":"12.000","3":"February 1995 (Europe/Berlin)","4":"Durmersheim","5":"Miscanthus × giganteus"},{"1":"2019","2":"13.400","3":"1994 (Europe/Berlin)","4":"Durmersheim","5":"Miscanthus × giganteus"},{"1":"2023","2":"10.200","3":"1994 (Europe/Berlin)","4":"Durmersheim","5":"Miscanthus × giganteus"},{"1":"2002","2":"12.200","3":"February 1995 (Europe/Berlin)","4":"Durmersheim","5":"Miscanthus × giganteus"},{"1":"2020","2":"12.400","3":"1994 (Europe/Berlin)","4":"Durmersheim","5":"Miscanthus × giganteus"},{"1":"1999","2":"8.100","3":"February 1995 (Europe/Berlin)","4":"Durmersheim","5":"Miscanthus × giganteus"},{"1":"984","2":"12.150","3":"2001 (Europe/Istanbul)","4":"Selcuk University","5":"Miscanthus × giganteus"},{"1":"980","2":"6.900","3":"2000 (Europe/Istanbul)","4":"Selcuk University","5":"Miscanthus × giganteus"},{"1":"975","2":"1.560","3":"1999 (Europe/Istanbul)","4":"Selcuk University","5":"Miscanthus × giganteus"},{"1":"976","2":"6.560","3":"2000 (Europe/Istanbul)","4":"Selcuk University","5":"Miscanthus × giganteus"},{"1":"977","2":"7.040","3":"2000 (Europe/Istanbul)","4":"Selcuk University","5":"Miscanthus × giganteus"},{"1":"972","2":"1.573","3":"1999 (Europe/Istanbul)","4":"Selcuk University","5":"Miscanthus × giganteus"},{"1":"971","2":"1.495","3":"1999 (Europe/Istanbul)","4":"Selcuk University","5":"Miscanthus × giganteus"},{"1":"981","2":"12.010","3":"2001 (Europe/Istanbul)","4":"Selcuk University","5":"Miscanthus × giganteus"},{"1":"973","2":"1.644","3":"1999 (Europe/Istanbul)","4":"Selcuk University","5":"Miscanthus × giganteus"},{"1":"978","2":"7.170","3":"2000 (Europe/Istanbul)","4":"Selcuk University","5":"Miscanthus × giganteus"},{"1":"982","2":"12.910","3":"2001 (Europe/Istanbul)","4":"Selcuk University","5":"Miscanthus × giganteus"},{"1":"979","2":"6.580","3":"2000 (Europe/Istanbul)","4":"Selcuk University","5":"Miscanthus × giganteus"},{"1":"985","2":"12.080","3":"2001 (Europe/Istanbul)","4":"Selcuk University","5":"Miscanthus × giganteus"},{"1":"974","2":"1.508","3":"1999 (Europe/Istanbul)","4":"Selcuk University","5":"Miscanthus × giganteus"},{"1":"983","2":"13.190","3":"2001 (Europe/Istanbul)","4":"Selcuk University","5":"Miscanthus × giganteus"},{"1":"17001","2":"31.700","3":"October 1995 (Europe/Athens)","4":"Sperchiada area","5":"Miscanthus × giganteus"},{"1":"16999","2":"2.910","3":"October 1995 (Europe/Athens)","4":"Sperchiada area","5":"Miscanthus × giganteus"},{"1":"16863","2":"30.480","3":"October 1995 (Europe/Athens)","4":"Sperchiada area","5":"Miscanthus × giganteus"},{"1":"16866","2":"20.760","3":"October 1995 (Europe/Athens)","4":"Sperchiada area","5":"Miscanthus × giganteus"},{"1":"16864","2":"36.400","3":"October 1995 (Europe/Athens)","4":"Sperchiada area","5":"Miscanthus × giganteus"},{"1":"17000","2":"24.840","3":"October 1995 (Europe/Athens)","4":"Sperchiada area","5":"Miscanthus × giganteus"},{"1":"16865","2":"29.780","3":"October 1995 (Europe/Athens)","4":"Sperchiada area","5":"Miscanthus × giganteus"},{"1":"907","2":"37.470","3":"1994 (Europe/Athens)","4":"Koutso","5":"Miscanthus × giganteus"},{"1":"906","2":"42.790","3":"1994 (Europe/Athens)","4":"Koutso","5":"Miscanthus × giganteus"},{"1":"899","2":"30.250","3":"1993 (Europe/Athens)","4":"Koutso","5":"Miscanthus × giganteus"},{"1":"16938","2":"11.860","3":"1994 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16958","2":"4.880","3":"1994 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16947","2":"4.240","3":"1993 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16968","2":"9.960","3":"1995 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16967","2":"8.480","3":"1995 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16966","2":"7.150","3":"1995 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16965","2":"6.730","3":"1995 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16964","2":"12.300","3":"1995 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16963","2":"8.210","3":"1995 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16962","2":"10.730","3":"1995 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16961","2":"4.420","3":"1995 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16960","2":"8.640","3":"1994 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16959","2":"8.930","3":"1994 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16957","2":"4.460","3":"1994 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16956","2":"13.460","3":"1994 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16955","2":"13.620","3":"1994 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16954","2":"11.860","3":"1994 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16953","2":"5.670","3":"1994 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16952","2":"1.230","3":"1993 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16951","2":"1.860","3":"1993 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16950","2":"1.040","3":"1993 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16949","2":"0.980","3":"1993 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16948","2":"4.670","3":"1993 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16946","2":"4.470","3":"1993 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16945","2":"2.850","3":"1993 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16944","2":"8.860","3":"1996 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16943","2":"3.800","3":"1995 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16942","2":"2.610","3":"1994 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16941","2":"0.202","3":"1993 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16940","2":"19.890","3":"1996 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16939","2":"10.730","3":"1995 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16937","2":"4.470","3":"1993 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16936","2":"13.800","3":"1996 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16935","2":"7.150","3":"1995 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16934","2":"4.880","3":"1994 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16933","2":"1.040","3":"1993 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16932","2":"33.200","3":"1996 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16931","2":"24.320","3":"1995 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16930","2":"13.410","3":"1994 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"16929","2":"1.880","3":"1993 (Europe/Berlin)","4":"Saxony","5":"Miscanthus × giganteus"},{"1":"2376","2":"19.400","3":"1998 (Europe/London)","4":"ADAS Bridgets","5":"Miscanthus sacchariflorus"},{"1":"2377","2":"18.100","3":"1999 (Europe/London)","4":"ADAS Bridgets","5":"Miscanthus sacchariflorus"},{"1":"2378","2":"23.500","3":"2000 (Europe/London)","4":"ADAS Bridgets","5":"Miscanthus sacchariflorus"},{"1":"2379","2":"16.700","3":"2001 (Europe/London)","4":"ADAS Bridgets","5":"Miscanthus sacchariflorus"},{"1":"2375","2":"15.200","3":"1997 (Europe/London)","4":"ADAS Bridgets","5":"Miscanthus sacchariflorus"},{"1":"2373","2":"0.800","3":"1995 (Europe/London)","4":"ADAS Bridgets","5":"Miscanthus sacchariflorus"},{"1":"2374","2":"7.900","3":"1996 (Europe/London)","4":"ADAS Bridgets","5":"Miscanthus sacchariflorus"},{"1":"2382","2":"4.600","3":"1997 (Europe/London)","4":"ADAS High Mowthorpe","5":"Miscanthus sacchariflorus"},{"1":"2385","2":"8.100","3":"2000 (Europe/London)","4":"ADAS High Mowthorpe","5":"Miscanthus sacchariflorus"},{"1":"2383","2":"8.500","3":"1998 (Europe/London)","4":"ADAS High Mowthorpe","5":"Miscanthus sacchariflorus"},{"1":"2386","2":"16.000","3":"2001 (Europe/London)","4":"ADAS High Mowthorpe","5":"Miscanthus sacchariflorus"},{"1":"2384","2":"11.500","3":"1999 (Europe/London)","4":"ADAS High Mowthorpe","5":"Miscanthus sacchariflorus"},{"1":"2380","2":"0.500","3":"1995 (Europe/London)","4":"ADAS High Mowthorpe","5":"Miscanthus sacchariflorus"},{"1":"2381","2":"1.700","3":"1996 (Europe/London)","4":"ADAS High Mowthorpe","5":"Miscanthus sacchariflorus"},{"1":"2392","2":"17.800","3":"1999 (Europe/London)","4":"ADAS Boxworth","5":"Miscanthus sacchariflorus"},{"1":"2391","2":"13.700","3":"1998 (Europe/London)","4":"ADAS Boxworth","5":"Miscanthus sacchariflorus"},{"1":"2388","2":"4.300","3":"1995 (Europe/London)","4":"ADAS Boxworth","5":"Miscanthus sacchariflorus"},{"1":"2393","2":"17.700","3":"2000 (Europe/London)","4":"ADAS Boxworth","5":"Miscanthus sacchariflorus"},{"1":"2390","2":"16.700","3":"1997 (Europe/London)","4":"ADAS Boxworth","5":"Miscanthus sacchariflorus"},{"1":"2387","2":"0.800","3":"1994 (Europe/London)","4":"ADAS Boxworth","5":"Miscanthus sacchariflorus"},{"1":"2389","2":"8.300","3":"1996 (Europe/London)","4":"ADAS Boxworth","5":"Miscanthus sacchariflorus"},{"1":"989","2":"30.800","3":"February 1995 (UTC)","4":"NA","5":"Miscanthus × giganteus"},{"1":"16873","2":"26.300","3":"1996 (Europe/Athens)","4":"Center of Renewable Energy Sources (CRES)","5":"Miscanthus × giganteus"},{"1":"16872","2":"26.300","3":"1995 (Europe/Athens)","4":"Center of Renewable Energy Sources (CRES)","5":"Miscanthus × giganteus"},{"1":"946","2":"7.680","3":"Week of Feb 25, 1995 (UTC)","4":"NA","5":"Miscanthus × giganteus"},{"1":"2394","2":"0.800","3":"1994 (Europe/London)","4":"ADAS Gleadthorpe","5":"Miscanthus sacchariflorus"},{"1":"2395","2":"2.500","3":"1995 (Europe/London)","4":"ADAS Gleadthorpe","5":"Miscanthus sacchariflorus"},{"1":"2398","2":"12.800","3":"1998 (Europe/London)","4":"ADAS Gleadthorpe","5":"Miscanthus sacchariflorus"},{"1":"2397","2":"13.700","3":"1997 (Europe/London)","4":"ADAS Gleadthorpe","5":"Miscanthus sacchariflorus"},{"1":"2396","2":"4.900","3":"1996 (Europe/London)","4":"ADAS Gleadthorpe","5":"Miscanthus sacchariflorus"},{"1":"2399","2":"12.800","3":"1999 (Europe/London)","4":"ADAS Gleadthorpe","5":"Miscanthus sacchariflorus"},{"1":"2400","2":"10.300","3":"2000 (Europe/London)","4":"ADAS Gleadthorpe","5":"Miscanthus sacchariflorus"},{"1":"1344","2":"4.300","3":"1998 Nov 23 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1343","2":"9.700","3":"1998 Nov 23 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1342","2":"7.500","3":"1998 Nov 23 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1341","2":"7.300","3":"1998 Nov 23 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1340","2":"3.600","3":"1998 Nov 23 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1339","2":"7.400","3":"1998 Nov 23 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1337","2":"8.000","3":"1998 Nov 23 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"1336","2":"8.900","3":"1998 Nov 23 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"1335","2":"8.700","3":"1998 Nov 23 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"1334","2":"8.000","3":"1998 Nov 23 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"1333","2":"0.530","3":"1998 Feb 15 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1332","2":"0.530","3":"1998 Feb 15 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1331","2":"0.770","3":"1998 Feb 15 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1330","2":"0.500","3":"1998 Feb 15 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1329","2":"0.500","3":"1998 Feb 15 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1328","2":"1.100","3":"1998 Feb 15 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1327","2":"2.100","3":"1998 Feb 15 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1326","2":"0.800","3":"1998 Feb 15 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1325","2":"1.100","3":"1998 Feb 15 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1324","2":"1.700","3":"1998 Feb 15 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1322","2":"1.700","3":"1998 Feb 15 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"1321","2":"2.000","3":"1998 Feb 15 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"1320","2":"1.800","3":"1998 Feb 15 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"1319","2":"1.600","3":"1998 Feb 15 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"1318","2":"0.500","3":"1997 Nov 11 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1317","2":"0.500","3":"1997 Nov 11 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1316","2":"0.900","3":"1997 Nov 11 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1315","2":"0.600","3":"1997 Nov 11 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1309","2":"2.400","3":"1997 Nov 11 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1306","2":"2.930","3":"1997 Nov 11 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"1305","2":"2.990","3":"1997 Nov 11 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"1304","2":"2.800","3":"1997 Nov 11 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"1383","2":"12.800","3":"2000 Feb 2 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sacchariflorus"},{"1":"1368","2":"12.800","3":"1999 Nov 20 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sacchariflorus"},{"1":"1308","2":"2.600","3":"1997 Nov 11 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sacchariflorus"},{"1":"1353","2":"4.700","3":"1999 Mar 1 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sacchariflorus"},{"1":"1338","2":"4.600","3":"1998 Nov 23 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sacchariflorus"},{"1":"1310","2":"1.000","3":"1997 Nov 11 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1347","2":"3.600","3":"1998 Nov 23 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1348","2":"2.500","3":"1998 Nov 23 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1349","2":"6.300","3":"1999 Mar 1 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"1350","2":"7.900","3":"1999 Mar 1 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"1351","2":"7.200","3":"1999 Mar 1 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"1352","2":"7.300","3":"1999 Mar 1 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"2018","2":"21.200","3":"1996 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"2017","2":"28.400","3":"1996 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"1354","2":"6.200","3":"1999 Mar 1 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1355","2":"2.700","3":"1999 Mar 1 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1356","2":"7.300","3":"1999 Mar 1 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1357","2":"4.100","3":"1999 Mar 1 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"2016","2":"29.300","3":"1996 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"2015","2":"24.400","3":"1994 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"2008","2":"30.500","3":"February 1995 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"2007","2":"24.300","3":"February 1995 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"1358","2":"7.200","3":"1999 Mar 1 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1359","2":"4.400","3":"1999 Mar 1 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1360","2":"3.700","3":"1999 Mar 1 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1364","2":"23.000","3":"1999 Nov 20 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"1365","2":"24.300","3":"1999 Nov 20 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"1366","2":"25.700","3":"1999 Nov 20 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"1367","2":"29.100","3":"1999 Nov 20 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"1369","2":"20.000","3":"1999 Nov 20 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1314","2":"0.600","3":"1997 Nov 11 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1313","2":"1.700","3":"1997 Nov 11 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1312","2":"2.700","3":"1997 Nov 11 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1370","2":"17.100","3":"1999 Nov 20 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1371","2":"19.300","3":"1999 Nov 20 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1311","2":"0.900","3":"1997 Nov 11 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1372","2":"10.300","3":"1999 Nov 20 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1373","2":"19.100","3":"1999 Nov 20 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1374","2":"12.800","3":"1999 Nov 20 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1375","2":"10.900","3":"1999 Nov 20 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1376","2":"12.400","3":"1999 Nov 20 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1377","2":"10.300","3":"1999 Nov 20 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1323","2":"1.630","3":"1998 Feb 15 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sacchariflorus"},{"1":"1378","2":"9.100","3":"1999 Nov 20 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1379","2":"17.500","3":"2000 Feb 2 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"1380","2":"19.500","3":"2000 Feb 2 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"1381","2":"19.500","3":"2000 Feb 2 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"1382","2":"20.700","3":"2000 Feb 2 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"1384","2":"14.300","3":"2000 Feb 2 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1385","2":"9.500","3":"2000 Feb 2 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1386","2":"14.100","3":"2000 Feb 2 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1387","2":"5.900","3":"2000 Feb 2 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1388","2":"14.300","3":"2000 Feb 2 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis Hybrid"},{"1":"1389","2":"10.300","3":"2000 Feb 2 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1390","2":"9.700","3":"2000 Feb 2 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1391","2":"11.200","3":"2000 Feb 2 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1392","2":"9.000","3":"2000 Feb 2 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1393","2":"6.900","3":"2000 Feb 2 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1307","2":"2.600","3":"1997 Nov 11 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"2014","2":"29.400","3":"1994 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus × giganteus"},{"1":"1346","2":"5.000","3":"1998 Nov 23 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"1345","2":"4.500","3":"1998 Nov 23 (Europe/Berlin)","4":"Ihinger Hof","5":"Miscanthus sinensis"},{"1":"2012","2":"23.000","3":"1996 (Europe/Berlin)","4":"Gutenzell-Hürbel","5":"Miscanthus × giganteus"},{"1":"2009","2":"20.200","3":"1994 (Europe/Berlin)","4":"Gutenzell-Hürbel","5":"Miscanthus × giganteus"},{"1":"17007","2":"22.600","3":"1996 (Europe/Berlin)","4":"Gutenzell-Hürbel","5":"Miscanthus × giganteus"},{"1":"17006","2":"21.200","3":"1996 (Europe/Berlin)","4":"Gutenzell-Hürbel","5":"Miscanthus × giganteus"},{"1":"17005","2":"19.800","3":"1995 (Europe/Berlin)","4":"Gutenzell-Hürbel","5":"Miscanthus × giganteus"},{"1":"17004","2":"21.000","3":"1995 (Europe/Berlin)","4":"Gutenzell-Hürbel","5":"Miscanthus × giganteus"},{"1":"17003","2":"16.900","3":"1994 (Europe/Berlin)","4":"Gutenzell-Hürbel","5":"Miscanthus × giganteus"},{"1":"17002","2":"13.700","3":"1994 (Europe/Berlin)","4":"Gutenzell-Hürbel","5":"Miscanthus × giganteus"},{"1":"2006","2":"16.500","3":"February 1995 (Europe/Berlin)","4":"Gutenzell-Hürbel","5":"Miscanthus × giganteus"},{"1":"2003","2":"14.400","3":"February 1995 (Europe/Berlin)","4":"Gutenzell-Hürbel","5":"Miscanthus × giganteus"},{"1":"2013","2":"13.300","3":"1994 (Europe/Berlin)","4":"Gutenzell-Hürbel","5":"Miscanthus × giganteus"},{"1":"2011","2":"15.100","3":"1994 (Europe/Berlin)","4":"Gutenzell-Hürbel","5":"Miscanthus × giganteus"},{"1":"2010","2":"33.400","3":"1996 (Europe/Berlin)","4":"Gutenzell-Hürbel","5":"Miscanthus × giganteus"},{"1":"2004","2":"12.700","3":"February 1995 (Europe/Berlin)","4":"Gutenzell-Hürbel","5":"Miscanthus × giganteus"},{"1":"2005","2":"16.200","3":"February 1995 (Europe/Berlin)","4":"Gutenzell-Hürbel","5":"Miscanthus × giganteus"},{"1":"927","2":"17.960","3":"1993 Feb 17 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"928","2":"36.720","3":"1993 Dec 10 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"929","2":"13.980","3":"1994 Jan 28 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"914","2":"28.020","3":"1993 Nov 26 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"934","2":"18.720","3":"1991 Nov 29 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"935","2":"16.460","3":"1992 Nov 4 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"921","2":"31.830","3":"1992 Nov 4 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"915","2":"21.990","3":"1994 Jan 28 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"926","2":"36.650","3":"1992 Nov 4 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"925","2":"22.290","3":"1992 Jan 24 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"931","2":"22.000","3":"1993 Feb 27 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"930","2":"31.310","3":"1992 Nov 4 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"919","2":"24.750","3":"1993 Dec 10 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"920","2":"10.810","3":"1994 Jan 28 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"936","2":"33.470","3":"1992 Jan 24 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"933","2":"21.660","3":"1994 Jan 28 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"932","2":"30.580","3":"1993 Dec 10 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"912","2":"30.410","3":"1992 Nov 4 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"937","2":"16.270","3":"1993 Feb 28 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"938","2":"28.840","3":"1993 Dec 10 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"922","2":"23.340","3":"1993 Feb 17 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"923","2":"33.830","3":"1993 Nov 26 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"924","2":"20.770","3":"1994 Jan 28 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"916","2":"18.760","3":"1992 Jan 24 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"917","2":"29.430","3":"1992 Nov 4 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"918","2":"14.430","3":"1993 Feb 17 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"939","2":"12.630","3":"1994 Jan 28 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"913","2":"20.340","3":"1993 Feb 17 (Europe/Athens)","4":"NA","5":"Miscanthus × giganteus"},{"1":"16923","2":"16.600","3":"1996 (Europe/London)","4":"Essex University","5":"Miscanthus × giganteus"},{"1":"16921","2":"8.900","3":"1994 (Europe/London)","4":"Essex University","5":"Miscanthus × giganteus"},{"1":"16922","2":"16.500","3":"1995 (Europe/London)","4":"Essex University","5":"Miscanthus × giganteus"},{"1":"7503","2":"3.960","3":"[date unspecified or unknown]","4":"Sugadaira Montane Research Center","5":"Miscanthus sinensis"},{"1":"7499","2":"62.730","3":"Date Level of Confidence Unknown","4":"Sugadaira Montane Research Center","5":"Miscanthus sinensis"},{"1":"7498","2":"69.650","3":"Date Level of Confidence Unknown","4":"Sugadaira Montane Research Center","5":"Miscanthus sinensis"},{"1":"7504","2":"13.420","3":"Date Level of Confidence Unknown","4":"Sugadaira Montane Research Center","5":"Miscanthus sinensis"},{"1":"16986","2":"22.700","3":"1995 (Europe/Vienna)","4":"Markgraf","5":"Miscanthus × giganteus"},{"1":"16985","2":"21.400","3":"1994 (Europe/Vienna)","4":"Markgraf","5":"Miscanthus × giganteus"},{"1":"16984","2":"23.000","3":"1993 (Europe/Vienna)","4":"Markgraf","5":"Miscanthus × giganteus"},{"1":"16981","2":"14.800","3":"1990 (Europe/Vienna)","4":"Markgraf","5":"Miscanthus × giganteus"},{"1":"16983","2":"21.600","3":"1992 (Europe/Vienna)","4":"Markgraf","5":"Miscanthus × giganteus"},{"1":"16982","2":"35.500","3":"1991 (Europe/Vienna)","4":"Markgraf","5":"Miscanthus × giganteus"},{"1":"16478","2":"20.000","3":"Week of Nov 30, 2011 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16477","2":"19.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16469","2":"1.800","3":"Week of Dec 2, 2009 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16468","2":"0.700","3":"Week of Dec 2, 2009 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16467","2":"0.250","3":"Week of Dec 2, 2009 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16481","2":"27.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16482","2":"30.000","3":"Week of Nov 30, 2011 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16473","2":"4.400","3":"Week of Dec 16, 2010 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16472","2":"3.700","3":"Week of Dec 16, 2010 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16471","2":"3.500","3":"Week of Dec 16, 2010 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16470","2":"2.200","3":"Week of Dec 2, 2009 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16857","2":"30.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16858","2":"29.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16856","2":"28.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16855","2":"25.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16850","2":"18.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16849","2":"28.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16848","2":"28.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16847","2":"23.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16842","2":"43.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16841","2":"34.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16840","2":"43.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16479","2":"20.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16480","2":"24.000","3":"Week of Nov 30, 2011 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16476","2":"18.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16475","2":"18.000","3":"Week of Nov 30, 2011 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16839","2":"36.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16474","2":"5.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"University of Illinois- South Farms / Crop Science Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16825","2":"21.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"Orr Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16823","2":"20.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"Orr Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16831","2":"17.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Orr Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16826","2":"18.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"Orr Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16817","2":"31.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"Orr Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16816","2":"32.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"Orr Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16818","2":"38.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"Orr Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16833","2":"23.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Orr Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16824","2":"22.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"Orr Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16832","2":"19.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Orr Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16834","2":"30.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Orr Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16815","2":"32.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"Orr Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16807","2":"17.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Central Illinois Irrigated Growers Association","5":"Miscanthus × giganteus"},{"1":"16810","2":"18.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Central Illinois Irrigated Growers Association","5":"Miscanthus × giganteus"},{"1":"16809","2":"14.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Central Illinois Irrigated Growers Association","5":"Miscanthus × giganteus"},{"1":"16808","2":"20.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Central Illinois Irrigated Growers Association","5":"Miscanthus × giganteus"},{"1":"16802","2":"19.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"Central Illinois Irrigated Growers Association","5":"Miscanthus × giganteus"},{"1":"16801","2":"17.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"Central Illinois Irrigated Growers Association","5":"Miscanthus × giganteus"},{"1":"16800","2":"10.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"Central Illinois Irrigated Growers Association","5":"Miscanthus × giganteus"},{"1":"16799","2":"14.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"Central Illinois Irrigated Growers Association","5":"Miscanthus × giganteus"},{"1":"16794","2":"37.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"Central Illinois Irrigated Growers Association","5":"Miscanthus × giganteus"},{"1":"16793","2":"34.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"Central Illinois Irrigated Growers Association","5":"Miscanthus × giganteus"},{"1":"16792","2":"42.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"Central Illinois Irrigated Growers Association","5":"Miscanthus × giganteus"},{"1":"16791","2":"34.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"Central Illinois Irrigated Growers Association","5":"Miscanthus × giganteus"},{"1":"16784","2":"21.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Wayne County Extension Office","5":"Miscanthus × giganteus"},{"1":"16767","2":"49.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"Wayne County Extension Office","5":"Miscanthus × giganteus"},{"1":"16777","2":"32.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"Wayne County Extension Office","5":"Miscanthus × giganteus"},{"1":"16786","2":"23.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Wayne County Extension Office","5":"Miscanthus × giganteus"},{"1":"16785","2":"23.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Wayne County Extension Office","5":"Miscanthus × giganteus"},{"1":"16775","2":"22.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"Wayne County Extension Office","5":"Miscanthus × giganteus"},{"1":"16770","2":"50.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"Wayne County Extension Office","5":"Miscanthus × giganteus"},{"1":"16769","2":"50.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"Wayne County Extension Office","5":"Miscanthus × giganteus"},{"1":"16768","2":"46.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"Wayne County Extension Office","5":"Miscanthus × giganteus"},{"1":"16776","2":"34.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"Wayne County Extension Office","5":"Miscanthus × giganteus"},{"1":"16778","2":"29.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"Wayne County Extension Office","5":"Miscanthus × giganteus"},{"1":"16783","2":"22.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Wayne County Extension Office","5":"Miscanthus × giganteus"},{"1":"16679","2":"17.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"Brownstown Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16680","2":"17.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"Brownstown Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16681","2":"23.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"Brownstown Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16682","2":"26.000","3":"Week of Dec 3, 2008 (America/Chicago)","4":"Brownstown Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16687","2":"11.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"Brownstown Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16688","2":"17.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"Brownstown Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16689","2":"16.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"Brownstown Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16690","2":"20.000","3":"Week of Dec 2, 2009 (America/Chicago)","4":"Brownstown Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16697","2":"24.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Brownstown Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16698","2":"24.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Brownstown Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16695","2":"21.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Brownstown Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16696","2":"27.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Brownstown Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16453","2":"0.200","3":"Week of Dec 16, 2010 (America/New_York)","4":"Southeast Georgia Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16460","2":"5.400","3":"Week of Dec 16, 2010 (America/New_York)","4":"Southeast Georgia Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16459","2":"4.900","3":"Week of Dec 16, 2010 (America/New_York)","4":"Southeast Georgia Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16458","2":"4.500","3":"Week of Dec 16, 2010 (America/New_York)","4":"Southeast Georgia Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16457","2":"3.300","3":"Week of Dec 16, 2010 (America/New_York)","4":"Southeast Georgia Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16454","2":"0.300","3":"Week of Dec 16, 2010 (America/New_York)","4":"Southeast Georgia Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16456","2":"0.500","3":"Week of Dec 16, 2010 (America/New_York)","4":"Southeast Georgia Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16455","2":"0.400","3":"Week of Dec 16, 2010 (America/New_York)","4":"Southeast Georgia Research and Education Center","5":"Miscanthus × giganteus"},{"1":"16507","2":"15.000","3":"Week of Nov 30, 2011 (America/New_York)","4":"Kentucky Seed Improvement Association","5":"Miscanthus × giganteus"},{"1":"16506","2":"15.000","3":"Week of Dec 16, 2010 (America/New_York)","4":"Kentucky Seed Improvement Association","5":"Miscanthus × giganteus"},{"1":"16505","2":"14.000","3":"Week of Dec 16, 2010 (America/New_York)","4":"Kentucky Seed Improvement Association","5":"Miscanthus × giganteus"},{"1":"16504","2":"13.000","3":"Week of Dec 16, 2010 (America/New_York)","4":"Kentucky Seed Improvement Association","5":"Miscanthus × giganteus"},{"1":"16503","2":"12.000","3":"Week of Nov 30, 2011 (America/New_York)","4":"Kentucky Seed Improvement Association","5":"Miscanthus × giganteus"},{"1":"16502","2":"1.400","3":"Week of Dec 16, 2010 (America/New_York)","4":"Kentucky Seed Improvement Association","5":"Miscanthus × giganteus"},{"1":"16508","2":"18.000","3":"Week of Dec 16, 2010 (America/New_York)","4":"Kentucky Seed Improvement Association","5":"Miscanthus × giganteus"},{"1":"16509","2":"18.000","3":"Week of Nov 30, 2011 (America/New_York)","4":"Kentucky Seed Improvement Association","5":"Miscanthus × giganteus"},{"1":"16510","2":"19.000","3":"Week of Nov 30, 2011 (America/New_York)","4":"Kentucky Seed Improvement Association","5":"Miscanthus × giganteus"},{"1":"16501","2":"1.200","3":"Week of Dec 16, 2010 (America/New_York)","4":"Kentucky Seed Improvement Association","5":"Miscanthus × giganteus"},{"1":"16500","2":"1.100","3":"Week of Dec 16, 2010 (America/New_York)","4":"Kentucky Seed Improvement Association","5":"Miscanthus × giganteus"},{"1":"16499","2":"1.000","3":"Week of Dec 16, 2010 (America/New_York)","4":"Kentucky Seed Improvement Association","5":"Miscanthus × giganteus"},{"1":"16526","2":"13.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Louisiana State University AgCenter Botanic Gardens","5":"Miscanthus × giganteus"},{"1":"16525","2":"12.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Louisiana State University AgCenter Botanic Gardens","5":"Miscanthus × giganteus"},{"1":"16524","2":"12.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Louisiana State University AgCenter Botanic Gardens","5":"Miscanthus × giganteus"},{"1":"16523","2":"10.000","3":"Week of Nov 30, 2011 (America/Chicago)","4":"Louisiana State University AgCenter Botanic Gardens","5":"Miscanthus × giganteus"},{"1":"16522","2":"9.700","3":"Week of Nov 30, 2011 (America/Chicago)","4":"Louisiana State University AgCenter Botanic Gardens","5":"Miscanthus × giganteus"},{"1":"16521","2":"9.100","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Louisiana State University AgCenter Botanic Gardens","5":"Miscanthus × giganteus"},{"1":"16520","2":"8.600","3":"Week of Nov 30, 2011 (America/Chicago)","4":"Louisiana State University AgCenter Botanic Gardens","5":"Miscanthus × giganteus"},{"1":"16519","2":"5.400","3":"Week of Nov 30, 2011 (America/Chicago)","4":"Louisiana State University AgCenter Botanic Gardens","5":"Miscanthus × giganteus"},{"1":"16537","2":"6.900","3":"Week of Dec 2, 2009 (America/Detroit)","4":"Great Lakes Bioenergy Research Center (GLBRC), W.K. Kellogg Biological Research Station","5":"Miscanthus × giganteus"},{"1":"16575","2":"14.000","3":"Week of Jul 1, 2005 (America/Detroit)","4":"Great Lakes Bioenergy Research Center (GLBRC), W.K. Kellogg Biological Research Station","5":"Miscanthus × giganteus"},{"1":"16577","2":"17.000","3":"Week of Jul 1, 2005 (America/Detroit)","4":"Great Lakes Bioenergy Research Center (GLBRC), W.K. Kellogg Biological Research Station","5":"Miscanthus × giganteus"},{"1":"16579","2":"18.000","3":"Week of Jul 1, 2005 (America/Detroit)","4":"Great Lakes Bioenergy Research Center (GLBRC), W.K. Kellogg Biological Research Station","5":"Miscanthus × giganteus"},{"1":"16539","2":"11.000","3":"Week of Dec 16, 2010 (America/Detroit)","4":"Great Lakes Bioenergy Research Center (GLBRC), W.K. Kellogg Biological Research Station","5":"Miscanthus × giganteus"},{"1":"16540","2":"11.000","3":"Week of Dec 16, 2010 (America/Detroit)","4":"Great Lakes Bioenergy Research Center (GLBRC), W.K. Kellogg Biological Research Station","5":"Miscanthus × giganteus"},{"1":"16581","2":"22.000","3":"Week of Jul 2, 2005 (America/Detroit)","4":"Great Lakes Bioenergy Research Center (GLBRC), W.K. Kellogg Biological Research Station","5":"Miscanthus × giganteus"},{"1":"16546","2":"32.000","3":"Week of Nov 30, 2011 (America/Detroit)","4":"Great Lakes Bioenergy Research Center (GLBRC), W.K. Kellogg Biological Research Station","5":"Miscanthus × giganteus"},{"1":"16570","2":"1.500","3":"Week of Jun 30, 2005 (America/Detroit)","4":"Great Lakes Bioenergy Research Center (GLBRC), W.K. Kellogg Biological Research Station","5":"Miscanthus × giganteus"},{"1":"16571","2":"2.300","3":"Week of Jun 30, 2005 (America/Detroit)","4":"Great Lakes Bioenergy Research Center (GLBRC), W.K. Kellogg Biological Research Station","5":"Miscanthus × giganteus"},{"1":"16572","2":"2.800","3":"Week of Jun 30, 2005 (America/Detroit)","4":"Great Lakes Bioenergy Research Center (GLBRC), W.K. Kellogg Biological Research Station","5":"Miscanthus × giganteus"},{"1":"16538","2":"8.700","3":"Week of Dec 2, 2009 (America/Detroit)","4":"Great Lakes Bioenergy Research Center (GLBRC), W.K. Kellogg Biological Research Station","5":"Miscanthus × giganteus"},{"1":"16541","2":"13.000","3":"Week of Dec 2, 2009 (America/Detroit)","4":"Great Lakes Bioenergy Research Center (GLBRC), W.K. Kellogg Biological Research Station","5":"Miscanthus × giganteus"},{"1":"16536","2":"4.700","3":"Week of Dec 16, 2010 (America/Detroit)","4":"Great Lakes Bioenergy Research Center (GLBRC), W.K. Kellogg Biological Research Station","5":"Miscanthus × giganteus"},{"1":"16542","2":"15.000","3":"Week of Dec 16, 2010 (America/Detroit)","4":"Great Lakes Bioenergy Research Center (GLBRC), W.K. Kellogg Biological Research Station","5":"Miscanthus × giganteus"},{"1":"16576","2":"17.000","3":"Week of Jul 2, 2005 (America/Detroit)","4":"Great Lakes Bioenergy Research Center (GLBRC), W.K. Kellogg Biological Research Station","5":"Miscanthus × giganteus"},{"1":"16578","2":"18.000","3":"Week of Jul 2, 2005 (America/Detroit)","4":"Great Lakes Bioenergy Research Center (GLBRC), W.K. Kellogg Biological Research Station","5":"Miscanthus × giganteus"},{"1":"16580","2":"19.000","3":"Week of Jul 2, 2005 (America/Detroit)","4":"Great Lakes Bioenergy Research Center (GLBRC), W.K. Kellogg Biological Research Station","5":"Miscanthus × giganteus"},{"1":"16574","2":"6.400","3":"Week of Jul 1, 2005 (America/Detroit)","4":"Great Lakes Bioenergy Research Center (GLBRC), W.K. Kellogg Biological Research Station","5":"Miscanthus × giganteus"},{"1":"16545","2":"29.000","3":"Week of Nov 30, 2011 (America/Detroit)","4":"Great Lakes Bioenergy Research Center (GLBRC), W.K. Kellogg Biological Research Station","5":"Miscanthus × giganteus"},{"1":"16544","2":"24.000","3":"Week of Nov 30, 2011 (America/Detroit)","4":"Great Lakes Bioenergy Research Center (GLBRC), W.K. Kellogg Biological Research Station","5":"Miscanthus × giganteus"},{"1":"16543","2":"15.000","3":"Week of Nov 30, 2011 (America/Detroit)","4":"Great Lakes Bioenergy Research Center (GLBRC), W.K. Kellogg Biological Research Station","5":"Miscanthus × giganteus"},{"1":"16573","2":"3.900","3":"Week of Jun 30, 2005 (America/Detroit)","4":"Great Lakes Bioenergy Research Center (GLBRC), W.K. Kellogg Biological Research Station","5":"Miscanthus × giganteus"},{"1":"16535","2":"2.500","3":"Week of Dec 2, 2009 (America/Detroit)","4":"Great Lakes Bioenergy Research Center (GLBRC), W.K. Kellogg Biological Research Station","5":"Miscanthus × giganteus"},{"1":"16583","2":"0.800","3":"Week of Jul 1, 2005 (America/Chicago)","4":"Mississippi State University Crosby Arboretum","5":"Miscanthus × giganteus"},{"1":"16584","2":"0.980","3":"Week of Jul 1, 2005 (America/Chicago)","4":"Mississippi State University Crosby Arboretum","5":"Miscanthus × giganteus"},{"1":"16585","2":"1.000","3":"Week of Jul 1, 2005 (America/Chicago)","4":"Mississippi State University Crosby Arboretum","5":"Miscanthus × giganteus"},{"1":"16582","2":"0.760","3":"Week of Jul 1, 2005 (America/Chicago)","4":"Mississippi State University Crosby Arboretum","5":"Miscanthus × giganteus"},{"1":"16605","2":"29.000","3":"Week of Nov 30, 2011 (America/Chicago)","4":"Mississippi State University Crosby Arboretum","5":"Miscanthus × giganteus"},{"1":"16604","2":"29.000","3":"Week of Nov 30, 2011 (America/Chicago)","4":"Mississippi State University Crosby Arboretum","5":"Miscanthus × giganteus"},{"1":"16600","2":"11.000","3":"Week of Nov 30, 2011 (America/Chicago)","4":"Mississippi State University Crosby Arboretum","5":"Miscanthus × giganteus"},{"1":"16603","2":"19.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Mississippi State University Crosby Arboretum","5":"Miscanthus × giganteus"},{"1":"16602","2":"19.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Mississippi State University Crosby Arboretum","5":"Miscanthus × giganteus"},{"1":"16601","2":"14.000","3":"Week of Nov 30, 2011 (America/Chicago)","4":"Mississippi State University Crosby Arboretum","5":"Miscanthus × giganteus"},{"1":"16599","2":"9.400","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Mississippi State University Crosby Arboretum","5":"Miscanthus × giganteus"},{"1":"16598","2":"6.900","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Mississippi State University Crosby Arboretum","5":"Miscanthus × giganteus"},{"1":"16597","2":"0.970","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Mississippi State University Crosby Arboretum","5":"Miscanthus × giganteus"},{"1":"16595","2":"0.800","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Mississippi State University Crosby Arboretum","5":"Miscanthus × giganteus"},{"1":"16594","2":"0.580","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Mississippi State University Crosby Arboretum","5":"Miscanthus × giganteus"},{"1":"16593","2":"18.000","3":"Week of Jul 2, 2005 (America/Chicago)","4":"Mississippi State University Crosby Arboretum","5":"Miscanthus × giganteus"},{"1":"16592","2":"18.000","3":"Week of Jul 2, 2005 (America/Chicago)","4":"Mississippi State University Crosby Arboretum","5":"Miscanthus × giganteus"},{"1":"16591","2":"16.000","3":"Week of Jul 1, 2005 (America/Chicago)","4":"Mississippi State University Crosby Arboretum","5":"Miscanthus × giganteus"},{"1":"16590","2":"15.000","3":"Week of Jul 2, 2005 (America/Chicago)","4":"Mississippi State University Crosby Arboretum","5":"Miscanthus × giganteus"},{"1":"16589","2":"14.000","3":"Week of Jul 2, 2005 (America/Chicago)","4":"Mississippi State University Crosby Arboretum","5":"Miscanthus × giganteus"},{"1":"16588","2":"14.000","3":"Week of Jul 1, 2005 (America/Chicago)","4":"Mississippi State University Crosby Arboretum","5":"Miscanthus × giganteus"},{"1":"16587","2":"14.000","3":"Week of Jul 1, 2005 (America/Chicago)","4":"Mississippi State University Crosby Arboretum","5":"Miscanthus × giganteus"},{"1":"16586","2":"11.000","3":"Week of Jul 1, 2005 (America/Chicago)","4":"Mississippi State University Crosby Arboretum","5":"Miscanthus × giganteus"},{"1":"16596","2":"0.850","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Mississippi State University Crosby Arboretum","5":"Miscanthus × giganteus"},{"1":"16622","2":"6.400","3":"Week of Nov 30, 2011 (America/New_York)","4":"Rutgers Vegetable Research Farm 3","5":"Miscanthus × giganteus"},{"1":"16618","2":"0.320","3":"Week of Dec 16, 2010 (America/New_York)","4":"Rutgers Vegetable Research Farm 3","5":"Miscanthus × giganteus"},{"1":"16623","2":"13.000","3":"Week of Nov 30, 2011 (America/New_York)","4":"Rutgers Vegetable Research Farm 3","5":"Miscanthus × giganteus"},{"1":"16619","2":"0.420","3":"Week of Dec 16, 2010 (America/New_York)","4":"Rutgers Vegetable Research Farm 3","5":"Miscanthus × giganteus"},{"1":"16620","2":"1.700","3":"Week of Dec 16, 2010 (America/New_York)","4":"Rutgers Vegetable Research Farm 3","5":"Miscanthus × giganteus"},{"1":"16621","2":"2.500","3":"Week of Nov 30, 2011 (America/New_York)","4":"Rutgers Vegetable Research Farm 3","5":"Miscanthus × giganteus"},{"1":"16641","2":"11.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Cimarron valley research station","5":"Miscanthus × giganteus"},{"1":"16631","2":"0.680","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Cimarron valley research station","5":"Miscanthus × giganteus"},{"1":"16642","2":"12.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Cimarron valley research station","5":"Miscanthus × giganteus"},{"1":"16632","2":"0.970","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Cimarron valley research station","5":"Miscanthus × giganteus"},{"1":"16633","2":"1.100","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Cimarron valley research station","5":"Miscanthus × giganteus"},{"1":"16634","2":"1.100","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Cimarron valley research station","5":"Miscanthus × giganteus"},{"1":"16635","2":"5.600","3":"Week of Nov 30, 2011 (America/Chicago)","4":"Cimarron valley research station","5":"Miscanthus × giganteus"},{"1":"16636","2":"6.200","3":"Week of Nov 30, 2011 (America/Chicago)","4":"Cimarron valley research station","5":"Miscanthus × giganteus"},{"1":"16637","2":"6.300","3":"Week of Nov 30, 2011 (America/Chicago)","4":"Cimarron valley research station","5":"Miscanthus × giganteus"},{"1":"16638","2":"7.100","3":"Week of Nov 30, 2011 (America/Chicago)","4":"Cimarron valley research station","5":"Miscanthus × giganteus"},{"1":"16639","2":"10.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Cimarron valley research station","5":"Miscanthus × giganteus"},{"1":"16640","2":"11.000","3":"Week of Dec 16, 2010 (America/Chicago)","4":"Cimarron valley research station","5":"Miscanthus × giganteus"},{"1":"16658","2":"7.600","3":"Week of Nov 30, 2011 (America/Toronto)","4":"Elora Research Station","5":"Miscanthus"},{"1":"16655","2":"5.300","3":"Week of Nov 30, 2011 (America/Toronto)","4":"Elora Research Station","5":"Miscanthus"},{"1":"16656","2":"6.700","3":"Week of Nov 30, 2011 (America/Toronto)","4":"Elora Research Station","5":"Miscanthus"},{"1":"16657","2":"7.500","3":"Week of Nov 30, 2011 (America/Toronto)","4":"Elora Research Station","5":"Miscanthus"},{"1":"16665","2":"6.200","3":"Week of Nov 30, 2011 (America/Chicago)","4":"USDA North Central Agricultural Research Laboratory","5":"Miscanthus × giganteus"},{"1":"16666","2":"6.400","3":"Week of Dec 16, 2010 (America/Chicago)","4":"USDA North Central Agricultural Research Laboratory","5":"Miscanthus × giganteus"},{"1":"16667","2":"6.500","3":"Week of Dec 16, 2010 (America/Chicago)","4":"USDA North Central Agricultural Research Laboratory","5":"Miscanthus × giganteus"},{"1":"16668","2":"6.500","3":"Week of Dec 16, 2010 (America/Chicago)","4":"USDA North Central Agricultural Research Laboratory","5":"Miscanthus × giganteus"},{"1":"16669","2":"7.100","3":"Week of Nov 30, 2011 (America/Chicago)","4":"USDA North Central Agricultural Research Laboratory","5":"Miscanthus × giganteus"},{"1":"16670","2":"8.400","3":"Week of Dec 16, 2010 (America/Chicago)","4":"USDA North Central Agricultural Research Laboratory","5":"Miscanthus × giganteus"},{"1":"16663","2":"3.400","3":"Week of Nov 30, 2011 (America/Chicago)","4":"USDA North Central Agricultural Research Laboratory","5":"Miscanthus × giganteus"},{"1":"16664","2":"4.000","3":"Week of Nov 30, 2011 (America/Chicago)","4":"USDA North Central Agricultural Research Laboratory","5":"Miscanthus × giganteus"},{"1":"16904","2":"14.000","3":"1999 (UTC)","4":"Trinity College Dublin (TCD)","5":"Miscanthus × giganteus"},{"1":"16901","2":"7.700","3":"1996 (UTC)","4":"Trinity College Dublin (TCD)","5":"Miscanthus × giganteus"},{"1":"16903","2":"13.600","3":"1998 (UTC)","4":"Trinity College Dublin (TCD)","5":"Miscanthus × giganteus"},{"1":"16900","2":"5.300","3":"1995 (UTC)","4":"Trinity College Dublin (TCD)","5":"Miscanthus × giganteus"},{"1":"16902","2":"8.400","3":"1997 (UTC)","4":"Trinity College Dublin (TCD)","5":"Miscanthus × giganteus"},{"1":"16925","2":"3.100","3":"1996 (UTC)","4":"Universidade Nova de Lisboa (UNIOVA)","5":"Miscanthus × giganteus"},{"1":"16924","2":"2.700","3":"1995 (UTC)","4":"Universidade Nova de Lisboa (UNIOVA)","5":"Miscanthus × giganteus"},{"1":"16928","2":"24.000","3":"1999 (UTC)","4":"Universidade Nova de Lisboa (UNIOVA)","5":"Miscanthus × giganteus"},{"1":"16927","2":"25.100","3":"1998 (UTC)","4":"Universidade Nova de Lisboa (UNIOVA)","5":"Miscanthus × giganteus"},{"1":"16926","2":"24.300","3":"1997 (UTC)","4":"Universidade Nova de Lisboa (UNIOVA)","5":"Miscanthus × giganteus"},{"1":"16871","2":"14.600","3":"1996 (UTC)","4":"Biomass Technology Group (BTG)","5":"Miscanthus × giganteus"},{"1":"16870","2":"4.800","3":"1995 (UTC)","4":"Biomass Technology Group (BTG)","5":"Miscanthus × giganteus"},{"1":"16920","2":"12.200","3":"1997 (UTC)","4":"Institute of Arable Crops Research (IACR)","5":"Miscanthus × giganteus"},{"1":"16917","2":"1.900","3":"1994 (UTC)","4":"Institute of Arable Crops Research (IACR)","5":"Miscanthus × giganteus"},{"1":"16918","2":"8.400","3":"1995 (UTC)","4":"Institute of Arable Crops Research (IACR)","5":"Miscanthus × giganteus"},{"1":"16919","2":"11.000","3":"1996 (UTC)","4":"Institute of Arable Crops Research (IACR)","5":"Miscanthus × giganteus"},{"1":"16908","2":"4.900","3":"1994 (UTC)","4":"Istituto di Agronomia Generale e Coltivazioni Erbacee (IAGCE)","5":"Miscanthus × giganteus"},{"1":"16910","2":"26.800","3":"1996 (UTC)","4":"Istituto di Agronomia Generale e Coltivazioni Erbacee (IAGCE)","5":"Miscanthus × giganteus"},{"1":"16909","2":"32.400","3":"1995 (UTC)","4":"Istituto di Agronomia Generale e Coltivazioni Erbacee (IAGCE)","5":"Miscanthus × giganteus"},{"1":"16899","2":"15.000","3":"1997 (UTC)","4":"Sorgham Origanization and Research Group for High Altitude or Latitude (SORGHAL)","5":"Miscanthus × giganteus"},{"1":"16897","2":"5.200","3":"1995 (UTC)","4":"Sorgham Origanization and Research Group for High Altitude or Latitude (SORGHAL)","5":"Miscanthus × giganteus"},{"1":"16896","2":"2.800","3":"1994 (UTC)","4":"Sorgham Origanization and Research Group for High Altitude or Latitude (SORGHAL)","5":"Miscanthus × giganteus"},{"1":"16898","2":"16.100","3":"1996 (UTC)","4":"Sorgham Origanization and Research Group for High Altitude or Latitude (SORGHAL)","5":"Miscanthus × giganteus"},{"1":"16907","2":"22.500","3":"1996 (UTC)","4":"University of Santiago de Compostela (USC)","5":"Miscanthus × giganteus"},{"1":"16905","2":"5.000","3":"1994 (UTC)","4":"University of Santiago de Compostela (USC)","5":"Miscanthus × giganteus"},{"1":"16906","2":"13.600","3":"1995 (UTC)","4":"University of Santiago de Compostela (USC)","5":"Miscanthus × giganteus"},{"1":"17523","2":"14.700","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 0 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17520","2":"7.820","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 0 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17478","2":"4.230","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 0 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17491","2":"5.340","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 0 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17477","2":"5.330","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 0 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17479","2":"1.710","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 0 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17476","2":"0.180","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 0 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17509","2":"5.230","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 0 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17510","2":"28.100","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 0 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17511","2":"10.800","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 0 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17508","2":"3.900","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 0 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17490","2":"7.110","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 0 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17489","2":"14.100","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 0 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17488","2":"2.020","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 0 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17521","2":"13.600","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 0 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17522","2":"11.500","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 0 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17493","2":"24.900","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 1 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17480","2":"3.860","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 1 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17469","2":"0.210","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 1 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17512","2":"5.650","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 1 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17513","2":"8.690","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 1 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17492","2":"0.000","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 1 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17481","2":"4.070","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 1 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17495","2":"12.600","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 1 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17494","2":"15.300","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 1 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17468","2":"4.170","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 1 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17482","2":"4.260","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 2 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17499","2":"1.860","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 2 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17496","2":"43.500","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 2 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17515","2":"17.700","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 2 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17470","2":"1.040","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 2 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17514","2":"10.000","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 2 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17498","2":"4.970","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 2 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17483","2":"5.630","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 2 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17471","2":"0.250","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 2 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17497","2":"18.400","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 2 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17472","2":"0.890","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 3 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17484","2":"18.200","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 3 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17485","2":"3.770","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 3 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17501","2":"4.070","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 3 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17500","2":"17.500","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 3 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17516","2":"12.000","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 3 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17517","2":"10.900","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 3 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17503","2":"16.200","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 3 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17502","2":"33.200","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 3 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17473","2":"1.200","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 3 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17507","2":"10.100","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 4 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17487","2":"2.620","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 4 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17486","2":"25.300","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 4 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17518","2":"3.890","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 4 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17519","2":"11.100","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 4 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17475","2":"3.160","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 4 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17474","2":"0.670","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 4 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17504","2":"12.800","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 4 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17505","2":"18.800","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 4 Miscanthus","5":"Miscanthus × giganteus"},{"1":"17506","2":"48.200","3":"Date Level of Confidence Unknown","4":"EBI Energy farm block 4 Miscanthus","5":"Miscanthus × giganteus"},{"1":"20953","2":"4.100","3":"Date Level of Confidence Unknown","4":"ADAS Arthur Rickwood-Bullard Fields","5":"Miscanthus sinensis"},{"1":"20952","2":"7.160","3":"Date Level of Confidence Unknown","4":"ADAS Arthur Rickwood-Bullard Fields","5":"Miscanthus sinensis"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
   </script>
 </div>
 </div>
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(miscanthus_yields)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(miscanthus_yields)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1021</code></pre>
 </div>
 </div>
-<div class="callout-tip callout callout-style-default callout-captioned">
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<div class="callout-caption-container flex-fill">
-Tibble Printing
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Tibble Printing
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -328,7 +323,7 @@ Tibble Printing
 <h2 class="anchored" data-anchor-id="sec-management">Working with Management Practices</h2>
 <p>Management practices (planting dates, fertilization rates, harvest methods) are stored in the <code>managements</code> table and linked to experimental treatments through the <code>managements_treatments</code> junction table. This linkage connects management details to yield observations in <code>traitsview</code>.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>mgmt_treat <span class="ot">&lt;-</span> managements_treatments <span class="sc">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>mgmt_treat <span class="ot">&lt;-</span> managements_treatments <span class="sc">|&gt;</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    managements <span class="sc">|&gt;</span> <span class="fu">select</span>(id, mgmttype, level, units, date),</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"management_id"</span> <span class="ot">=</span> <span class="st">"id"</span>)</span>
@@ -343,9 +338,8 @@ Tibble Printing
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>grass_yields <span class="sc">|&gt;</span></span>
 <span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(mgmttype)) <span class="sc">|&gt;</span></span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(genus, mgmttype, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(genus, mgmttype, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
 {"columns":[{"label":["genus"],"name":[1],"type":["chr"],"align":["left"]},{"label":["mgmttype"],"name":[2],"type":["chr"],"align":["left"]},{"label":["n"],"name":[3],"type":["int"],"align":["right"]}],"data":[{"1":"Panicum","2":"harvest","3":"3330"},{"1":"Panicum","2":"fertilizer_N","3":"2479"},{"1":"Panicum","2":"fertilizer_N_rate","3":"1906"},{"1":"Panicum","2":"planting","3":"1855"},{"1":"Panicum","2":"irrigation","3":"1550"},{"1":"Miscanthus","2":"planting","3":"1479"},{"1":"Miscanthus","2":"irrigation","3":"1477"},{"1":"Miscanthus","2":"fertilizer_N","3":"850"},{"1":"Miscanthus","2":"fertilizer_N_rate","3":"686"},{"1":"Miscanthus","2":"harvest","3":"602"},{"1":"Miscanthus","2":"fertilizer_P","3":"530"},{"1":"Miscanthus","2":"fertilizer_K","3":"515"},{"1":"Panicum","2":"seeding","3":"130"},{"1":"Panicum","2":"fertilizer_K_rate","3":"26"},{"1":"Panicum","2":"fertilizer_P_rate","3":"26"},{"1":"Panicum","2":"burned","3":"8"},{"1":"Miscanthus","2":"fertilizer_K_rate","3":"6"},{"1":"Miscanthus","2":"row_spacing","3":"6"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
@@ -358,7 +352,7 @@ Tibble Printing
 <h2 class="anchored" data-anchor-id="sec-nitrogen">Nitrogen Fertilization Rates</h2>
 <p>Extracting nitrogen application rates and joining them with yield data enables exploration of yield–nitrogen relationships. Nitrogen management is recorded as <code>fertilizer_N</code> or <code>fertilizer_N_rate</code> in the <code>mgmttype</code> column.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>nitrogen_rates <span class="ot">&lt;-</span> managements <span class="sc">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>nitrogen_rates <span class="ot">&lt;-</span> managements <span class="sc">|&gt;</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(mgmttype <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"fertilizer_N"</span>, <span class="st">"fertilizer_N_rate"</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    managements_treatments <span class="sc">|&gt;</span> <span class="fu">select</span>(management_id, treatment_id),</span>
@@ -381,9 +375,9 @@ Tibble Printing
 <span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_yield =</span> <span class="fu">round</span>(<span class="fu">mean</span>(mean, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="dv">1</span>),</span>
 <span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">.by =</span> genus</span>
 <span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Genus"</span>, <span class="st">"N obs"</span>, <span class="st">"Mean N rate"</span>, <span class="st">"Mean Yield (Mg/ha)"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Genus"</span>, <span class="st">"N obs"</span>, <span class="st">"Mean N rate"</span>, <span class="st">"Mean Yield (Mg/ha)"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<table class="table table-sm table-striped">
+<table class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
 <th style="text-align: left;">Genus</th>
@@ -414,7 +408,7 @@ Tibble Printing
 <h2 class="anchored" data-anchor-id="sec-sites">Site-Level Aggregation</h2>
 <p>Aggregating trait data by site is useful for spatial analysis and mapping data density across research locations.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>site_summary <span class="ot">&lt;-</span> traitsview <span class="sc">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>site_summary <span class="ot">&lt;-</span> traitsview <span class="sc">|&gt;</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(lat), <span class="sc">!</span><span class="fu">is.na</span>(lon)) <span class="sc">|&gt;</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_records =</span> <span class="fu">n</span>(),</span>
@@ -426,11 +420,15 @@ Tibble Printing
 <span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>site_summary <span class="sc">|&gt;</span></span>
 <span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(n_records)) <span class="sc">|&gt;</span></span>
 <span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">15</span>) <span class="sc">|&gt;</span></span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-site-summary" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-site-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Top research sites by number of records
+</figcaption>
+<div aria-describedby="tbl-site-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="tbl-site-summary" class="anchored">
-<table class="table table-sm table-striped">
-<caption>Table&nbsp;1: Top research sites by number of records</caption>
+<table class="cell caption-top table table-sm table-striped small">
 <colgroup>
 <col style="width: 9%">
 <col style="width: 43%">
@@ -591,14 +589,16 @@ Tibble Printing
 </table>
 </div>
 </div>
+</figure>
 </div>
-<div class="callout-tip callout callout-style-default callout-captioned">
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<div class="callout-caption-container flex-fill">
-Geographic Data
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Geographic Data
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -609,13 +609,12 @@ Geographic Data
 <section id="sec-author" class="level2">
 <h2 class="anchored" data-anchor-id="sec-author">Finding Data by Author</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>lebauer_data <span class="ot">&lt;-</span> traitsview <span class="sc">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>lebauer_data <span class="ot">&lt;-</span> traitsview <span class="sc">|&gt;</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">grepl</span>(<span class="st">"LeBauer"</span>, author, <span class="at">ignore.case =</span> <span class="cn">TRUE</span>))</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>lebauer_data <span class="sc">|&gt;</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(trait, author, citation_year, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(trait, author, citation_year, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
 {"columns":[{"label":["trait"],"name":[1],"type":["chr"],"align":["left"]},{"label":["author"],"name":[2],"type":["chr"],"align":["left"]},{"label":["citation_year"],"name":[3],"type":["int"],"align":["right"]},{"label":["n"],"name":[4],"type":["int"],"align":["right"]}],"data":[{"1":"stomatal_slope.BB","2":"LeBauer","3":"2013","4":"5"},{"1":"stomatal_slope","2":"LeBauer","3":"2013","4":"4"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
@@ -627,14 +626,18 @@ Geographic Data
 <section id="sec-citations" class="level2">
 <h2 class="anchored" data-anchor-id="sec-citations">Most Data-Rich Citations</h2>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>traitsview <span class="sc">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>traitsview <span class="sc">|&gt;</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(citation_id, author, citation_year, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">10</span>) <span class="sc">|&gt;</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-citations" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-citations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Top 10 citations by number of records
+</figcaption>
+<div aria-describedby="tbl-citations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="tbl-citations" class="anchored">
-<table class="table table-sm table-striped">
-<caption>Table&nbsp;2: Top 10 citations by number of records</caption>
+<table class="cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
 <th style="text-align: right;">citation_id</th>
@@ -708,32 +711,34 @@ Geographic Data
 </table>
 </div>
 </div>
+</figure>
+</div>
 </div>
 </section>
 <section id="sec-variables" class="level2">
 <h2 class="anchored" data-anchor-id="sec-variables">Variable and Trait Lookups</h2>
 <p>The <code>variables</code> table provides units, descriptions, and valid ranges for each measured trait. This is useful for understanding what a trait measures and checking whether observed values are within expected bounds.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>variables <span class="sc">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>variables <span class="sc">|&gt;</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(name <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"SLA"</span>, <span class="st">"Vcmax"</span>, <span class="st">"leaf_respiration_rate_m2"</span>, <span class="st">"Ayield"</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(name, units, description, min, max) <span class="sc">|&gt;</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<table class="table table-sm table-striped">
+<table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 26%">
-<col style="width: 19%">
-<col style="width: 40%">
+<col style="width: 27%">
+<col style="width: 20%">
+<col style="width: 42%">
 <col style="width: 4%">
-<col style="width: 9%">
+<col style="width: 4%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">name</th>
 <th style="text-align: left;">units</th>
 <th style="text-align: left;">description</th>
-<th style="text-align: left;">min</th>
-<th style="text-align: left;">max</th>
+<th style="text-align: right;">min</th>
+<th style="text-align: right;">max</th>
 </tr>
 </thead>
 <tbody>
@@ -741,29 +746,29 @@ Geographic Data
 <td style="text-align: left;">SLA</td>
 <td style="text-align: left;">m2 kg-1</td>
 <td style="text-align: left;">Specific Leaf Area</td>
-<td style="text-align: left;">0.1</td>
-<td style="text-align: left;">100</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">100</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Ayield</td>
 <td style="text-align: left;">Mg ha-1 yr-1</td>
 <td style="text-align: left;">annual aboveground yield</td>
-<td style="text-align: left;">0</td>
-<td style="text-align: left;">Infinity</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">NA</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Vcmax</td>
 <td style="text-align: left;">umol [CO2] m-2 s-1</td>
 <td style="text-align: left;">maximum rubisco carboxylation capacity</td>
-<td style="text-align: left;">0</td>
-<td style="text-align: left;">500</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">500</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">leaf_respiration_rate_m2</td>
 <td style="text-align: left;">umol [CO2] m-2 s-1</td>
 <td style="text-align: left;">Rd; leaf dark respiration</td>
-<td style="text-align: left;">0</td>
-<td style="text-align: left;">500</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">500</td>
 </tr>
 </tbody>
 </table>
@@ -774,7 +779,7 @@ Geographic Data
 <h2 class="anchored" data-anchor-id="sec-performance">Performance</h2>
 <p>Since all tables are loaded in memory as R data frames, filtering and joining operations run at in-memory speed with no network overhead.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">system.time</span>({</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">system.time</span>({</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  result <span class="ot">&lt;-</span> traitsview <span class="sc">|&gt;</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>      genus <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Miscanthus"</span>, <span class="st">"Panicum"</span>, <span class="st">"Populus"</span>),</span>
@@ -786,10 +791,10 @@ Geographic Data
 <span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>      <span class="at">mean =</span> <span class="fu">mean</span>(mean, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
 <span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>      <span class="at">.by =</span> <span class="fu">c</span>(genus, trait)</span>
 <span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>})</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   user  system elapsed 
-  0.006   0.000   0.006 </code></pre>
+  0.005   0.000   0.005 </code></pre>
 </div>
 </div>
 </section>
@@ -804,139 +809,483 @@ Geographic Data
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
-window.document.addEventListener("DOMContentLoaded", function (event) {
-  const toggleBodyColorMode = (bsSheetEl) => {
-    const mode = bsSheetEl.getAttribute("data-mode");
-    const bodyEl = window.document.querySelector("body");
-    if (mode === "dark") {
-      bodyEl.classList.add("quarto-dark");
-      bodyEl.classList.remove("quarto-light");
-    } else {
-      bodyEl.classList.add("quarto-light");
-      bodyEl.classList.remove("quarto-dark");
-    }
-  }
-  const toggleBodyColorPrimary = () => {
-    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-    if (bsSheetEl) {
-      toggleBodyColorMode(bsSheetEl);
-    }
-  }
-  toggleBodyColorPrimary();  
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
-  };
-  anchorJS.add('.anchored');
-  const clipboard = new window.ClipboardJS('.code-copy-button', {
-    target: function(trigger) {
-      return trigger.previousElementSibling;
-    }
-  });
-  clipboard.on('success', function(e) {
-    // button target
-    const button = e.trigger;
-    // don't keep focus
-    button.blur();
-    // flash "checked"
-    button.classList.add('code-copy-button-checked');
-    var currentTitle = button.getAttribute("title");
-    button.setAttribute("title", "Copied!");
-    let tooltip;
-    if (window.bootstrap) {
-      button.setAttribute("data-bs-toggle", "tooltip");
-      button.setAttribute("data-bs-placement", "left");
-      button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
-          customClass: "code-copy-button-tooltip",
-          offset: [0, -8]});
-      tooltip.show();    
-    }
-    setTimeout(function() {
-      if (tooltip) {
-        tooltip.hide();
-        button.removeAttribute("data-bs-title");
-        button.removeAttribute("data-bs-toggle");
-        button.removeAttribute("data-bs-placement");
-      }
-      button.setAttribute("title", currentTitle);
-      button.classList.remove('code-copy-button-checked');
-    }, 1000);
-    // clear code selection
-    e.clearSelection();
-  });
-  function tippyHover(el, contentFn) {
-    const config = {
-      allowHTML: true,
-      content: contentFn,
-      maxWidth: 500,
-      delay: 100,
-      arrow: false,
-      appendTo: function(el) {
-          return el.parentElement;
-      },
-      interactive: true,
-      interactiveBorder: 10,
-      theme: 'quarto',
-      placement: 'bottom-start'
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
     };
-    window.tippy(el, config); 
-  }
-  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-  for (var i=0; i<noterefs.length; i++) {
-    const ref = noterefs[i];
-    tippyHover(ref, function() {
-      // use id or data attribute instead here
-      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-      try { href = new URL(href).hash; } catch {}
-      const id = href.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      return note.innerHTML;
-    });
-  }
-  const findCites = (el) => {
-    const parentEl = el.parentElement;
-    if (parentEl) {
-      const cites = parentEl.dataset.cites;
-      if (cites) {
-        return {
-          el,
-          cites: cites.split(' ')
-        };
-      } else {
-        return findCites(el.parentElement)
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
       }
-    } else {
-      return undefined;
+      return false;
     }
-  };
-  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-  for (var i=0; i<bibliorefs.length; i++) {
-    const ref = bibliorefs[i];
-    const citeInfo = findCites(ref);
-    if (citeInfo) {
-      tippyHover(citeInfo.el, function() {
-        var popup = window.document.createElement('div');
-        citeInfo.cites.forEach(function(cite) {
-          var citeDiv = window.document.createElement('div');
-          citeDiv.classList.add('hanging-indent');
-          citeDiv.classList.add('csl-entry');
-          var biblioDiv = window.document.getElementById('ref-' + cite);
-          if (biblioDiv) {
-            citeDiv.innerHTML = biblioDiv.innerHTML;
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/pecanproject\.org\/betydata\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
           }
-          popup.appendChild(citeDiv);
-        });
-        return popup.innerHTML;
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
       });
     }
-  }
-});
-</script>
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 </div> <!-- /content -->
+
 
 
 
