@@ -67,7 +67,7 @@ test('package landing page groups installation, quick start, and vignettes', asy
   await expect(page.locator('main a[href*="vignettes/"]')).toHaveCount(4);
   await page.screenshot({path: testInfo.outputPath('package-desktop.png'), fullPage: true});
   await page.getByRole('link', {name: 'Getting Started', exact: true}).click();
-  await page.getByRole('link', {name: 'BETYdb homepage'}).click();
+  await page.locator('.navbar-brand').click();
   await expect(page.getByRole('heading', {level: 1})).toHaveText('BETYdb plant traits and yields database');
 });
 
@@ -101,6 +101,66 @@ test('matching download includes every submitted match and all CSV columns', asy
   await matching.click();
   const empty = await emptyDownload;
   expect(csv.parseRows(await readFile(await empty.path(), 'utf8'))).toEqual([header]);
+});
+
+test('matching CSV has one line per observation (Amax review case)', async ({page, baseURL}) => {
+  await page.goto(new URL('search.html?query=Amax', baseURL).href);
+  await ready(page);
+  const count = searchIndex(prepared, {query: 'Amax'}).observations.length;
+  await expect(page.locator('#observation-total')).toHaveText(count.toLocaleString());
+  const downloaded = page.waitForEvent('download');
+  await page.getByRole('button', {name: 'Download matching observations'}).click();
+  const text = await readFile(await (await downloaded).path(), 'utf8');
+  expect(text.trimEnd().split('\n')).toHaveLength(count + 1);
+  expect(dsvFormat(',').parseRows(text)).toHaveLength(count + 1);
+  await expect(page.locator('#download-status')).toContainText(`${count.toLocaleString()} matching observations`);
+});
+
+test('masthead, phone first screen, and historical sponsor footer', async ({page, baseURL}, testInfo) => {
+  await page.goto(baseURL);
+  const brand = page.locator('.navbar-brand');
+  await expect(brand.locator('.wordmark-bety')).toHaveText('BETY');
+  await expect(brand.locator('.wordmark-db')).toHaveText('db');
+  const colors = await page.evaluate(() => ({
+    masthead: getComputedStyle(document.querySelector('.navbar-brand-container')).backgroundColor,
+    nav: getComputedStyle(document.querySelector('.navbar')).backgroundColor,
+    sponsors: getComputedStyle(document.querySelector('.sponsor-footer')).backgroundColor,
+  }));
+  expect(colors).toEqual({masthead: 'rgb(223, 223, 223)', nav: 'rgb(80, 80, 80)', sponsors: 'rgb(239, 239, 239)'});
+  const sponsorImages = () => page.locator('.sponsor-footer img').evaluateAll(images => images.map(img => {
+    const box = img.getBoundingClientRect();
+    return {src: img.getAttribute('src'), width: box.width, height: box.height, ratio: box.width / box.height,
+      natural: img.naturalWidth / img.naturalHeight, naturalWidth: img.naturalWidth};
+  }));
+  await page.locator('.sponsor-footer').scrollIntoViewIfNeeded();
+  await expect.poll(async () => (await sponsorImages()).every(image => image.naturalWidth > 0)).toBe(true);
+  const desktop = await sponsorImages();
+  for (const image of desktop) expect(Math.abs(image.ratio - image.natural)).toBeLessThan(0.03);
+  expect(desktop.find(image => image.src.endsWith('logo-ebi.png'))).toMatchObject({width: 38, height: 50});
+  const partnerCenters = await page.locator('.sponsor-partners li').evaluateAll(items => items.map(item => {
+    const box = item.getBoundingClientRect();
+    return Math.round(box.top + box.height / 2);
+  }));
+  expect(new Set(partnerCenters).size).toBe(1);
+
+  await page.setViewportSize({width: 375, height: 667});
+  await page.goto(baseURL);
+  await expect(brand.locator('.wordmark-bety')).toBeVisible();
+  for (const selector of ['.navbar-title', 'h1.hero-title', '.hero-intro', '#home-query', '.home-search button[type=submit]']) {
+    const box = await page.locator(selector).boundingBox();
+    expect(box.y + box.height, selector).toBeLessThanOrEqual(667);
+  }
+  await page.screenshot({path: testInfo.outputPath('homepage-phone-first-screen.png')});
+  await page.locator('.sponsor-footer').scrollIntoViewIfNeeded();
+  await expect.poll(async () => (await sponsorImages()).every(image => image.naturalWidth > 0)).toBe(true);
+  for (const image of await sponsorImages()) expect(Math.abs(image.ratio - image.natural)).toBeLessThan(0.03);
+  const rows = await page.locator('.sponsor-partners li').evaluateAll(items => items.map(item => {
+    const box = item.getBoundingClientRect();
+    return Math.round(box.top + box.height / 2);
+  }));
+  expect(new Set(rows).size).toBe(2);
+  expect(rows[0]).toBe(rows[1]);
+  expect(rows[2]).toBe(rows[3]);
 });
 
 test('a failed matching download can be retried', async ({page, baseURL}) => {

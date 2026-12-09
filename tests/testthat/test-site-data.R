@@ -14,6 +14,8 @@ site_fixture <- function() {
     citation_year = c(2010L, 2011L, NA_integer_), sitename = c("A", "B", NA),
     checked = c(0L, 1L, 0L), species_id = c(1L, 2L, NA_integer_),
     site_id = c(1L, 2L, NA_integer_), citation_id = c(1L, 2L, NA_integer_),
+    notes = c("Plant crop.\r\n\r\nDate estimated from Figure 1.", NA,
+              "Harvested"),
     stringsAsFactors = FALSE
   )
 }
@@ -109,7 +111,10 @@ test_that("generation validates every exported column and is deterministic", {
   expect_identical(build_site_data(root), first)
   expect_identical(tools::md5sum(files), hashes)
   csv <- site_read_csv(file.path(output, "observations.csv"), site_fixture(), na = "NA")
-  expect_identical(csv, site_fixture())
+  expect_identical(csv, site_csv_observations(site_fixture()))
+  expect_identical(csv$notes[1], "Plant crop. Date estimated from Figure 1.")
+  expect_length(readLines(file.path(output, "observations.csv")),
+                nrow(site_fixture()) + 1L)
   index <- jsonlite::read_json(file.path(output, "search-index.json"))
   expect_length(index$rows, 3)
   expect_null(index$rows[[2]][[4]])
@@ -154,6 +159,8 @@ test_that("checkout source policy, packaged data and downloadable CSV agree", {
   summary <- build_site_data(site_root, output)
   expect_equal(summary$observations, nrow(observations))
   expect_identical(summary[names(site_summary(observations))], site_summary(observations))
-  expect_identical(site_read_csv(file.path(output, "observations.csv"), observations, na = "NA"),
-                   site_sort_observations(observations))
+  csv_path <- file.path(output, "observations.csv")
+  expect_identical(site_read_csv(csv_path, observations, na = "NA"),
+                   site_sort_observations(site_csv_observations(observations)))
+  expect_length(readLines(csv_path), nrow(observations) + 1L)
 })

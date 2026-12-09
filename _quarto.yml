@@ -28,11 +28,9 @@ website:
     location: navbar
     type: overlay
   navbar:
-    title: false
-    logo: site-assets/images/bety-db.png
-    logo-alt: "BETYdb homepage"
-    background: "#ffffff"
-    foreground: "#193b32"
+    title: "[BETY]{.wordmark-bety}[db]{.wordmark-db}[[Biofuel Ecophysiological Traits and Yields]{.wordmark-strong} Database]{.wordmark-full}"
+    background: "#505050"
+    foreground: "#ffffff"
     left:
       - href: search.qmd
         text: Explore

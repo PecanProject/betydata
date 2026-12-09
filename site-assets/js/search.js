@@ -137,7 +137,7 @@ downloadMatches.addEventListener('click', async () => {
     link.download = 'matching-observations.csv';
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    downloadStatus.textContent = `CSV prepared for ${found.observations.length.toLocaleString()} matching observations.`;
+    downloadStatus.textContent = `CSV prepared for ${found.observations.length.toLocaleString()} matching observations: a header line plus one line per observation.`;
   } catch {
     if (current === generation) downloadStatus.textContent = 'Could not prepare the CSV. Please try the download again.';
   } finally {

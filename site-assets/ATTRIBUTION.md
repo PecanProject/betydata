@@ -16,9 +16,9 @@ These are historical acknowledgements from the original BETYdb website, not a
 claim of current sponsorship or endorsement. Logos remain the marks of their
 respective owners; the package's code license does not relicense these marks.
 
-The navigation header uses `images/bety-db.png`, the BETY-DB wordmark from
-the same revision, cropped to remove blank margins. Its initial letter supplies
-the site icon in `images/favicon.png`.
+The masthead recreates the original betydb.org text treatment (bold "BETY",
+light "db") in HTML rather than an image. The site icon in `images/favicon.png`
+is the initial letter of the BETY-DB wordmark from the same revision.
 
 The matching CSV download uses the unmodified [d3-dsv 3.0.1 delimiter module](https://github.com/d3/d3-dsv/blob/v3.0.1/src/dsv.js). Its ISC license is included alongside the module in `js/vendor/d3-dsv/LICENSE`.
 Observation-based homepage metrics follow the approach proposed in

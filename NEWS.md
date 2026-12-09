@@ -7,6 +7,9 @@
   Larger IDs became `NA` in the packaged data. Reading those columns as doubles
   restored 12 missing ID values across three observations. Measurements and the
   row count (43,532) stayed the same.
+* Website CSV downloads write one line per observation. Line breaks inside
+  free-text `notes` (1,543 observations) are written as spaces, so line counts
+  match observation counts. The packaged `traitsview` notes are unchanged.
 * Replaced `Infinity` and `-Infinity` variable-bound placeholders with `NA`.
 * The website and package CI now build with Quarto 1.11.9.
 

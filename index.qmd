@@ -19,8 +19,8 @@ BETYdb contains measurements of plant traits, crop yields, and ecosystem service
 <form class="home-search" action="search.html" method="get" role="search" aria-label="Search BETYdb data">
   <label for="home-query">Search by species, variable, or author</label>
   <div class="search-input-row">
-    <input id="home-query" name="query" type="search" placeholder="A species, variable, or author" required aria-describedby="home-query-help">
-    <button type="submit">Search data <span aria-hidden="true">→</span></button>
+    <input id="home-query" name="query" type="search" placeholder="EX: Panicum photosynthesis" required aria-describedby="home-query-help">
+    <button type="submit">Search</button>
   </div>
   <p id="home-query-help">Try photosynthesis, Panicum, or a citation author. Refine by species and variable in the explorer.</p>
 </form>
@@ -87,18 +87,23 @@ Help improve a record. Include its source table, ID, and supporting evidence.
 This snapshot includes public records and excludes records flagged as failing quality control. Unchecked records remain available, so review quality flags, units, source citations, and study context before analysis. [Read the data-use guidance](about.qmd#data-use).
 :::
 
-## Historical sponsors and partners {.section-heading}
-
-BETYdb grew from research supported by the Energy Biosciences Institute and its founding partners. The original sponsor graphics are shown below.
-
 ```{=html}
-<div class="sponsor-strip" aria-label="Historical sponsors and partners">
-  <img src="site-assets/images/logo-ebi.png" alt="Energy Biosciences Institute" width="180" height="70" loading="lazy">
-  <img src="site-assets/images/logo-illinois.png" alt="University of Illinois" width="150" height="70" loading="lazy">
-  <img src="site-assets/images/logo-berkeley.png" alt="University of California, Berkeley" width="150" height="70" loading="lazy">
-  <img src="site-assets/images/logo-lbl.png" alt="Lawrence Berkeley National Laboratory" width="150" height="70" loading="lazy">
-  <img src="site-assets/images/logo-bp.png" alt="BP" width="90" height="70" loading="lazy">
-</div>
+<section class="sponsor-footer column-screen" aria-labelledby="sponsor-heading">
+  <div class="sponsor-inner">
+    <h2 id="sponsor-heading">Historical sponsors and partners</h2>
+    <div class="sponsor-group">
+      <div class="sponsor-ebi">
+        <img src="site-assets/images/logo-ebi.png" alt="Energy Biosciences Institute" width="38" height="50" loading="lazy">
+        <p>BETYdb was developed at the Energy Biosciences Institute with its founding partners.</p>
+      </div>
+      <ul class="sponsor-partners">
+        <li><img src="site-assets/images/logo-illinois.png" alt="University of Illinois at Urbana-Champaign" width="246" height="69" loading="lazy"></li>
+        <li><img src="site-assets/images/logo-berkeley.png" alt="University of California, Berkeley" width="145" height="69" loading="lazy"></li>
+        <li><img src="site-assets/images/logo-lbl.png" alt="Lawrence Berkeley National Laboratory" width="232" height="69" loading="lazy"></li>
+        <li><img src="site-assets/images/logo-bp.png" alt="BP" width="54" height="69" loading="lazy"></li>
+      </ul>
+    </div>
+    <p class="sponsor-links"><a href="https://pecanproject.org/">PEcAn project</a> · <a href="about.html">About BETYdb, citation, and attribution</a></p>
+  </div>
+</section>
 ```
-
-[PEcAn project](https://pecanproject.org/) · [About BETYdb, citation, and attribution](about.qmd)

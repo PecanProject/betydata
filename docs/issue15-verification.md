@@ -162,6 +162,26 @@ Local, ignored evidence:
   `check.log`, `freshness.log`, `repro.log`, `browser-final.log`, and
   `workflow-check.log`. These temporary logs are not repository deliverables.
 
+## Second review round
+
+- Matching CSV line counts: searching `Amax` finds 418 observations. The
+  previous download held 418 records, but 54 `notes` values contained quoted
+  line breaks, giving 595 physical lines. Website CSVs now write one line per
+  observation (419 lines for `Amax`; 43,533 for the full snapshot). Packaged
+  notes are unchanged.
+- Masthead: HTML text wordmark (bold "BETY", light "db") on `#dfdfdf`, with the
+  long name hidden below 768 px, above a `#505050` navigation band.
+- Homepage search at 375 × 667: the masthead, heading, introduction, search
+  field, and Search button all end by 528 px.
+- Sponsors: one `#efefef` footer band matching the graphics' baked-in
+  background, native image proportions, EBI at 38 × 50, one row on desktop,
+  and EBI with acknowledgement plus two rows of two partner marks on phones.
+- Checks on Quarto 1.11.9 after merging upstream `main`: 30 browser tests (both
+  base paths, including axe), 7 JavaScript tests, all R tests, link/resource
+  check, homepage freshness, and two identical clean renders. `rcmdcheck` with
+  `--no-manual --as-cran` on a clean copy of tracked files reported 0 errors,
+  0 warnings, and 0 notes.
+
 ## Remaining acceptance work
 
 Hosted GitHub Actions, artifact download, production deployment timing, real

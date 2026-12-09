@@ -12,6 +12,8 @@ The CSV includes **every public observation in this packaged snapshot**, not jus
 
 Each row's unique key is **`(result_type, id)`**. A trait and a yield may have the same numeric ID. Only public records (`access_level = 4`) are included; failed quality-control records (`checked < 0`) are excluded. Missing quality flags are represented as unchecked (`checked = 0`).
 
+Each observation occupies exactly one line after the header, so a line count equals the number of observations plus one. Line breaks inside free-text `notes` are written as single spaces; the `betydata` R package keeps the original text.
+
 The snapshot is not a live database feed. Preserve the downloaded file with your analysis and cite the original studies as well as BETYdb. [Read the license, citation, and data-use guidance](about.qmd#data-use).
 
 ## Explore before downloading
