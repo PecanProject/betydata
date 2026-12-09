@@ -123,7 +123,7 @@ so the deployment-time requirement remains unverified. See
 
 ## Commands and toolchain
 
-Recorded versions: R 4.6.1, Quarto 1.10.19, Node.js 24.18.0, Playwright 1.64.1,
+Recorded versions: R 4.6.1, Quarto 1.10.19 (initial verification; the site now targets Quarto 1.11.9), Node.js 24.18.0, Playwright 1.64.1,
 axe 4.14.0, readr 2.2.0, jsonlite 2.0.0, testthat 3.3.2, and devtools 2.5.2.
 The local temporary package library was `/tmp/betydata-issue15-lib`.
 Equivalent reproduction commands from the repository root:

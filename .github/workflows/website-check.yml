@@ -15,15 +15,16 @@ jobs:
     env:
       R_LIBS_USER: ${{ github.workspace }}/.website-r-library
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: r-lib/actions/setup-r@v2
         with:
           use-public-rspm: true
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           extra-packages: local::.
-      - name: Set up pinned Quarto
-        run: bash .github/scripts/setup-site-quarto.sh
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: '1.11.9'
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
