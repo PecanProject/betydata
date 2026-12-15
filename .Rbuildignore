@@ -22,3 +22,4 @@
 ^index\.qmd$
 ^_publish\.yml$
 ^datapackage\.json$
+^CNAME$

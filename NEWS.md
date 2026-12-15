@@ -3,6 +3,7 @@
 * Improved the website homepage with observation-backed summary metrics, a searchable observation preview, and summaries of the most represented
   variables and species (#26).
 * Replaced `Infinity` and `-Infinity` variable-bound placeholders with `NA`.
+* The website and package CI now build with Quarto 1.11.9.
 
 
 # betydata 0.1.0
