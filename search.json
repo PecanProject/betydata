@@ -415,7 +415,7 @@
     "href": "vignettes/common_analyses.html#sec-performance",
     "title": "Common Analyses with betydata",
     "section": "Performance",
-    "text": "Performance\nSince all tables are loaded in memory as R data frames, filtering and joining operations run at in-memory speed with no network overhead.\n\nsystem.time({\n  result &lt;- traitsview |&gt;\n    filter(\n      genus %in% c(\"Miscanthus\", \"Panicum\", \"Populus\"),\n      trait %in% c(\"SLA\", \"Vcmax\", \"Ayield\"),\n      checked == 1\n    ) |&gt;\n    summarise(\n      n = n(),\n      mean = mean(mean, na.rm = TRUE),\n      .by = c(genus, trait)\n    )\n})\n\n   user  system elapsed \n  0.005   0.000   0.005",
+    "text": "Performance\nSince all tables are loaded in memory as R data frames, filtering and joining operations run at in-memory speed with no network overhead.\n\nsystem.time({\n  result &lt;- traitsview |&gt;\n    filter(\n      genus %in% c(\"Miscanthus\", \"Panicum\", \"Populus\"),\n      trait %in% c(\"SLA\", \"Vcmax\", \"Ayield\"),\n      checked == 1\n    ) |&gt;\n    summarise(\n      n = n(),\n      mean = mean(mean, na.rm = TRUE),\n      .by = c(genus, trait)\n    )\n})\n\n   user  system elapsed \n  0.004   0.000   0.005",
     "crumbs": [
       "Guides",
       "Common Analyses"
