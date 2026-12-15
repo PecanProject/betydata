@@ -1,5 +1,7 @@
 # betydata (development version)
 
+* The Frictionless data package now records its creation time in UTC so readers
+  can open `datapackage.json` without a date-time validation error.
 * Replaced `Infinity` and `-Infinity` variable-bound placeholders with `NA`.
 * The website and package CI now build with Quarto 1.11.9.
 

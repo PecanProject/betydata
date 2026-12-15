@@ -211,7 +211,7 @@ datapackage <- list(
   name = "betydata",
   title = "BETYdb Plant Traits and Yields Data Package",
   version = as.character(read.dcf("DESCRIPTION", fields = "Version")),
-  created = format(Sys.Date(), "%Y-%m-%d"),
+  created = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
   licenses = list(list(
     name = "ODC-By-1.0",
     title = "Open Data Commons Attribution License 1.0",
