@@ -87,17 +87,6 @@ site_assert_same <- function(actual, expected, label) {
   invisible(TRUE)
 }
 
-# Website CSVs hold one observation per line, so line counts match records.
-# Free-text notes keep their words; only embedded line breaks become spaces.
-site_csv_observations <- function(observations) {
-  text <- vapply(observations, is.character, logical(1))
-  observations[text] <- lapply(observations[text], function(column) {
-    column <- gsub("^[ \t\r\n]+|[ \t\r\n]+$", "", column, perl = TRUE)
-    gsub("[ \t]*[\r\n]+[ \t]*", " ", column, perl = TRUE)
-  })
-  observations
-}
-
 site_summary <- function(observations) {
   count <- function(values) length(unique(values[!is.na(values) & values != ""]))
   list(
@@ -158,13 +147,9 @@ build_site_data <- function(root = ".", output_dir = file.path(root, "site-data"
   dir.create(stage)
   on.exit(unlink(stage, recursive = TRUE), add = TRUE)
   csv_path <- file.path(stage, "observations.csv")
-  exported <- site_csv_observations(observations)
-  readr::write_csv(exported, csv_path, na = "NA")
-  if (length(readLines(csv_path, warn = FALSE)) != nrow(exported) + 1L) {
-    stop("CSV must contain one line per observation")
-  }
+  readr::write_csv(observations, csv_path, na = "NA")
   restored <- site_read_csv(csv_path, observations, na = "NA")
-  site_assert_same(restored, exported, "CSV round trip")
+  site_assert_same(restored, observations, "CSV round trip")
   jsonlite::write_json(index, file.path(stage, "search-index.json"),
                        auto_unbox = TRUE, dataframe = "rows", na = "null",
                        null = "null", digits = NA)

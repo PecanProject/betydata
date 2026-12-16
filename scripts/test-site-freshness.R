@@ -11,7 +11,7 @@ dir.create(fixture)
 # This is a top-level script, so cleanup belongs in a function's exit handler.
 run_freshness_test <- function() {
   on.exit(unlink(fixture, recursive = TRUE), add = TRUE)
-  sources <- c("_quarto.yml", "index.qmd", "search.qmd", "access.qmd", "contribute.qmd",
+  sources <- c("_quarto.yml", "index.qmd", "search.qmd", "access.qmd", "CONTRIBUTING.md",
                "about.qmd", "package.qmd", "site-assets", "scripts", "vignettes")
   for (path in sources) {
     if (!file.copy(file.path(root, path), fixture, recursive = TRUE)) {

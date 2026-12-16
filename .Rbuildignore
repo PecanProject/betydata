@@ -30,7 +30,7 @@
 ^tests/site$
 ^search\.qmd$
 ^access\.qmd$
-^contribute\.qmd$
+^CONTRIBUTING\.md$
 ^about\.qmd$
 ^package\.qmd$
 ^package(-lock)?\.json$

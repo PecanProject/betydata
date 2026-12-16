@@ -20,20 +20,15 @@ The data are provided under the [Open Data Commons Attribution License 1.0 (ODC-
 
 Public availability does not mean that every observation has been independently verified. Records flagged as failing quality control are excluded; unchecked records remain. Check `checked`, units, study context, and source publications when deciding whether observations are suitable for your analysis. Treat `(result_type, id)` as the observation identifier.
 
-The website is a versioned snapshot, not a live query service. Retain the data file used in your work, record the package version when using R, and [report corrections](contribute.qmd#report-a-correction) with supporting evidence.
+Retain the data file used in your work, record the package version when using R, and [report corrections](CONTRIBUTING.md#report-a-correction) with supporting evidence.
 
-## Historical support and design attribution
+## Historical support
 
-The original BETYdb site acknowledged the Energy Biosciences Institute, University of Illinois, University of California Berkeley, Lawrence Berkeley National Laboratory, and BP. The homepage preserves their original graphics as historical attribution, not as a statement of current sponsorship or endorsement. Logos remain the marks of their respective owners.
+The Energy Biosciences Institute originally supported BETYdb. BP funded the institute, a collaboration among the University of Illinois, the University of California, Berkeley, and Lawrence Berkeley National Laboratory.
 
-Graphics are copied from the [legacy BETYdb repository at a fixed revision](https://github.com/PecanProject/bety/tree/822c17a99d997db3698223f68ed372412f5dd8fd/app/assets/images); see [asset provenance](site-assets/ATTRIBUTION.md).
-
-The observation-based homepage summary follows the approach proposed in [PR #33](https://github.com/PecanProject/betydata/pull/33). This website change consolidates that work into one summary implementation and separates the full data explorer from the homepage.
+BETYdb has also received grants from the National Science Foundation, NASA, the Department of Energy, Amazon, and Google.
 
 ## Project and documentation
 
 - [Source code and issue tracker](https://github.com/PecanProject/betydata)
-- [Data-entry guidance](https://pecanproject.github.io/bety-documentation/dataentry/)
-- [Legacy technical documentation](https://pecanproject.github.io/bety-documentation/technical/)
-- [Website and service migration: issue #16](https://github.com/PecanProject/betydata/issues/16)
-- [Reusable documentation migration: issue #17](https://github.com/PecanProject/betydata/issues/17)
+- [Contribute data, corrections, or code](CONTRIBUTING.md)

@@ -65,7 +65,7 @@ Search observations and variable definitions, with species and author filters.
 Get the complete public observation snapshot as a CSV, including metadata.
 :::
 ::: {.action-card}
-## [Add data](contribute.qmd)
+## [Add data](CONTRIBUTING.md)
 
 Learn how to contribute measurements and the context needed to use them.
 :::
@@ -84,7 +84,7 @@ Help improve a record. Include its source table, ID, and supporting evidence.
 ::: {.research-note}
 ## Data quality
 
-This snapshot includes public records and excludes records flagged as failing quality control. Unchecked records remain available, so review quality flags, units, source citations, and study context before analysis. [Read the data-use guidance](about.qmd#data-use).
+The BETYdb quality flag indicates whether a record has been independently compared with its source (`checked = 1`) or verification has not been recorded (`checked = 0`). Both types of records are regularly used in published analyses. [Read the data-use guidance](about.qmd#data-use).
 :::
 
 ```{=html}
@@ -103,7 +103,7 @@ This snapshot includes public records and excludes records flagged as failing qu
         <li><img src="site-assets/images/logo-bp.png" alt="BP" width="54" height="69" loading="lazy"></li>
       </ul>
     </div>
-    <p class="sponsor-links"><a href="https://pecanproject.org/">PEcAn project</a> · <a href="about.html">About BETYdb, citation, and attribution</a></p>
+    <p class="sponsor-links"><a href="https://pecanproject.org/">PEcAn project</a> · <a href="about.html">About BETYdb, citation, and historical support</a></p>
   </div>
 </section>
 ```

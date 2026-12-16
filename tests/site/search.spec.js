@@ -103,16 +103,25 @@ test('matching download includes every submitted match and all CSV columns', asy
   expect(csv.parseRows(await readFile(await empty.path(), 'utf8'))).toEqual([header]);
 });
 
-test('matching CSV has one line per observation (Amax review case)', async ({page, baseURL}) => {
+test('Amax download preserves matching observation IDs and multiline notes', async ({page, baseURL}) => {
   await page.goto(new URL('search.html?query=Amax', baseURL).href);
   await ready(page);
-  const count = searchIndex(prepared, {query: 'Amax'}).observations.length;
+  const matches = searchIndex(prepared, {query: 'Amax'}).observations;
+  const count = matches.length;
   await expect(page.locator('#observation-total')).toHaveText(count.toLocaleString());
   const downloaded = page.waitForEvent('download');
   await page.getByRole('button', {name: 'Download matching observations'}).click();
   const text = await readFile(await (await downloaded).path(), 'utf8');
-  expect(text.trimEnd().split('\n')).toHaveLength(count + 1);
-  expect(dsvFormat(',').parseRows(text)).toHaveLength(count + 1);
+  const csv = dsvFormat(',');
+  const rows = csv.parse(text);
+  expect(rows).toHaveLength(count);
+  expect(rows.map(row => [row.result_type, row.id])).toEqual(
+    matches.map(([type, id]) => [type, String(id)])
+  );
+  const all = csv.parse(await readFile('site-data/observations.csv', 'utf8'));
+  const notes = new Map(all.map(row => [`${row.result_type}:${row.id}`, row.notes]));
+  expect(rows.some(row => row.notes.includes('\n'))).toBe(true);
+  for (const row of rows) expect(row.notes).toBe(notes.get(`${row.result_type}:${row.id}`));
   await expect(page.locator('#download-status')).toContainText(`${count.toLocaleString()} matching observations`);
 });
 
@@ -211,7 +220,7 @@ test('HTML-like content stays text; duplicate definitions have explicit shared c
 });
 
 test('accessibility, keyboard, mobile and zoomed layouts', async ({page,baseURL},testInfo) => {
-  for (const path of ['index.html','access.html','contribute.html','about.html','package.html','search.html','search.html?query=photosynthesis']) {
+  for (const path of ['index.html','access.html','CONTRIBUTING.html','about.html','package.html','search.html','search.html?query=photosynthesis']) {
     await page.goto(new URL(path,baseURL).href);
     if(path.includes('?')) await ready(page);
     const scan=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();

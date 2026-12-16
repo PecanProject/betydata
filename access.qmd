@@ -2,7 +2,11 @@
 title: "Access & download"
 ---
 
-BETYdb brings together plant trait measurements, crop yields, and their research context. Use the browser explorer to find relevant records, then download the matching observations or the complete snapshot for analysis.
+BETYdb brings together measurements of plant traits, crop yields, and ecosystem services in a harmonized database, along with the metadata needed to interpret the original research.
+
+The `traitsview` table combines observations and their context for analysis. The normalized database contains additional tables and information.
+
+Use the [data explorer](search.qmd) to search, filter, and download observations from `traitsview`. Access the other tables as [CSV files in the `data-raw` folder](https://github.com/PecanProject/betydata/tree/main/data-raw/csv) or through the [`betydata` R package](package.qmd).
 
 ## Download the observations {#download}
 
@@ -12,9 +16,7 @@ The CSV includes **every public observation in this packaged snapshot**, not jus
 
 Each row's unique key is **`(result_type, id)`**. A trait and a yield may have the same numeric ID. Only public records (`access_level = 4`) are included; failed quality-control records (`checked < 0`) are excluded. Missing quality flags are represented as unchecked (`checked = 0`).
 
-Each observation occupies exactly one line after the header, so a line count equals the number of observations plus one. Line breaks inside free-text `notes` are written as single spaces; the `betydata` R package keeps the original text.
-
-The snapshot is not a live database feed. Preserve the downloaded file with your analysis and cite the original studies as well as BETYdb. [Read the license, citation, and data-use guidance](about.qmd#data-use).
+Preserve the downloaded file with your analysis and cite the original studies as well as BETYdb. [Read the license, citation, and data-use guidance](about.qmd#data-use).
 
 ## Explore before downloading
 
@@ -24,12 +26,8 @@ Search by author, variable name or description, and species scientific or common
 
 When several variable definitions share a name, counts are **name-level counts** shared across those definitions. They cannot be attributed to a particular catalog ID or added together.
 
-## Work offline with R
+## Using the `betydata` package in R
 
-The **`betydata`** R package includes the observation snapshot and supporting reference and relationship tables. It requires no database connection for analysis.
+The **`betydata`** package includes the observations table as well as supporting reference and relationship tables.
 
 [Package installation, quick start, and vignettes](package.qmd){.primary-link}
-
-## Existing data-access services
-
-This website provides static downloads and browser search. It does not provide a database query API. Existing legacy services and machine-client migration are being tracked separately in [issue #16](https://github.com/PecanProject/betydata/issues/16). An HTML documentation page is not a replacement for an API response.

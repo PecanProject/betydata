@@ -14,7 +14,7 @@ project:
     - index.qmd
     - search.qmd
     - access.qmd
-    - contribute.qmd
+    - CONTRIBUTING.md
     - about.qmd
     - package.qmd
     - vignettes/*.qmd
@@ -36,7 +36,7 @@ website:
         text: Explore
       - href: access.qmd
         text: Access & download
-      - href: contribute.qmd
+      - href: CONTRIBUTING.md
         text: Add data
       - href: package.qmd
         text: R package
