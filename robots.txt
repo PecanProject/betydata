@@ -1,1 +1,1 @@
-Sitemap: https://pecanproject.org/betydata/sitemap.xml
+Sitemap: https://betydb.org/sitemap.xml
