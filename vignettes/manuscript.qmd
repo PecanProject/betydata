@@ -218,7 +218,58 @@ grass_yields <- traitsview |>
   )
 
 stopifnot(!anyDuplicated(grass_yields$yield_id))
+```
 
+### Reconstructed weather covariates
+
+The [original analysis](https://github.com/ebimodeling/betydb_manuscript/blob/8e4d8b7eb2a8f6bf36e6ae55735a50dff9bc438d/gcbb_manuscript.Rmd#L635-L845)
+combined CRU-NCEP with Daymet. The original site-year extract was unavailable.
+We reconstructed the covariates from [ERA5 reanalysis](https://doi.org/10.1002/qj.3803)
+via [Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api)
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+Differences in weather inputs can change which observations meet the manuscript's
+degree-day thresholds and the resulting model estimates.
+
+The script `data-raw/rebuild-met.R` generates `vignettes/met.RData` for offline use.
+For each site and observation year, we used the nearest ERA5 grid cell
+without elevation adjustment. We summed daily growing degree days
+(`gdd`, °C days) over the calendar year, counting only the positive part of
+the midpoint of daily minimum and maximum 2 m air temperatures above 10 °C.
+Precipitation totals (mm) cover the calendar year (`precip`) and April 1
+through September 30 (`summer_precip`). Days follow UTC. The April–September
+window is fixed across hemispheres. Sites without coordinates retain missing
+weather values. The descriptive regressions below use management predictors alone.
+
+```{r}
+#| label: data-fig4-weather
+weather <- new.env(parent = emptyenv())
+load("met.RData", envir = weather)
+stopifnot(
+  !anyDuplicated(weather$met[c("site_id", "year")]),
+  nrow(anti_join(grass_yields, weather$met,
+                 by = c("site_id", "observation_year" = "year"))) == 0
+)
+grass_yields <- grass_yields |>
+  left_join(
+    weather$met,
+    by = c("site_id", "observation_year" = "year"),
+    relationship = "many-to-one"
+  )
+stopifnot(!anyDuplicated(grass_yields$yield_id))
+grass_yields |>
+  summarise(
+    observations = n(),
+    with_weather = sum(!is.na(gdd) & !is.na(summer_precip)),
+    missing_weather = sum(is.na(gdd) | is.na(summer_precip)),
+    .by = genus
+  ) |>
+  knitr::kable()
+```
+
+### Management records
+
+```{r}
+#| label: fig4-management-joins
 management_details <- managements_treatments |>
   select(management_id, treatment_id) |>
   left_join(
