@@ -21,7 +21,7 @@ project:
 
 website:
   title: "BETYdb"
-  site-url: https://pecanproject.org/betydata/
+  site-url: https://betydb.org/
   favicon: site-assets/images/favicon.png
   description: "Public plant trait and crop yield data for ecological research."
   search:
