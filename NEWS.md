@@ -1,5 +1,13 @@
 # betydata (development version)
 
+* Added the BETYdb public website, lazy-loaded static data explorer, validated
+  public observation CSV, and contribution/citation guidance (#15). Homepage
+  summary design builds on the contribution in PR #33.
+* The original `traitsview` import read six ID columns as signed 32-bit integers.
+  Larger IDs became `NA` in the packaged data. Reading those columns as doubles
+  restored 12 missing ID values across three observations. Measurements and the
+  row count (43,532) stayed the same.
+* Both full and filtered CSV downloads preserve embedded line breaks in observation notes.
 * Replaced `Infinity` and `-Infinity` variable-bound placeholders with `NA`.
 * The website and package CI now build with Quarto 1.11.9.
 

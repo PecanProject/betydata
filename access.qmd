@@ -1,0 +1,33 @@
+---
+title: "Access & download"
+---
+
+BETYdb brings together measurements of plant traits, crop yields, and ecosystem services in a harmonized database, along with the metadata needed to interpret the original research.
+
+The `traitsview` table combines observations and their context for analysis. The normalized database contains additional tables and information.
+
+Use the [data explorer](search.qmd) to search, filter, and download observations from `traitsview`. Access the other tables as [CSV files in the `data-raw` folder](https://github.com/PecanProject/betydata/tree/main/data-raw/csv) or through the [`betydata` R package](package.qmd).
+
+## Download the observations {#download}
+
+[Download the complete public observation CSV](site-data/observations.csv){.primary-link download="observations.csv"}
+
+The CSV includes **every public observation in this packaged snapshot**, not just the current search results. It retains the package's observation columns, including units, species, site and citation metadata, quality flags, and source identifiers. It is generated from the validated packaged data at website build time.
+
+Each row's unique key is **`(result_type, id)`**. A trait and a yield may have the same numeric ID. Only public records (`access_level = 4`) are included; failed quality-control records (`checked < 0`) are excluded. Missing quality flags are represented as unchecked (`checked = 0`).
+
+Preserve the downloaded file with your analysis and cite the original studies as well as BETYdb. [Read the license, citation, and data-use guidance](about.qmd#data-use).
+
+## Explore before downloading
+
+[Open the data explorer](search.qmd){.primary-link}
+
+Search by author, variable name or description, and species scientific or common name. Combine filters to narrow the observations. The explorer also searches variable definitions, including definitions with no matching observations in this snapshot.
+
+When several variable definitions share a name, counts are **name-level counts** shared across those definitions. They cannot be attributed to a particular catalog ID or added together.
+
+## Using the `betydata` package in R
+
+The **`betydata`** package includes the observations table as well as supporting reference and relationship tables.
+
+[Package installation, quick start, and vignettes](package.qmd){.primary-link}

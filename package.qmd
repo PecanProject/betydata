@@ -1,0 +1,77 @@
+---
+title: "betydata R package"
+subtitle: "Public Data from the BETYdb Database"
+format:
+  html:
+    df-print: kable
+---
+
+```{r}
+#| echo: false
+library(betydata)
+library(dplyr)
+```
+
+**betydata** is an R data package providing offline access to public data from [BETYdb](index.qmd) (Biofuel Ecophysiological Traits and Yields database). It enables reproducible analyses of plant traits, crop yields, and supporting metadata without requiring database connectivity.
+
+## Package contents
+
+```{r}
+#| echo: false
+#| label: tbl-overview
+#| tbl-cap: "Dataset summary"
+tibble::tibble(
+  Metric = c(
+    "Total observations", "Measured variable names", "Species in the catalog",
+    "Sites in the catalog", "Citations in the catalog", "Package tables"
+  ),
+  Value = format(c(
+    nrow(traitsview), n_distinct(traitsview$trait, na.rm = TRUE),
+    nrow(species), nrow(sites), nrow(citations),
+    nrow(data(package = "betydata")$results)
+  ), big.mark = ",", trim = TRUE)
+) |> knitr::kable()
+```
+
+## Installation
+
+```r
+# install.packages("remotes")
+remotes::install_github("PecanProject/betydata")
+```
+
+## Quick start
+
+```{r}
+library(betydata)
+library(dplyr)
+
+# Inspect the first six observations
+traitsview |>
+  select(trait, mean, units, scientificname) |>
+  head()
+
+# Bioenergy crop observations
+bioenergy_genera <- c("Miscanthus", "Panicum", "Populus", "Salix", "Saccharum")
+traitsview |>
+  filter(genus %in% bioenergy_genera) |>
+  count(genus, sort = TRUE)
+```
+
+## Vignettes
+
+| Guide | Description |
+|-------|-------------|
+| [Getting Started](vignettes/getting_started.qmd) | Package overview, data model, and key concepts |
+| [Common Analyses](vignettes/common_analyses.qmd) | Practical analysis patterns with dplyr |
+| [PFTs & Priors](vignettes/pfts-priors.qmd) | Plant Functional Types and Bayesian prior distributions |
+| [Manuscript Reproduction](vignettes/manuscript.qmd) | Reproduce key analyses from LeBauer et al. (2018) |
+
+## Data License
+
+Data: [ODC-By-1.0](https://opendatacommons.org/licenses/by/1-0/)
+Code: [BSD-3-Clause](https://opensource.org/licenses/BSD-3-Clause)
+
+## Citation
+
+LeBauer, D. S., et al. (2018). BETYdb: a yield, trait, and ecosystem service database applied to second-generation bioenergy feedstock production. *GCB Bioenergy*. [doi:10.1111/gcbb.12420](https://doi.org/10.1111/gcbb.12420)
