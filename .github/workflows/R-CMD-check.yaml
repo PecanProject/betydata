@@ -52,6 +52,11 @@ jobs:
             local::.
           needs: check
 
+      # R CMD check skips the root datapackage.json excluded by .Rbuildignore.
+      - name: Test data package metadata from source
+        if: runner.os == 'Linux' && matrix.config.r == 'release'
+        run: Rscript -e 'testthat::test_local(filter = "metadata", stop_on_failure = TRUE)'
+
       - uses: r-lib/actions/check-r-package@v2
         with:
           upload-snapshots: true

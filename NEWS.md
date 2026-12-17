@@ -1,5 +1,7 @@
 # betydata (development version)
 
+* The Frictionless data package now records its creation time in UTC so readers
+  can open `datapackage.json` without a date-time validation error.
 * Added the BETYdb public website, lazy-loaded static data explorer, validated
   public observation CSV, and contribution/citation guidance (#15). Homepage
   summary design builds on the contribution in PR #33.

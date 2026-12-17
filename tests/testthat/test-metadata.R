@@ -10,6 +10,10 @@ test_that("datapackage.json exists and is valid JSON", {
   dp <- jsonlite::read_json(dp_path)
   expect_true("name" %in% names(dp))
   expect_equal(dp$name, "betydata")
+
+  timestamp_format <- "%Y-%m-%dT%H:%M:%SZ"
+  created <- strptime(dp$created, timestamp_format, tz = "UTC")
+  expect_identical(format(created, timestamp_format), dp$created)
 })
 
 test_that("datapackage.json lists all datasets", {
