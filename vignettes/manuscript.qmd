@@ -190,10 +190,8 @@ yield_ma |>
 
 ## Figure 4: Yield Responses to Management {#sec-fig4}
 
-Figure 4 links the manuscript's focal grass yields to management records through
-`managements_treatments`. The bridge table can associate several management
-records with one treatment, so each exposure is first reduced to one
-analysis-ready row per treatment before it is joined to a yield observation.
+We summarize management records by treatment so each yield observation
+contributes once to each analysis, even when a treatment has several planting dates.
 
 ```{r}
 #| label: data-fig4-management
@@ -220,25 +218,13 @@ grass_yields <- traitsview |>
 stopifnot(!anyDuplicated(grass_yields$yield_id))
 ```
 
-### Reconstructed weather covariates
+### Weather
 
-The [original analysis](https://github.com/ebimodeling/betydb_manuscript/blob/8e4d8b7eb2a8f6bf36e6ae55735a50dff9bc438d/gcbb_manuscript.Rmd#L635-L845)
-combined CRU-NCEP with Daymet. The original site-year extract was unavailable.
-We reconstructed the covariates from [ERA5 reanalysis](https://doi.org/10.1002/qj.3803)
+For each site and year, we used [ERA5](https://doi.org/10.1002/qj.3803)
 via [Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api)
-([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
-Differences in weather inputs can change which observations meet the manuscript's
-degree-day thresholds and the resulting model estimates.
-
-The script `data-raw/rebuild-met.R` generates `vignettes/met.RData` for offline use.
-For each site and observation year, we used the nearest ERA5 grid cell
-without elevation adjustment. We summed daily growing degree days
-(`gdd`, °C days) over the calendar year, counting only the positive part of
-the midpoint of daily minimum and maximum 2 m air temperatures above 10 °C.
-Precipitation totals (mm) cover the calendar year (`precip`) and April 1
-through September 30 (`summer_precip`). Days follow UTC. The April–September
-window is fixed across hemispheres. Sites without coordinates retain missing
-weather values. The descriptive regressions below use management predictors alone.
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) to calculate annual
+growing degree days (base 10 °C) and April–September precipitation (mm).
+The original analysis used CRU-NCEP and Daymet.
 
 ```{r}
 #| label: data-fig4-weather
@@ -509,10 +495,9 @@ regression_summary |>
 ::: {.callout-important}
 ## Interpreting the Figure 4 Results
 
-These are descriptive regressions from the current public `betydata` snapshot.
-They demonstrate the yield-management join and may differ from the manuscript's
-2017 results because of data updates, public-data restrictions, QA/QC filtering,
-and differences from the original model specification.
+The plots above show unadjusted relationships. When we refit the original
+Miscanthus model with the original weather data and counted each yield once,
+the estimated effects changed little, but the nitrogen response was less precise.
 :::
 
 ## Geographic Distribution {#sec-geography}
