@@ -190,10 +190,8 @@ yield_ma |>
 
 ## Figure 4: Yield Responses to Management {#sec-fig4}
 
-Figure 4 links the manuscript's focal grass yields to management records through
-`managements_treatments`. The bridge table can associate several management
-records with one treatment, so each exposure is first reduced to one
-analysis-ready row per treatment before it is joined to a yield observation.
+We summarize management records by treatment so each yield observation
+contributes once to each analysis, even when a treatment has several planting dates.
 
 ```{r}
 #| label: data-fig4-management
@@ -218,7 +216,46 @@ grass_yields <- traitsview |>
   )
 
 stopifnot(!anyDuplicated(grass_yields$yield_id))
+```
 
+### Weather
+
+For each site and year, we used [ERA5](https://doi.org/10.1002/qj.3803)
+via [Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api)
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) to calculate annual
+growing degree days (base 10 °C) and April–September precipitation (mm).
+The original analysis used CRU-NCEP and Daymet.
+
+```{r}
+#| label: data-fig4-weather
+weather <- new.env(parent = emptyenv())
+load("met.RData", envir = weather)
+stopifnot(
+  !anyDuplicated(weather$met[c("site_id", "year")]),
+  nrow(anti_join(grass_yields, weather$met,
+                 by = c("site_id", "observation_year" = "year"))) == 0
+)
+grass_yields <- grass_yields |>
+  left_join(
+    weather$met,
+    by = c("site_id", "observation_year" = "year"),
+    relationship = "many-to-one"
+  )
+stopifnot(!anyDuplicated(grass_yields$yield_id))
+grass_yields |>
+  summarise(
+    observations = n(),
+    with_weather = sum(!is.na(gdd) & !is.na(summer_precip)),
+    missing_weather = sum(is.na(gdd) | is.na(summer_precip)),
+    .by = genus
+  ) |>
+  knitr::kable()
+```
+
+### Management records
+
+```{r}
+#| label: fig4-management-joins
 management_details <- managements_treatments |>
   select(management_id, treatment_id) |>
   left_join(
@@ -458,10 +495,9 @@ regression_summary |>
 ::: {.callout-important}
 ## Interpreting the Figure 4 Results
 
-These are descriptive regressions from the current public `betydata` snapshot.
-They demonstrate the yield-management join and may differ from the manuscript's
-2017 results because of data updates, public-data restrictions, QA/QC filtering,
-and differences from the original model specification.
+The plots above show unadjusted relationships. When we refit the original
+Miscanthus model with the original weather data and counted each yield once,
+the estimated effects changed little, but the nitrogen response was less precise.
 :::
 
 ## Geographic Distribution {#sec-geography}
