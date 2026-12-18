@@ -2,6 +2,9 @@
 
 * Replaced `Infinity` and `-Infinity` variable-bound placeholders with `NA`.
 * The website and package CI now build with Quarto 1.11.9.
+* The manuscript vignette now fits the Figure 4 yield models for Miscanthus
+  and Panicum using reconstructed ERA5 weather, with adjusted lines for
+  nitrogen rate and stand age and a table of fixed effects (#25).
 
 # betydata 0.1.0
 

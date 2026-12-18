@@ -18,7 +18,7 @@ fetch_year <- function(points) {
   year <- unique(points$year)
   stopifnot(length(year) == 1)
   days <- seq(as.Date(paste0(year, "-01-01")), as.Date(paste0(year, "-12-31")), by = "day")
-  summer <- as.integer(format(days, "%m")) %in% 4:9
+  apr_sep <- as.integer(format(days, "%m")) %in% 4:9
   collapse <- function(x) paste(x, collapse = ",")
   url <- paste0("https://archive-api.open-meteo.com/v1/archive?latitude=", collapse(points$lat),
                 "&longitude=", collapse(points$lon), "&start_date=", year, "-01-01&end_date=", year,
@@ -27,17 +27,17 @@ fetch_year <- function(points) {
                 collapse(rep("nan", nrow(points))))
   path <- file.path(cache, paste0(year, ".rds"))
   cached <- if (file.exists(path)) readRDS(path)
-  cache_hit <- identical(cached$url, url)
+  cache_hit <- identical(cached$url, url) && inherits(cached$retrieved, "Date")
   if (cache_hit) {
     response <- cached$response
-    retrieved <- as.Date(file.info(path)$mtime, tz = "UTC")
+    retrieved <- cached$retrieved
   } else {
-    retrieved <- as.Date(Sys.time(), tz = "UTC")
     raw_file <- tempfile()
     on.exit(unlink(raw_file))
     status <- system2("curl", c("-fsSL", "--retry", "4", "--max-time", "90",
                               "-o", shQuote(raw_file), shQuote(url)))
     stopifnot(status == 0)
+    retrieved <- as.Date(Sys.time(), tz = "UTC")
     response <- jsonlite::read_json(raw_file, simplifyVector = FALSE)
   }
   if (!is.null(response$daily)) response <- list(response)
@@ -48,21 +48,21 @@ fetch_year <- function(points) {
     low <- unlist(daily$temperature_2m_min)
     high <- unlist(daily$temperature_2m_max)
     rain <- unlist(daily$precipitation_sum)
-    stopifnot(abs(item$latitude - points$lat[i]) < 0.14,
-              abs(item$longitude - points$lon[i]) < 0.14,
-              item$utc_offset_seconds == 0,
-              item$daily_units$temperature_2m_max == "°C",
-              item$daily_units$temperature_2m_min == "°C",
-              item$daily_units$precipitation_sum == "mm",
+    stopifnot(isTRUE(abs(item$latitude - points$lat[i]) < 0.14),
+              isTRUE(abs(item$longitude - points$lon[i]) < 0.14),
+              isTRUE(item$utc_offset_seconds == 0),
+              identical(item$daily_units$temperature_2m_max, "°C"),
+              identical(item$daily_units$temperature_2m_min, "°C"),
+              identical(item$daily_units$precipitation_sum, "mm"),
               identical(unlist(daily$time), as.character(days)),
               all(lengths(list(low, high, rain)) == length(days)),
               all(is.finite(c(low, high, rain))), all(high >= low), all(rain >= 0))
     mutate(points[i, ], grid_lat = item$latitude, grid_lon = item$longitude, retrieved = retrieved,
            gdd = sum(pmax((low + high) / 2 - 10, 0)),
-           precip = sum(rain), summer_precip = sum(rain[summer]))
+           precip = sum(rain), summer_precip = sum(rain[apr_sep]))
   }))
   if (!cache_hit) {
-    saveRDS(list(url = url, response = response), path)
+    saveRDS(list(url = url, response = response, retrieved = retrieved), path)
   }
   result
 }
@@ -80,4 +80,4 @@ attr(met, "retrieved") <- range(weather$retrieved)
 met$retrieved <- NULL
 attr(met, "units") <- c(gdd = "degree C days above 10 C", precip = "mm/year",
                         summer_precip = "mm from April through September")
-save(met, file = "vignettes/met.RData", version = 3, compress = "xz")
+save(met, file = "inst/extdata/met.RData", version = 3, compress = "xz")

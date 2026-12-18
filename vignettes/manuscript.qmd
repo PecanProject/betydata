@@ -190,8 +190,10 @@ yield_ma |>
 
 ## Figure 4: Yield Responses to Management {#sec-fig4}
 
-We summarize management records by treatment so each yield observation
-contributes once to each analysis, even when a treatment has several planting dates.
+How does yield vary with nitrogen fertilization and stand age? We follow the
+[original Figure 4 analysis](https://github.com/ebimodeling/betydb_manuscript/blob/8e4d8b7eb2a8f6bf36e6ae55735a50dff9bc438d/gcbb_manuscript.Rmd#L849-L870)
+and fit separate models for *Miscanthus* and *Panicum*. We keep one row per
+yield observation throughout the joins.
 
 ```{r}
 #| label: data-fig4-management
@@ -207,12 +209,8 @@ grass_yields <- traitsview |>
     !is.na(year)
   ) |>
   transmute(
-    yield_id = id,
-    treatment_id,
-    genus,
-    yield = mean,
-    observation_year = year,
-    site_id
+    yield_id = id, treatment_id, genus, yield = mean, year, site_id, lat, lon,
+    sitename = if_else(grepl("EBI Energy farm", sitename), "EBI Energy farm", sitename)
   )
 
 stopifnot(!anyDuplicated(grass_yields$yield_id))
@@ -220,285 +218,255 @@ stopifnot(!anyDuplicated(grass_yields$yield_id))
 
 ### Weather
 
-For each site and year, we used [ERA5](https://doi.org/10.1002/qj.3803)
-via [Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api)
-([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) to calculate annual
-growing degree days (base 10 °C) and April–September precipitation (mm).
-The original analysis used CRU-NCEP and Daymet.
+The original CRU-NCEP and Daymet extract was unavailable. We reconstructed
+weather from [ERA5](https://doi.org/10.1002/qj.3803) via
+[Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api)
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The script
+`data-raw/rebuild-met.R` uses the nearest grid cell, UTC days and no elevation
+adjustment. For annual growing degree days (`gdd`), it averages each day's
+minimum and maximum temperatures and sums the amount above 10 °C.
+Precipitation totals cover the calendar year (`precip`) and April through
+September (`summer_precip`), both in mm.
+
+The package includes these values for offline use. Sites without coordinates
+retain missing weather. The change in weather source can affect which records
+meet the degree-day thresholds and the resulting estimates.
 
 ```{r}
 #| label: data-fig4-weather
 weather <- new.env(parent = emptyenv())
-load("met.RData", envir = weather)
+load(system.file("extdata", "met.RData", package = "betydata", mustWork = TRUE),
+     envir = weather)
+met <- weather$met
+site_year <- c("site_id", "year")
 stopifnot(
-  !anyDuplicated(weather$met[c("site_id", "year")]),
-  nrow(anti_join(grass_yields, weather$met,
-                 by = c("site_id", "observation_year" = "year"))) == 0
+  !anyDuplicated(met[site_year]),
+  dplyr::setequal(
+    distinct(grass_yields, site_id, year, lat, lon),
+    select(met, site_id, year, lat, lon)
+  )
 )
 grass_yields <- grass_yields |>
   left_join(
-    weather$met,
-    by = c("site_id", "observation_year" = "year"),
-    relationship = "many-to-one"
+    select(met, site_id, year, gdd, summer_precip, precip),
+    by = site_year, relationship = "many-to-one"
   )
 stopifnot(!anyDuplicated(grass_yields$yield_id))
 grass_yields |>
   summarise(
     observations = n(),
-    with_weather = sum(!is.na(gdd) & !is.na(summer_precip)),
-    missing_weather = sum(is.na(gdd) | is.na(summer_precip)),
+    with_weather = sum(complete.cases(gdd, summer_precip, precip)),
+    missing_weather = observations - with_weather,
     .by = genus
   ) |>
-  knitr::kable()
+  knitr::kable(col.names = c("Genus", "Yields", "With weather", "Missing weather"))
 ```
 
 ### Management records
+
+We link yields to management records through `managements_treatments`. We
+use the earliest planting date and collapse repeated, identical nitrogen
+rates after converting g m⁻² yr⁻¹ to kg ha⁻¹ yr⁻¹. Following the
+[original treatment of missing rates](https://github.com/ebimodeling/betydb_manuscript/blob/8e4d8b7eb2a8f6bf36e6ae55735a50dff9bc438d/gcbb_manuscript.Rmd#L595-L604),
+we assume zero when a treatment has no nitrogen-rate record. Conflicting
+or unusable records leave the rate unknown and exclude that yield from
+the model.
 
 ```{r}
 #| label: fig4-management-joins
 management_details <- managements_treatments |>
   select(management_id, treatment_id) |>
   left_join(
-    managements |>
-      select(
-        management_id = id,
-        mgmttype,
-        level,
-        units,
-        management_date = date
-      ),
-    by = "management_id",
-    relationship = "many-to-one"
+    select(managements, management_id = id, mgmttype, level, units, date),
+    by = "management_id", relationship = "many-to-one"
   )
 
 nitrogen_by_treatment <- management_details |>
-  filter(
-    mgmttype == "fertilizer_N_rate",
-    !is.na(treatment_id),
-    !is.na(level),
-    units %in% c("kg ha-1 y-1", "g m-2 y-1")
-  ) |>
+  filter(mgmttype == "fertilizer_N_rate") |>
   mutate(
-    nitrogen_rate = if_else(units == "g m-2 y-1", level * 10, level)
+    rate = case_when(
+      units == "kg ha-1 y-1" ~ level,
+      units == "g m-2 y-1" ~ level * 10
+    )
   ) |>
   summarise(
-    nitrogen_events = n(),
-    nitrogen_values = n_distinct(nitrogen_rate),
-    nitrogen_rate = first(nitrogen_rate),
+    nitrogen_records = n(),
+    nitrogen_rate = if (n_distinct(rate) == 1) first(rate) else NA_real_,
     .by = treatment_id
-  ) |>
-  filter(nitrogen_values == 1) |>
-  select(treatment_id, nitrogen_rate, nitrogen_events)
+  )
 
 planting_by_treatment <- management_details |>
-  filter(mgmttype == "planting", !is.na(treatment_id)) |>
-  mutate(planting_date = as.Date(management_date)) |>
+  filter(mgmttype == "planting") |>
+  mutate(planting_date = as.Date(date)) |>
   filter(!is.na(planting_date)) |>
   summarise(
-    planting_date = min(planting_date),
-    planting_records = n(),
+    planting_year = as.integer(format(min(planting_date), "%Y")),
     .by = treatment_id
-  ) |>
-  mutate(planting_year = as.integer(format(planting_date, "%Y"))) |>
-  select(treatment_id, planting_year, planting_records)
+  )
 
-stopifnot(
-  !anyDuplicated(nitrogen_by_treatment$treatment_id),
-  !anyDuplicated(planting_by_treatment$treatment_id)
-)
+yield_management <- grass_yields |>
+  filter(!is.na(gdd), !is.na(summer_precip)) |>
+  left_join(nitrogen_by_treatment, by = "treatment_id", relationship = "many-to-one") |>
+  left_join(planting_by_treatment, by = "treatment_id", relationship = "many-to-one") |>
+  mutate(
+    assumed_zero = is.na(nitrogen_records),
+    nitrogen_rate = if_else(assumed_zero, 0, nitrogen_rate),
+    stand_age = year - planting_year
+  )
 
-yield_nitrogen <- grass_yields |>
-  inner_join(
-    nitrogen_by_treatment,
-    by = "treatment_id",
-    relationship = "many-to-one"
-  ) |>
-  filter(nitrogen_rate >= 0)
-
-yield_age <- grass_yields |>
-  inner_join(
-    planting_by_treatment,
-    by = "treatment_id",
-    relationship = "many-to-one"
-  ) |>
-  mutate(stand_age = observation_year - planting_year) |>
-  filter(stand_age >= 0)
-
-stopifnot(
-  !anyDuplicated(yield_nitrogen$yield_id),
-  !anyDuplicated(yield_age$yield_id),
-  all(yield_nitrogen$nitrogen_rate >= 0),
-  all(yield_age$stand_age >= 0)
-)
+stopifnot(!anyDuplicated(yield_management$yield_id))
+yield_nitrogen <- filter(yield_management, nitrogen_rate >= 0)
+yield_age <- filter(yield_management, stand_age >= 0)
 ```
 
-The nitrogen rate uses `kg ha-1 y-1` as the analysis unit; equivalent
-`g m-2 y-1` records are converted before joining. Treatments with conflicting,
-undated nitrogen rates are excluded rather than assigned an arbitrary rate.
-Repeated records with the same rate are collapsed to one treatment row.
+### Hierarchical models
+
+For both genera, the manuscript restricts the fit to stands aged 3–10 years,
+nitrogen rates up to 205 kg ha⁻¹ yr⁻¹ and annual growing degree days strictly
+between 970 and 2,900. Random intercepts for sites and for years within
+sites account for shared growing conditions.
+
+```{r}
+#| label: fig4-models
+model_data <- yield_management |>
+  filter(
+    between(nitrogen_rate, 0, 205), between(stand_age, 3, 10),
+    gdd > 970, gdd < 2900, !is.na(sitename)
+  )
+
+models <- lapply(split(model_data, model_data$genus), function(data) {
+  lme4::lmer(
+    yield ~ nitrogen_rate + summer_precip + gdd + stand_age + (1 | sitename / year),
+    data = data, na.action = na.fail
+  )
+})
+```
 
 ```{r}
 #| label: tbl-fig4-coverage
-#| tbl-cap: "Coverage of yield-management analyses"
-analysis_coverage <- bind_rows(
-  yield_nitrogen |>
-    summarise(
-      records = n(),
-      treatments = n_distinct(treatment_id),
-      sites = n_distinct(site_id),
-      .by = genus
-    ) |>
-    mutate(analysis = "Nitrogen fertilization"),
-  yield_age |>
-    summarise(
-      records = n(),
-      treatments = n_distinct(treatment_id),
-      sites = n_distinct(site_id),
-      .by = genus
-    ) |>
-    mutate(analysis = "Stand age")
+#| tbl-cap: "Coverage before display limits. Assumed zeros count yields without a nitrogen-rate record."
+bind_rows(
+  "Nitrogen (a)" = yield_nitrogen,
+  "Stand age (d)" = yield_age,
+  "Model" = model_data,
+  .id = "sample"
 ) |>
-  select(analysis, genus, records, treatments, sites)
-
-analysis_coverage |>
-  knitr::kable(col.names = c("Analysis", "Genus", "Records", "Treatments", "Sites"))
-```
-
-```{r}
-#| label: fig-yield-management
-#| layout-ncol: 2
-#| fig-width: 10
-#| fig-height: 4.5
-genus_colors <- c(Miscanthus = "red", Panicum = "blue")
-
-nitrogen_plot <- ggplot(
-  yield_nitrogen,
-  aes(x = nitrogen_rate, y = yield, colour = genus)
-) +
-  geom_point(
-    alpha = 0.35,
-    size = 1,
-    position = position_jitter(width = 2, height = 0, seed = 25)
-  ) +
-  geom_smooth(method = "lm", formula = y ~ x, se = FALSE) +
-  scale_colour_manual(values = genus_colors) +
-  coord_cartesian(xlim = c(0, 250), ylim = c(0, 70)) +
-  labs(
-    x = expression("Nitrogen fertilization rate" ~ (kg ~ ha^-1 ~ yr^-1)),
-    y = expression("Yield" ~ (Mg ~ ha^-1 ~ yr^-1)),
-    colour = NULL,
-    tag = "(a)"
-  ) +
-  theme(
-    legend.position = "top",
-    plot.tag = element_text(face = "bold")
+  summarise(
+    records = n(), treatments = n_distinct(treatment_id),
+    sites = n_distinct(sitename), assumed_zeros = sum(assumed_zero),
+    .by = c(sample, genus)
+  ) |>
+  knitr::kable(
+    col.names = c("Sample", "Genus", "Yields", "Treatments", "Sites", "Assumed zeros")
   )
-
-age_plot <- ggplot(
-  yield_age,
-  aes(x = stand_age, y = yield, colour = genus)
-) +
-  geom_point(
-    alpha = 0.35,
-    size = 1,
-    position = position_jitter(width = 0.08, height = 0, seed = 25)
-  ) +
-  geom_smooth(method = "lm", formula = y ~ x, se = FALSE) +
-  scale_colour_manual(values = genus_colors) +
-  coord_cartesian(xlim = c(0, 10), ylim = c(0, 70)) +
-  labs(
-    x = "Stand age (yr)",
-    y = expression("Yield" ~ (Mg ~ ha^-1 ~ yr^-1)),
-    colour = NULL,
-    tag = "(d)"
-  ) +
-  theme(
-    legend.position = "top",
-    plot.tag = element_text(face = "bold")
-  )
-
 ```
 
-::: {.columns}
-::: {.column width="50%"}
+### Adjusted yield responses
+
+Each line shows the population prediction over the fitted range of one
+predictor. We hold the other three predictors at their means for that genus
+and set random effects to zero. Because each predictor enters linearly, the
+two endpoints determine the line.
+
 ```{r}
+#| label: fig4-predictions
+adjusted_lines <- function(predictor) {
+  lapply(models, function(model) {
+    observed <- model.frame(model)
+    predictors <- c("nitrogen_rate", "summer_precip", "gdd", "stand_age")
+    means <- summarise(observed, across(all_of(predictors), mean))
+    endpoints <- means[c(1, 1), ]
+    endpoints[[predictor]] <- range(observed[[predictor]])
+    endpoints$yield <- predict(model, newdata = endpoints, re.form = NA)
+    endpoints
+  }) |>
+    bind_rows(.id = "genus")
+}
+
+nitrogen_lines <- adjusted_lines("nitrogen_rate")
+age_lines <- adjusted_lines("stand_age")
+```
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6}
+
+```{r}
+#| label: fig4-nitrogen
 #| echo: false
-#| fig-cap: ""
-nitrogen_plot
-```
-:::
-
-::: {.column width="50%"}
-```{r}
-#| echo: false
-#| fig-cap: ""
-age_plot
-```
-:::
-:::
-
-**Figure 4.** Yield responses to nitrogen fertilization and stand age for
-*Miscanthus* and *Panicum*. Panels (a) and (d) match the corresponding panels
-in the manuscript figure.
-
-The displayed axes match the published figure for visual comparison. Axis
-limits use `coord_cartesian()`, so valid observations outside the displayed
-range remain in the regression summaries below.
-
-```{r}
-#| label: tbl-fig4-regressions
-#| tbl-cap: "Descriptive ordinary least-squares yield regressions by genus"
-summarise_lm <- function(data, predictor) {
-  model <- lm(reformulate(predictor, response = "yield"), data = data)
-  model_summary <- summary(model)
-  slope_coefficients <- model_summary$coefficients[2, ]
-
-  tibble(
-    records = nrow(data),
-    slope = unname(slope_coefficients["Estimate"]),
-    std_error = unname(slope_coefficients["Std. Error"]),
-    t_value = unname(slope_coefficients["t value"]),
-    p_value = unname(slope_coefficients["Pr(>|t|)"]),
-    r_squared = model_summary$r.squared
+#| fig-width: 4.5
+#| fig-height: 4
+#| fig-alt: "Yield versus nitrogen rate. Both genera have positive adjusted nitrogen slopes."
+panel_layers <- function(lines, jitter_width, x_limits) {
+  list(
+    geom_point(
+      alpha = 0.35, size = 1,
+      position = position_jitter(width = jitter_width, height = 0, seed = 25)
+    ),
+    geom_line(data = lines, linewidth = 0.9),
+    scale_colour_manual(values = c(Miscanthus = "#bd302b", Panicum = "#1656ad")),
+    coord_cartesian(xlim = x_limits, ylim = c(0, 70)),
+    labs(y = expression("Yield" ~ (Mg ~ ha^-1 ~ yr^-1)), colour = NULL, linetype = NULL),
+    theme(legend.position = "top", plot.tag = element_text(face = "bold"))
   )
 }
 
-regression_summary <- bind_rows(
-  yield_nitrogen |>
-    group_by(genus) |>
-    group_modify(~ summarise_lm(.x, "nitrogen_rate")) |>
-    ungroup() |>
-    mutate(analysis = "Nitrogen fertilization"),
-  yield_age |>
-    group_by(genus) |>
-    group_modify(~ summarise_lm(.x, "stand_age")) |>
-    ungroup() |>
-    mutate(analysis = "Stand age")
-) |>
-  transmute(
-    analysis,
-    genus,
-    records,
-    slope = round(slope, 3),
-    std_error = round(std_error, 3),
-    t_value = round(t_value, 2),
-    p_value = signif(p_value, 3),
-    r_squared = round(r_squared, 3)
-  )
-
-regression_summary |>
-  knitr::kable(
-    col.names = c("Analysis", "Genus", "Records", "Slope", "SE", "t", "p", "R-squared")
-  )
+ggplot(yield_nitrogen, aes(nitrogen_rate, yield, colour = genus, linetype = genus)) +
+  panel_layers(nitrogen_lines, 2, c(0, 250)) +
+  labs(x = expression("Nitrogen fertilization rate" ~ (kg ~ ha^-1 ~ yr^-1)), tag = "(a)")
 ```
 
-::: {.callout-important}
-## Interpreting the Figure 4 Results
-
-The plots above show unadjusted relationships. When we refit the original
-Miscanthus model with the original weather data and counted each yield once,
-the estimated effects changed little, but the nitrogen response was less precise.
 :::
+
+::: {.g-col-12 .g-col-md-6}
+
+```{r}
+#| label: fig4-age
+#| echo: false
+#| fig-width: 4.5
+#| fig-height: 4
+#| fig-alt: "Yield versus stand age. Adjusted yield declines with age for both genera over the fitted range."
+ggplot(yield_age, aes(stand_age, yield, colour = genus, linetype = genus)) +
+  panel_layers(age_lines, 0.08, c(0, 10)) +
+  labs(x = "Stand age (yr)", tag = "(d)")
+```
+
+:::
+
+:::
+
+**Figure 4.** Points show individual yields with weather and a valid value
+for the displayed predictor, including observations outside the model
+filters. Lines show adjusted yield for (a) nitrogen rate and (d) stand age.
+
+### Fixed effects
+
+The table follows the manuscript's normal approximation for two-sided
+p-values. Each coefficient describes the change in predicted yield for a
+one-unit increase in that predictor with the other predictors held constant.
+
+```{r}
+#| label: tbl-fig4-coefficients
+#| tbl-cap: "Fixed effects from the two site and site-year models"
+coefficients_by_genus <- lapply(models, function(model) {
+  estimates <- coef(summary(model))
+  tibble(
+    term = rownames(estimates),
+    estimate = unname(estimates[, "Estimate"]),
+    std_error = unname(estimates[, "Std. Error"]),
+    t_value = unname(estimates[, "t value"]),
+    p_value = 2 * pnorm(-abs(t_value))
+  )
+}) |>
+  bind_rows(.id = "genus")
+
+coefficients_by_genus |>
+  mutate(p_value = format.pval(p_value, digits = 3, eps = 0.0001)) |>
+  knitr::kable(
+    digits = 4,
+    col.names = c("Genus", "Term", "Estimate", "SE", "t", "Approx. p")
+  )
+```
 
 ## Geographic Distribution {#sec-geography}
 
@@ -509,7 +477,10 @@ the estimated effects changed little, but the nitrogen response was less precise
 #| fig-height: 5
 ggplot(yield_ma, aes(x = lon, y = lat, color = genus)) +
   geom_point(alpha = 0.6, size = 2) +
-  borders("world", colour = "grey70", fill = NA) +
+  geom_polygon(
+    data = map_data("world"), aes(long, lat, group = group),
+    inherit.aes = FALSE, colour = "grey70", fill = NA
+  ) +
   coord_quickmap(xlim = c(-130, 50), ylim = c(20, 70)) +
   labs(
     x = "Longitude",
