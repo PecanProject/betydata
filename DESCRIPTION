@@ -17,10 +17,11 @@ BugReports: https://github.com/PecanProject/betydata/issues
 Depends:
     R (>= 4.1.0)
 Suggests:
-    dplyr (>= 1.1.0),
+    dplyr (>= 1.1.1),
     ggplot2,
     jsonlite,
     knitr,
+    lme4,
     maps,
     quarto,
     rmarkdown,
