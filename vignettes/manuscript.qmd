@@ -188,6 +188,287 @@ yield_ma |>
   knitr::kable(col.names = c("Genus", "Records", "Mean Yield (Mg/ha)", "SD", "Sites"))
 ```
 
+## Figure 4: Yield Responses to Management {#sec-fig4}
+
+How does yield vary with nitrogen fertilization and stand age? We follow the
+[original Figure 4 analysis](https://github.com/ebimodeling/betydb_manuscript/blob/8e4d8b7eb2a8f6bf36e6ae55735a50dff9bc438d/gcbb_manuscript.Rmd#L849-L870)
+and fit separate models for *Miscanthus* and *Panicum*. We keep one row per
+yield observation throughout the joins.
+
+```{r}
+#| label: data-fig4-management
+grass_yields <- traitsview |>
+  filter(
+    result_type == "yields",
+    trait == "Ayield",
+    units == "Mg ha-1 yr-1",
+    genus %in% c("Miscanthus", "Panicum"),
+    checked >= 0,
+    !is.na(mean),
+    !is.na(treatment_id),
+    !is.na(year)
+  ) |>
+  transmute(
+    yield_id = id, treatment_id, genus, yield = mean, year, site_id, lat, lon,
+    sitename = if_else(grepl("EBI Energy farm", sitename), "EBI Energy farm", sitename)
+  )
+
+stopifnot(!anyDuplicated(grass_yields$yield_id))
+```
+
+### Weather
+
+The original CRU-NCEP and Daymet extract was unavailable. We reconstructed
+weather from [ERA5](https://doi.org/10.1002/qj.3803) via
+[Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api)
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The script
+`data-raw/rebuild-met.R` uses the nearest grid cell, UTC days and no elevation
+adjustment. For annual growing degree days (`gdd`), it averages each day's
+minimum and maximum temperatures and sums the amount above 10 °C.
+Precipitation totals cover the calendar year (`precip`) and April through
+September (`summer_precip`), both in mm.
+
+The package includes these values for offline use. Sites without coordinates
+retain missing weather. While we use the same statistical models as the
+original manuscript, differences in the underlying weather data,
+observations, and metadata may affect the resulting estimates.
+
+```{r}
+#| label: data-fig4-weather
+weather <- new.env(parent = emptyenv())
+load(system.file("extdata", "met.RData", package = "betydata", mustWork = TRUE),
+     envir = weather)
+met <- weather$met
+site_year <- c("site_id", "year")
+stopifnot(
+  !anyDuplicated(met[site_year]),
+  dplyr::setequal(
+    distinct(grass_yields, site_id, year, lat, lon),
+    select(met, site_id, year, lat, lon)
+  )
+)
+grass_yields <- grass_yields |>
+  left_join(
+    select(met, site_id, year, gdd, summer_precip, precip),
+    by = site_year, relationship = "many-to-one"
+  )
+stopifnot(!anyDuplicated(grass_yields$yield_id))
+grass_yields |>
+  summarise(
+    observations = n(),
+    with_weather = sum(complete.cases(gdd, summer_precip, precip)),
+    missing_weather = observations - with_weather,
+    .by = genus
+  ) |>
+  knitr::kable(col.names = c("Genus", "Yields", "With weather", "Missing weather"))
+```
+
+### Management records
+
+We link yields to management records through `managements_treatments`. We
+use the earliest planting date and collapse repeated, identical nitrogen
+rates after converting g m⁻² yr⁻¹ to kg ha⁻¹ yr⁻¹. Following the
+[original treatment of missing rates](https://github.com/ebimodeling/betydb_manuscript/blob/8e4d8b7eb2a8f6bf36e6ae55735a50dff9bc438d/gcbb_manuscript.Rmd#L595-L604),
+we assume zero when a treatment has no nitrogen-rate record. Conflicting
+or unusable records leave the rate unknown and exclude that yield from
+the model.
+
+```{r}
+#| label: fig4-management-joins
+management_details <- managements_treatments |>
+  select(management_id, treatment_id) |>
+  left_join(
+    select(managements, management_id = id, mgmttype, level, units, date),
+    by = "management_id", relationship = "many-to-one"
+  )
+
+nitrogen_by_treatment <- management_details |>
+  filter(mgmttype == "fertilizer_N_rate") |>
+  mutate(
+    rate = case_when(
+      units == "kg ha-1 y-1" ~ level,
+      units == "g m-2 y-1" ~ level * 10
+    )
+  ) |>
+  summarise(
+    nitrogen_records = n(),
+    nitrogen_rate = if (n_distinct(rate) == 1) first(rate) else NA_real_,
+    .by = treatment_id
+  )
+
+planting_by_treatment <- management_details |>
+  filter(mgmttype == "planting") |>
+  mutate(planting_date = as.Date(date)) |>
+  filter(!is.na(planting_date)) |>
+  summarise(
+    planting_year = as.integer(format(min(planting_date), "%Y")),
+    .by = treatment_id
+  )
+
+yield_management <- grass_yields |>
+  filter(!is.na(gdd), !is.na(summer_precip)) |>
+  left_join(nitrogen_by_treatment, by = "treatment_id", relationship = "many-to-one") |>
+  left_join(planting_by_treatment, by = "treatment_id", relationship = "many-to-one") |>
+  mutate(
+    assumed_zero = is.na(nitrogen_records),
+    nitrogen_rate = if_else(assumed_zero, 0, nitrogen_rate),
+    stand_age = year - planting_year
+  )
+
+stopifnot(!anyDuplicated(yield_management$yield_id))
+yield_nitrogen <- filter(yield_management, nitrogen_rate >= 0)
+yield_age <- filter(yield_management, stand_age >= 0)
+```
+
+### Hierarchical models
+
+For both genera, the manuscript restricts the fit to stands aged 3–10 years,
+nitrogen rates up to 205 kg ha⁻¹ yr⁻¹ and annual growing degree days strictly
+between 970 and 2,900. Random intercepts for sites and for years within
+sites account for shared growing conditions.
+
+```{r}
+#| label: fig4-models
+model_data <- yield_management |>
+  filter(
+    between(nitrogen_rate, 0, 205), between(stand_age, 3, 10),
+    gdd > 970, gdd < 2900, !is.na(sitename)
+  )
+
+models <- lapply(split(model_data, model_data$genus), function(data) {
+  lme4::lmer(
+    yield ~ nitrogen_rate + summer_precip + gdd + stand_age + (1 | sitename / year),
+    data = data, na.action = na.fail
+  )
+})
+```
+
+```{r}
+#| label: tbl-fig4-coverage
+#| tbl-cap: "Coverage before display limits. Assumed zeros count yields without a nitrogen-rate record."
+bind_rows(
+  "Nitrogen (a)" = yield_nitrogen,
+  "Stand age (d)" = yield_age,
+  "Model" = model_data,
+  .id = "sample"
+) |>
+  summarise(
+    records = n(), treatments = n_distinct(treatment_id),
+    sites = n_distinct(sitename), assumed_zeros = sum(assumed_zero),
+    .by = c(sample, genus)
+  ) |>
+  knitr::kable(
+    col.names = c("Sample", "Genus", "Yields", "Treatments", "Sites", "Assumed zeros")
+  )
+```
+
+### Adjusted yield responses
+
+Each line shows the population prediction over the fitted range of one
+predictor. We hold the other three predictors at their means for that genus
+and set random effects to zero. Because each predictor enters linearly, the
+two endpoints determine the line.
+
+```{r}
+#| label: fig4-predictions
+adjusted_lines <- function(predictor) {
+  lapply(models, function(model) {
+    observed <- model.frame(model)
+    predictors <- c("nitrogen_rate", "summer_precip", "gdd", "stand_age")
+    means <- summarise(observed, across(all_of(predictors), mean))
+    endpoints <- means[c(1, 1), ]
+    endpoints[[predictor]] <- range(observed[[predictor]])
+    endpoints$yield <- predict(model, newdata = endpoints, re.form = NA)
+    endpoints
+  }) |>
+    bind_rows(.id = "genus")
+}
+
+nitrogen_lines <- adjusted_lines("nitrogen_rate")
+age_lines <- adjusted_lines("stand_age")
+```
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6}
+
+```{r}
+#| label: fig4-nitrogen
+#| echo: false
+#| fig-width: 4.5
+#| fig-height: 4
+#| fig-alt: "Yield versus nitrogen rate. Both genera have positive adjusted nitrogen slopes."
+panel_layers <- function(lines, jitter_width, x_limits) {
+  list(
+    geom_point(
+      alpha = 0.35, size = 1,
+      position = position_jitter(width = jitter_width, height = 0, seed = 25)
+    ),
+    geom_line(data = lines, linewidth = 0.9),
+    scale_colour_manual(values = c(Miscanthus = "#bd302b", Panicum = "#1656ad")),
+    coord_cartesian(xlim = x_limits, ylim = c(0, 70)),
+    labs(y = expression("Yield" ~ (Mg ~ ha^-1 ~ yr^-1)), colour = NULL, linetype = NULL),
+    theme(legend.position = "top", plot.tag = element_text(face = "bold"))
+  )
+}
+
+ggplot(yield_nitrogen, aes(nitrogen_rate, yield, colour = genus, linetype = genus)) +
+  panel_layers(nitrogen_lines, 2, c(0, 250)) +
+  labs(x = expression("Nitrogen fertilization rate" ~ (kg ~ ha^-1 ~ yr^-1)), tag = "(a)")
+```
+
+:::
+
+::: {.g-col-12 .g-col-md-6}
+
+```{r}
+#| label: fig4-age
+#| echo: false
+#| fig-width: 4.5
+#| fig-height: 4
+#| fig-alt: "Yield versus stand age. Adjusted yield declines with age for both genera over the fitted range."
+ggplot(yield_age, aes(stand_age, yield, colour = genus, linetype = genus)) +
+  panel_layers(age_lines, 0.08, c(0, 10)) +
+  labs(x = "Stand age (yr)", tag = "(d)")
+```
+
+:::
+
+:::
+
+**Figure 4.** Points show individual yields with weather and a valid value
+for the displayed predictor, including observations outside the model
+filters. Lines show adjusted yield for (a) nitrogen rate and (d) stand age.
+
+### Fixed effects
+
+The table follows the manuscript's normal approximation for two-sided
+p-values. Each coefficient describes the change in predicted yield for a
+one-unit increase in that predictor with the other predictors held constant.
+
+```{r}
+#| label: tbl-fig4-coefficients
+#| tbl-cap: "Fixed effects from the two site and site-year models"
+coefficients_by_genus <- lapply(models, function(model) {
+  estimates <- coef(summary(model))
+  tibble(
+    term = rownames(estimates),
+    estimate = unname(estimates[, "Estimate"]),
+    std_error = unname(estimates[, "Std. Error"]),
+    t_value = unname(estimates[, "t value"]),
+    p_value = 2 * pnorm(-abs(t_value))
+  )
+}) |>
+  bind_rows(.id = "genus")
+
+coefficients_by_genus |>
+  mutate(p_value = format.pval(p_value, digits = 3, eps = 0.0001)) |>
+  knitr::kable(
+    digits = 4,
+    col.names = c("Genus", "Term", "Estimate", "SE", "t", "Approx. p")
+  )
+```
+
 ## Geographic Distribution {#sec-geography}
 
 ```{r}
@@ -197,7 +478,10 @@ yield_ma |>
 #| fig-height: 5
 ggplot(yield_ma, aes(x = lon, y = lat, color = genus)) +
   geom_point(alpha = 0.6, size = 2) +
-  borders("world", colour = "grey70", fill = NA) +
+  geom_polygon(
+    data = map_data("world"), aes(long, lat, group = group),
+    inherit.aes = FALSE, colour = "grey70", fill = NA
+  ) +
   coord_quickmap(xlim = c(-130, 50), ylim = c(20, 70)) +
   labs(
     x = "Longitude",
