@@ -229,8 +229,9 @@ Precipitation totals cover the calendar year (`precip`) and April through
 September (`summer_precip`), both in mm.
 
 The package includes these values for offline use. Sites without coordinates
-retain missing weather. The change in weather source can affect which records
-meet the degree-day thresholds and the resulting estimates.
+retain missing weather. While we use the same statistical models as the
+original manuscript, differences in the underlying weather data,
+observations, and metadata may affect the resulting estimates.
 
 ```{r}
 #| label: data-fig4-weather
